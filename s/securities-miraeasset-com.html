@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"미래에셋증권","domain":"securities.miraeasset.com","category":"경제","sub":"증권","value":1.211,"change":-8.2,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.155,1.035,1.17,1.053,0.21,0.198,1.319,1.062,1.138,1.323,0.234,0.205,0.249,1.211],"weekly":[["2025-12-29",1.76],["2026-01-05",2.817],["2026-01-12",2.767],["2026-01-19",3.269],["2026-01-26",4.214],["2026-02-02",4.952],["2026-02-09",4.969],["2026-02-16",4.082],["2026-02-23",7.526],["2026-03-02",4.312],["2026-03-09",4.269],["2026-03-16",3.636],["2026-03-23",3.36],["2026-03-30",2.73],["2026-04-06",2.85],["2026-04-13",3.608],["2026-04-20",3.161],["2026-04-27",2.577],["2026-05-04",4.781],["2026-05-11",5.052],["2026-05-18",3.886],["2026-05-25",3.389],["2026-06-01",3.233],["2026-06-08",4.73],["2026-06-15",4.528],["2026-06-22",2.86],["2026-06-29",2.431],["2026-07-06",1.916],["2026-07-13",1.319],["2026-07-20",1.451],["2026-07-27",1.495],["2026-08-03",1.31],["2026-08-10",1.595],["2026-08-17",0.993],["2026-08-24",1.105],["2026-08-31",1.04],["2026-09-07",0.979],["2026-09-14",0.989],["2026-09-21",0.632],["2026-09-28",0.921],["2026-10-05",0.718],["2026-10-12",0.912],["2026-10-19",0.819],["2026-10-26",0.892],["2026-11-02",0.938],["2026-11-09",0.869],["2026-11-16",0.715],["2026-11-23",0.955],["2026-11-30",1.277],["2026-12-07",0.914],["2026-12-14",0.864],["2026-12-21",0.79],["2026-12-28",0.173]],"tranco":null,"app":null,"icon":true,"slug":"securities-miraeasset-com","rank":157,"total":1000,"catRank":26,"catTotal":91,"subRank":2,"subTotal":19,"scope":"증권","scopeTotal":19,"peers":[{"rank":1,"name":"나스닥","slug":"nasdaq-com","value":1.555,"change":-9.3,"series":[5.502,5.651,5.128,5.561,3.311,0.57,1.715,4.567,4.259,3.675,2.22,0.49,0.322,1.555]},{"rank":2,"name":"미래에셋증권","slug":"securities-miraeasset-com","value":1.211,"change":-8.2,"series":[1.155,1.035,1.17,1.053,0.21,0.198,1.319,1.062,1.138,1.323,0.234,0.205,0.249,1.211]},{"rank":3,"name":"토스증권","slug":"tossinvest-com","value":0.972,"change":-14.1,"series":[1.091,1.067,1.097,1.071,0.209,0.11,1.131,1.002,0.974,0.891,0.159,0.085,0.1,0.972]},{"rank":4,"name":"삼성증권","slug":"samsungpop-com","value":0.789,"change":9.3,"series":[0.624,0.577,0.628,0.575,0.145,0.143,0.722,0.595,0.626,0.608,0.141,0.146,0.244,0.789]},{"rank":5,"name":"키움증권","slug":"kiwoom-com","value":0.729,"change":9.5,"series":[0.496,0.469,0.552,0.641,0.262,0.211,0.666,0.545,0.524,0.55,0.231,0.185,0.209,0.729]}]};

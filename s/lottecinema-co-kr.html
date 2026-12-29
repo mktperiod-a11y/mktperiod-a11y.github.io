@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"롯데시네마","domain":"lottecinema.co.kr","category":"엔터테인먼트/예술","sub":"영화/공연","value":2.611,"change":-17.5,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[3.854,6.857,4.893,5.036,6.086,4.875,3.166,3.0,3.568,4.933,6.827,4.428,3.316,2.611],"weekly":[["2025-12-29",5.538],["2026-01-05",3.332],["2026-01-12",3.334],["2026-01-19",3.189],["2026-01-26",3.254],["2026-02-02",4.321],["2026-02-09",4.751],["2026-02-16",7.104],["2026-02-23",5.524],["2026-03-02",5.565],["2026-03-09",4.086],["2026-03-16",3.691],["2026-03-23",3.087],["2026-03-30",2.641],["2026-04-06",2.989],["2026-04-13",2.872],["2026-04-20",2.845],["2026-04-27",4.705],["2026-05-04",3.009],["2026-05-11",2.941],["2026-05-18",3.79],["2026-05-25",4.589],["2026-06-01",4.003],["2026-06-08",2.647],["2026-06-15",3.215],["2026-06-22",2.91],["2026-06-29",3.217],["2026-07-06",3.644],["2026-07-13",5.221],["2026-07-20",3.982],["2026-07-27",6.846],["2026-08-03",8.211],["2026-08-10",8.172],["2026-08-17",5.874],["2026-08-24",4.338],["2026-08-31",3.187],["2026-09-07",2.765],["2026-09-14",2.933],["2026-09-21",5.895],["2026-09-28",4.467],["2026-10-05",3.663],["2026-10-12",2.729],["2026-10-19",2.363],["2026-10-26",2.453],["2026-11-02",2.118],["2026-11-09",2.104],["2026-11-16",2.274],["2026-11-23",2.378],["2026-11-30",2.758],["2026-12-07",2.757],["2026-12-14",4.944],["2026-12-21",4.178],["2026-12-28",0.373]],"tranco":69646,"app":null,"icon":false,"slug":"lottecinema-co-kr","rank":69,"total":1000,"catRank":9,"catTotal":88,"subRank":2,"subTotal":12,"scope":"영화/공연","scopeTotal":12,"peers":[{"rank":1,"name":"CGV","slug":"cgv-co-kr","value":2.635,"change":-21.2,"series":[4.181,6.814,5.015,4.877,5.173,4.15,3.346,3.201,3.142,4.231,5.224,3.634,2.719,2.635]},{"rank":2,"name":"롯데시네마","slug":"lottecinema-co-kr","value":2.611,"change":-17.5,"series":[3.854,6.857,4.893,5.036,6.086,4.875,3.166,3.0,3.568,4.933,6.827,4.428,3.316,2.611]},{"rank":3,"name":"메가박스","slug":"megabox-co-kr","value":1.482,"change":-22.2,"series":[2.388,4.26,2.928,2.964,3.457,2.708,1.906,1.789,1.876,2.621,3.629,2.291,1.734,1.482]},{"rank":4,"name":"인터파크티켓","slug":"tickets-interpark-com","value":0.308,"change":-8.6,"series":[0.328,0.33,0.324,0.336,0.286,0.308,0.337,0.318,0.318,0.33,0.293,0.263,0.256,0.308]},{"rank":5,"name":"마블","slug":"marvel-com","value":0.106,"change":-41.8,"series":[0.162,0.362,0.313,0.243,0.23,0.23,0.182,0.153,0.131,0.135,0.148,0.147,0.129,0.106]}]};

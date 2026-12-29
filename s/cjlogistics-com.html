@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"CJ대한통운","domain":"cjlogistics.com","category":"생활","sub":"택배","value":0.737,"change":25.1,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.668,0.587,0.64,0.678,0.393,0.214,0.589,0.947,0.936,1.073,0.46,0.236,0.244,0.737],"weekly":[["2025-12-29",0.356],["2026-01-05",0.44],["2026-01-12",0.529],["2026-01-19",0.678],["2026-01-26",0.73],["2026-02-02",0.96],["2026-02-09",1.628],["2026-02-16",0.848],["2026-02-23",1.377],["2026-03-02",1.378],["2026-03-09",1.276],["2026-03-16",1.165],["2026-03-23",1.245],["2026-03-30",1.234],["2026-04-06",1.166],["2026-04-13",1.124],["2026-04-20",1.071],["2026-04-27",1.082],["2026-05-04",1.32],["2026-05-11",1.29],["2026-05-18",1.148],["2026-05-25",1.167],["2026-06-01",1.331],["2026-06-08",1.251],["2026-06-15",1.123],["2026-06-22",1.088],["2026-06-29",1.093],["2026-07-06",1.176],["2026-07-13",1.139],["2026-07-20",1.454],["2026-07-27",1.197],["2026-08-03",1.32],["2026-08-10",1.576],["2026-08-17",1.604],["2026-08-24",1.211],["2026-08-31",1.177],["2026-09-07",1.201],["2026-09-14",1.979],["2026-09-21",1.096],["2026-09-28",1.529],["2026-10-05",1.241],["2026-10-12",1.466],["2026-10-19",1.292],["2026-10-26",0.365],["2026-11-02",0.342],["2026-11-09",0.337],["2026-11-16",0.324],["2026-11-23",0.338],["2026-11-30",0.401],["2026-12-07",0.442],["2026-12-14",0.517],["2026-12-21",0.641],["2026-12-28",0.105]],"tranco":55789,"app":null,"icon":false,"slug":"cjlogistics-com","rank":227,"total":1000,"catRank":24,"catTotal":82,"subRank":5,"subTotal":12,"scope":"택배","scopeTotal":12,"peers":[{"rank":3,"name":"한진택배","slug":"hanjin-com","value":1.148,"change":22.8,"series":[1.624,1.322,1.199,1.186,0.695,0.309,0.935,1.695,1.604,1.446,0.691,0.509,0.292,1.148]},{"rank":4,"name":"로젠택배","slug":"ilogen-com","value":0.744,"change":0.8,"series":[0.991,0.771,0.755,0.752,0.39,0.224,0.738,1.091,0.993,0.901,0.275,0.167,0.193,0.744]},{"rank":5,"name":"CJ대한통운","slug":"cjlogistics-com","value":0.737,"change":25.1,"series":[0.668,0.587,0.64,0.678,0.393,0.214,0.589,0.947,0.936,1.073,0.46,0.236,0.244,0.737]},{"rank":6,"name":"GS 반값택배","slug":"cvsnet-co-kr","value":0.267,"change":-2.6,"series":[0.271,0.257,0.27,0.264,0.215,0.215,0.274,0.257,0.247,0.223,0.166,0.184,0.2,0.267]},{"rank":7,"name":"대신택배","slug":"ds3211-co-kr","value":0.233,"change":-0.9,"series":[0.3,0.275,0.256,0.25,0.104,0.025,0.235,0.298,0.281,0.275,0.065,0.041,0.014,0.233]}]};

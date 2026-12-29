@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"트립닷컴","domain":"trip.com","category":"여행","sub":"숙박","value":2.247,"change":-11.8,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[2.536,2.455,2.287,2.025,1.517,1.765,2.548,2.308,2.192,1.905,1.432,1.446,1.542,2.247],"weekly":[["2025-12-29",1.338],["2026-01-05",1.625],["2026-01-12",1.533],["2026-01-19",1.503],["2026-01-26",1.596],["2026-02-02",1.464],["2026-02-09",1.249],["2026-02-16",1.044],["2026-02-23",1.17],["2026-03-02",1.344],["2026-03-09",1.239],["2026-03-16",1.354],["2026-03-23",1.317],["2026-03-30",1.141],["2026-04-06",0.968],["2026-04-13",0.99],["2026-04-20",1.001],["2026-04-27",1.063],["2026-05-04",0.907],["2026-05-11",1.0],["2026-05-18",1.031],["2026-05-25",0.99],["2026-06-01",1.141],["2026-06-08",1.254],["2026-06-15",1.257],["2026-06-22",1.305],["2026-06-29",1.535],["2026-07-06",2.004],["2026-07-13",1.66],["2026-07-20",1.71],["2026-07-27",1.666],["2026-08-03",1.793],["2026-08-10",1.699],["2026-08-17",1.657],["2026-08-24",1.699],["2026-08-31",1.661],["2026-09-07",1.988],["2026-09-14",1.542],["2026-09-21",1.315],["2026-09-28",1.756],["2026-10-05",1.623],["2026-10-12",1.777],["2026-10-19",1.763],["2026-10-26",1.78],["2026-11-02",1.654],["2026-11-09",2.453],["2026-11-16",1.884],["2026-11-23",1.877],["2026-11-30",2.229],["2026-12-07",2.277],["2026-12-14",2.127],["2026-12-21",1.868],["2026-12-28",0.314]],"tranco":2003,"app":21,"icon":true,"slug":"trip-com","rank":84,"total":1000,"catRank":5,"catTotal":84,"subRank":2,"subTotal":21,"scope":"숙박","scopeTotal":21,"peers":[{"rank":1,"name":"아고다","slug":"agoda-com","value":2.482,"change":-9.3,"series":[2.757,2.694,2.493,2.294,1.685,1.869,2.736,2.507,2.409,2.205,1.672,1.696,1.77,2.482]},{"rank":2,"name":"트립닷컴","slug":"trip-com","value":2.247,"change":-11.8,"series":[2.536,2.455,2.287,2.025,1.517,1.765,2.548,2.308,2.192,1.905,1.432,1.446,1.542,2.247]},{"rank":3,"name":"에어비앤비","slug":"airbnb-co-kr","value":1.636,"change":-3.5,"series":[1.6,1.565,1.482,1.368,1.106,1.293,1.696,1.569,1.473,1.305,1.076,1.13,1.227,1.636]},{"rank":4,"name":"여기어때","slug":"yeogi-com","value":0.996,"change":-0.9,"series":[0.946,0.942,0.891,0.853,0.641,0.657,1.005,0.915,0.909,0.896,0.678,0.66,0.67,0.996]},{"rank":5,"name":"야놀자","slug":"yanolja-com","value":0.958,"change":-2.3,"series":[0.914,0.911,0.889,0.833,0.617,0.603,0.981,0.915,0.919,0.927,0.68,0.594,0.574,0.958]}]};

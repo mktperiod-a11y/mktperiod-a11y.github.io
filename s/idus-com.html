@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"아이디어스","domain":"idus.com","category":"쇼핑","sub":"생활용품","value":0.414,"change":-28.2,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.606,0.559,0.676,0.469,0.296,0.303,0.577,0.656,0.479,0.362,0.233,0.24,0.254,0.414],"weekly":[["2025-12-29",0.468],["2026-01-05",0.509],["2026-01-12",0.508],["2026-01-19",0.5],["2026-01-26",0.573],["2026-02-02",0.681],["2026-02-09",0.61],["2026-02-16",0.379],["2026-02-23",0.441],["2026-03-02",0.426],["2026-03-09",0.446],["2026-03-16",0.415],["2026-03-23",0.38],["2026-03-30",0.382],["2026-04-06",0.4],["2026-04-13",0.45],["2026-04-20",0.517],["2026-04-27",0.563],["2026-05-04",0.515],["2026-05-11",0.443],["2026-05-18",0.344],["2026-05-25",0.367],["2026-06-01",0.334],["2026-06-08",0.351],["2026-06-15",0.36],["2026-06-22",0.379],["2026-06-29",0.383],["2026-07-06",0.376],["2026-07-13",0.314],["2026-07-20",0.331],["2026-07-27",0.316],["2026-08-03",0.35],["2026-08-10",0.516],["2026-08-17",0.358],["2026-08-24",0.373],["2026-08-31",0.41],["2026-09-07",0.452],["2026-09-14",0.473],["2026-09-21",0.285],["2026-09-28",0.357],["2026-10-05",0.295],["2026-10-12",0.341],["2026-10-19",0.351],["2026-10-26",0.348],["2026-11-02",0.386],["2026-11-09",0.372],["2026-11-16",0.336],["2026-11-23",0.373],["2026-11-30",0.375],["2026-12-07",0.419],["2026-12-14",0.49],["2026-12-21",0.391],["2026-12-28",0.058]],"tranco":193368,"app":null,"icon":true,"slug":"idus-com","rank":321,"total":1000,"catRank":49,"catTotal":94,"subRank":3,"subTotal":5,"scope":"생활용품","scopeTotal":5,"peers":[{"rank":1,"name":"다이소","slug":"daiso-co-kr","value":6.711,"change":-5.4,"series":[7.198,6.205,6.714,6.596,6.79,6.988,7.092,7.164,7.704,7.897,7.732,6.543,6.804,6.711]},{"rank":2,"name":"무인양품","slug":"muji-com","value":1.163,"change":-0.4,"series":[1.78,1.105,1.074,1.035,1.056,1.277,1.168,1.083,0.995,0.995,0.96,1.105,1.259,1.163]},{"rank":3,"name":"아이디어스","slug":"idus-com","value":0.414,"change":-28.2,"series":[0.606,0.559,0.676,0.469,0.296,0.303,0.577,0.656,0.479,0.362,0.233,0.24,0.254,0.414]},{"rank":4,"name":"텐바이텐","slug":"10x10-co-kr","value":0.299,"change":7.6,"series":[0.306,0.284,0.283,0.239,0.198,0.214,0.278,0.28,0.249,0.224,0.174,0.189,0.249,0.299]},{"rank":5,"name":"텀블벅","slug":"tumblbug-com","value":0.16,"change":-6.4,"series":[0.183,0.202,0.192,0.16,0.12,0.121,0.171,0.159,0.158,0.131,0.092,0.093,0.093,0.16]}]};

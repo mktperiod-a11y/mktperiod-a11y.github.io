@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"투썸플레이스","domain":"twosome.co.kr","category":"생활","sub":"외식","value":2.016,"change":-27.1,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[2.179,2.08,2.234,2.623,3.189,3.004,2.767,2.927,3.985,8.175,6.719,3.282,2.547,2.016],"weekly":[["2025-12-29",2.535],["2026-01-05",1.617],["2026-01-12",1.739],["2026-01-19",1.96],["2026-01-26",2.435],["2026-02-02",2.278],["2026-02-09",2.325],["2026-02-16",2.725],["2026-02-23",2.256],["2026-03-02",1.775],["2026-03-09",1.703],["2026-03-16",1.584],["2026-03-23",1.467],["2026-03-30",1.472],["2026-04-06",1.521],["2026-04-13",1.561],["2026-04-20",1.631],["2026-04-27",1.807],["2026-05-04",2.011],["2026-05-11",1.635],["2026-05-18",2.087],["2026-05-25",2.351],["2026-06-01",1.993],["2026-06-08",2.198],["2026-06-15",2.215],["2026-06-22",1.878],["2026-06-29",1.891],["2026-07-06",1.793],["2026-07-13",1.862],["2026-07-20",1.833],["2026-07-27",2.038],["2026-08-03",2.171],["2026-08-10",1.959],["2026-08-17",1.988],["2026-08-24",1.848],["2026-08-31",1.852],["2026-09-07",1.655],["2026-09-14",1.596],["2026-09-21",2.261],["2026-09-28",1.65],["2026-10-05",1.828],["2026-10-12",1.744],["2026-10-19",1.69],["2026-10-26",1.605],["2026-11-02",1.587],["2026-11-09",1.748],["2026-11-16",2.027],["2026-11-23",2.175],["2026-11-30",2.647],["2026-12-07",2.462],["2026-12-14",2.448],["2026-12-21",4.247],["2026-12-28",0.282]],"tranco":465425,"app":null,"icon":true,"slug":"twosome-co-kr","rank":91,"total":1000,"catRank":10,"catTotal":82,"subRank":5,"subTotal":21,"scope":"외식","scopeTotal":21,"peers":[{"rank":3,"name":"맥도날드","slug":"mcdonalds-co-kr","value":2.152,"change":60.1,"series":[1.815,2.991,5.924,2.131,2.326,1.999,1.344,1.327,1.386,1.5,1.7,1.715,1.7,2.152]},{"rank":4,"name":"스타벅스","slug":"starbucks-co-kr","value":2.058,"change":0.2,"series":[2.188,2.129,2.23,2.44,3.004,2.858,2.053,2.078,2.212,2.548,3.036,2.556,2.291,2.058]},{"rank":5,"name":"투썸플레이스","slug":"twosome-co-kr","value":2.016,"change":-27.1,"series":[2.179,2.08,2.234,2.623,3.189,3.004,2.767,2.927,3.985,8.175,6.719,3.282,2.547,2.016]},{"rank":6,"name":"아웃백","slug":"outback-co-kr","value":1.613,"change":-29.5,"series":[1.685,1.705,1.704,1.825,2.28,2.438,2.289,2.248,2.748,4.313,5.169,2.421,2.052,1.613]},{"rank":7,"name":"버거킹","slug":"burgerking-co-kr","value":1.174,"change":2.5,"series":[1.08,1.21,1.144,1.127,1.25,1.155,1.145,1.5,1.859,1.15,1.066,1.085,1.187,1.174]}]};

@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"홈택스","domain":"hometax.go.kr","category":"사회/공공","sub":"공공기관/정부","value":7.596,"change":22.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[6.744,6.529,6.724,5.572,1.175,1.189,6.198,5.851,5.972,5.466,1.098,1.135,1.254,7.596],"weekly":[["2025-12-29",5.803],["2026-01-05",8.74],["2026-01-12",15.237],["2026-01-19",26.532],["2026-01-26",14.777],["2026-02-02",9.897],["2026-02-09",8.247],["2026-02-16",3.174],["2026-02-23",6.387],["2026-03-02",5.747],["2026-03-09",5.658],["2026-03-16",4.356],["2026-03-23",4.492],["2026-03-30",5.6],["2026-04-06",5.537],["2026-04-13",4.99],["2026-04-20",4.863],["2026-04-27",7.458],["2026-05-04",10.216],["2026-05-11",8.756],["2026-05-18",8.18],["2026-05-25",8.278],["2026-06-01",5.333],["2026-06-08",5.16],["2026-06-15",4.31],["2026-06-22",4.725],["2026-06-29",5.932],["2026-07-06",5.848],["2026-07-13",4.809],["2026-07-20",6.03],["2026-07-27",4.959],["2026-08-03",4.692],["2026-08-10",4.382],["2026-08-17",3.583],["2026-08-24",4.854],["2026-08-31",5.384],["2026-09-07",4.62],["2026-09-14",3.693],["2026-09-21",2.387],["2026-09-28",4.888],["2026-10-05",3.628],["2026-10-12",4.204],["2026-10-19",3.825],["2026-10-26",4.288],["2026-11-02",4.931],["2026-11-09",4.536],["2026-11-16",3.737],["2026-11-23",4.586],["2026-11-30",5.759],["2026-12-07",5.377],["2026-12-14",4.921],["2026-12-21",3.855],["2026-12-28",1.086]],"tranco":27753,"app":89,"icon":false,"slug":"hometax-go-kr","rank":21,"total":1000,"catRank":2,"catTotal":82,"subRank":2,"subTotal":28,"scope":"공공기관/정부","scopeTotal":28,"peers":[{"rank":1,"name":"정부24","slug":"gov-kr","value":8.33,"change":-4.6,"series":[8.188,7.705,7.189,6.584,2.814,2.655,8.736,8.116,7.096,5.877,1.7,1.936,2.232,8.33]},{"rank":2,"name":"홈택스","slug":"hometax-go-kr","value":7.596,"change":22.6,"series":[6.744,6.529,6.724,5.572,1.175,1.189,6.198,5.851,5.972,5.466,1.098,1.135,1.254,7.596]},{"rank":3,"name":"나라장터","slug":"g2b-go-kr","value":3.311,"change":-4.6,"series":[3.49,3.344,3.272,2.856,0.351,0.335,3.472,3.412,3.243,2.849,0.257,0.262,0.317,3.311]},{"rank":4,"name":"국민연금","slug":"nps-or-kr","value":2.747,"change":21.1,"series":[2.305,2.169,2.035,1.756,0.748,0.73,2.269,2.118,2.204,2.139,0.835,0.805,0.789,2.747]},{"rank":5,"name":"기상청","slug":"weather-go-kr","value":2.449,"change":33.1,"series":[2.401,3.468,2.551,1.69,1.533,2.07,1.84,1.316,1.819,2.083,2.541,2.415,3.521,2.449]}]};

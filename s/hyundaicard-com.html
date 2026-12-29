@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"현대카드","domain":"hyundaicard.com","category":"경제","sub":"카드","value":2.467,"change":12.4,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[2.141,1.907,1.741,1.594,0.622,0.672,2.194,1.852,1.903,2.249,0.706,0.693,0.756,2.467],"weekly":[["2025-12-29",1.824],["2026-01-05",2.176],["2026-01-12",2.29],["2026-01-19",2.276],["2026-01-26",2.001],["2026-02-02",1.958],["2026-02-09",1.837],["2026-02-16",1.279],["2026-02-23",2.012],["2026-03-02",1.745],["2026-03-09",1.795],["2026-03-16",1.71],["2026-03-23",1.748],["2026-03-30",1.796],["2026-04-06",1.721],["2026-04-13",1.717],["2026-04-20",1.708],["2026-04-27",1.811],["2026-05-04",1.867],["2026-05-11",2.021],["2026-05-18",2.576],["2026-05-25",1.748],["2026-06-01",1.576],["2026-06-08",1.602],["2026-06-15",1.59],["2026-06-22",1.654],["2026-06-29",1.814],["2026-07-06",1.702],["2026-07-13",1.641],["2026-07-20",1.931],["2026-07-27",1.653],["2026-08-03",1.603],["2026-08-10",1.596],["2026-08-17",1.482],["2026-08-24",1.694],["2026-08-31",1.696],["2026-09-07",1.627],["2026-09-14",1.658],["2026-09-21",1.199],["2026-09-28",1.839],["2026-10-05",1.344],["2026-10-12",1.658],["2026-10-19",1.596],["2026-10-26",1.594],["2026-11-02",1.609],["2026-11-09",1.539],["2026-11-16",1.463],["2026-11-23",1.597],["2026-11-30",1.626],["2026-12-07",1.717],["2026-12-14",1.575],["2026-12-21",1.48],["2026-12-28",0.352]],"tranco":45238,"app":null,"icon":false,"slug":"hyundaicard-com","rank":72,"total":1000,"catRank":11,"catTotal":91,"subRank":2,"subTotal":8,"scope":"카드","scopeTotal":8,"peers":[{"rank":1,"name":"신한카드","slug":"shinhancard-com","value":3.564,"change":24.1,"series":[2.787,2.532,2.326,2.243,0.935,0.951,2.871,2.517,2.358,2.817,0.979,0.965,1.063,3.564]},{"rank":2,"name":"현대카드","slug":"hyundaicard-com","value":2.467,"change":12.4,"series":[2.141,1.907,1.741,1.594,0.622,0.672,2.194,1.852,1.903,2.249,0.706,0.693,0.756,2.467]},{"rank":3,"name":"삼성카드","slug":"samsungcard-com","value":2.379,"change":16.5,"series":[2.018,1.813,1.661,1.544,0.592,0.639,2.042,1.731,1.609,1.751,0.591,0.598,0.682,2.379]},{"rank":4,"name":"우리카드","slug":"wooricard-com","value":1.49,"change":15.2,"series":[1.258,1.092,1.034,0.974,0.32,0.334,1.293,1.124,1.093,1.114,0.339,0.327,0.379,1.49]},{"rank":5,"name":"롯데카드","slug":"lottecard-co-kr","value":1.473,"change":13.6,"series":[1.252,1.087,1.018,0.951,0.347,0.374,1.297,1.093,1.012,1.065,0.354,0.363,0.398,1.473]}]};

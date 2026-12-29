@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"키노라이츠","domain":"kinolights.com","category":"엔터테인먼트/예술","sub":"OTT/스트리밍","value":0.034,"change":-2.9,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.036,0.038,0.035,0.035,0.037,0.036,0.035,0.03,0.032,0.042,0.046,0.042,0.037,0.034],"weekly":[["2025-12-29",0.048],["2026-01-05",0.044],["2026-01-12",0.047],["2026-01-19",0.047],["2026-01-26",0.044],["2026-02-02",0.046],["2026-02-09",0.044],["2026-02-16",0.049],["2026-02-23",0.044],["2026-03-02",0.043],["2026-03-09",0.043],["2026-03-16",0.05],["2026-03-23",0.046],["2026-03-30",0.045],["2026-04-06",0.048],["2026-04-13",0.059],["2026-04-20",0.05],["2026-04-27",0.054],["2026-05-04",0.048],["2026-05-11",0.045],["2026-05-18",0.041],["2026-05-25",0.042],["2026-06-01",0.042],["2026-06-08",0.04],["2026-06-15",0.041],["2026-06-22",0.059],["2026-06-29",0.052],["2026-07-06",0.044],["2026-07-13",0.044],["2026-07-20",0.042],["2026-07-27",0.043],["2026-08-03",0.045],["2026-08-10",0.064],["2026-08-17",0.046],["2026-08-24",0.041],["2026-08-31",0.037],["2026-09-07",0.035],["2026-09-14",0.035],["2026-09-21",0.038],["2026-09-28",0.035],["2026-10-05",0.036],["2026-10-12",0.034],["2026-10-19",0.032],["2026-10-26",0.031],["2026-11-02",0.031],["2026-11-09",0.03],["2026-11-16",0.03],["2026-11-23",0.03],["2026-11-30",0.03],["2026-12-07",0.04],["2026-12-14",0.037],["2026-12-21",0.037],["2026-12-28",0.005]],"tranco":170703,"app":null,"icon":true,"slug":"kinolights-com","rank":749,"total":1000,"catRank":53,"catTotal":88,"subRank":8,"subTotal":12,"scope":"OTT/스트리밍","scopeTotal":12,"peers":[{"rank":6,"name":"라프텔","slug":"laftel-net","value":0.302,"change":5.6,"series":[0.283,0.276,0.278,0.278,0.301,0.328,0.286,0.309,0.289,0.288,0.321,0.338,0.337,0.302]},{"rank":7,"name":"왓챠","slug":"watcha-com","value":0.099,"change":17.9,"series":[0.088,0.112,0.11,0.085,0.089,0.095,0.084,0.101,0.157,0.107,0.119,0.103,0.098,0.099]},{"rank":8,"name":"키노라이츠","slug":"kinolights-com","value":0.034,"change":-2.9,"series":[0.036,0.038,0.035,0.035,0.037,0.036,0.035,0.03,0.032,0.042,0.046,0.042,0.037,0.034]},{"rank":9,"name":"크런치롤","slug":"crunchyroll-com","value":0.018,"change":50.0,"series":[0.011,0.011,0.011,0.011,0.01,0.013,0.012,0.013,0.015,0.013,0.016,0.018,0.017,0.018]},{"rank":10,"name":"아마존 프라임 비디오","slug":"primevideo-com","value":0.014,"change":16.7,"series":[0.014,0.019,0.016,0.016,0.015,0.016,0.012,0.01,0.012,0.013,0.015,0.019,0.016,0.014]}]};

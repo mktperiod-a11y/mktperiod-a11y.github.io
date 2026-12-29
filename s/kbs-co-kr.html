@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"KBS","domain":"kbs.co.kr","category":"사회/공공","sub":"방송사","value":0.693,"change":23.7,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.577,0.516,0.545,0.68,0.546,0.676,0.56,0.549,0.568,0.512,0.546,0.803,0.967,0.693],"weekly":[["2025-12-29",0.801],["2026-01-05",0.619],["2026-01-12",0.643],["2026-01-19",0.566],["2026-01-26",0.535],["2026-02-02",0.499],["2026-02-09",0.489],["2026-02-16",0.546],["2026-02-23",0.479],["2026-03-02",0.653],["2026-03-09",0.568],["2026-03-16",0.513],["2026-03-23",0.529],["2026-03-30",0.558],["2026-04-06",0.615],["2026-04-13",0.574],["2026-04-20",0.601],["2026-04-27",0.522],["2026-05-04",0.492],["2026-05-11",0.52],["2026-05-18",0.533],["2026-05-25",0.5],["2026-06-01",0.684],["2026-06-08",1.654],["2026-06-15",1.127],["2026-06-22",0.904],["2026-06-29",0.617],["2026-07-06",0.66],["2026-07-13",0.619],["2026-07-20",0.61],["2026-07-27",0.574],["2026-08-03",0.526],["2026-08-10",0.53],["2026-08-17",0.503],["2026-08-24",0.502],["2026-08-31",0.505],["2026-09-07",0.499],["2026-09-14",0.599],["2026-09-21",0.661],["2026-09-28",0.636],["2026-10-05",0.497],["2026-10-12",0.542],["2026-10-19",0.493],["2026-10-26",0.507],["2026-11-02",0.481],["2026-11-09",0.496],["2026-11-16",0.562],["2026-11-23",0.486],["2026-11-30",0.69],["2026-12-07",0.645],["2026-12-14",0.588],["2026-12-21",0.644],["2026-12-28",0.099]],"tranco":12831,"app":null,"icon":true,"slug":"kbs-co-kr","rank":242,"total":1000,"catRank":14,"catTotal":82,"subRank":1,"subTotal":10,"scope":"방송사","scopeTotal":10,"peers":[{"rank":1,"name":"KBS","slug":"kbs-co-kr","value":0.693,"change":23.7,"series":[0.577,0.516,0.545,0.68,0.546,0.676,0.56,0.549,0.568,0.512,0.546,0.803,0.967,0.693]},{"rank":2,"name":"MBC","slug":"imbc-com","value":0.333,"change":-7.8,"series":[0.313,0.851,0.378,0.397,0.402,0.408,0.361,0.35,0.383,0.537,0.367,0.374,0.495,0.333]},{"rank":3,"name":"SBS","slug":"sbs-co-kr","value":0.324,"change":0.3,"series":[0.306,0.282,0.225,0.323,0.323,0.29,0.323,0.27,0.275,0.669,0.79,0.448,0.377,0.324]},{"rank":4,"name":"YTN","slug":"ytn-co-kr","value":0.185,"change":5.1,"series":[0.176,0.213,0.188,0.17,0.14,0.124,0.176,0.188,0.278,0.201,0.139,0.132,0.141,0.185]},{"rank":5,"name":"연합뉴스TV","slug":"yonhapnewstv-co-kr","value":0.143,"change":0.0,"series":[0.132,0.128,0.129,0.128,0.112,0.103,0.143,0.14,0.201,0.146,0.109,0.114,0.123,0.143]}]};

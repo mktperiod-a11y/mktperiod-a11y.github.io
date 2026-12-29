@@ -72,11 +72,19 @@ dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;ga
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .tw{overflow-x:auto}
-.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
-.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
-.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
-.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0}
+.sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+.foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot-brand b{color:var(--ink);font-size:16px}
+.foot-brand p{margin:8px 0 0;max-width:34ch;line-height:1.6}
+.sitefoot nav{display:flex;flex-direction:column;gap:8px}
+.sitefoot h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sitefoot a{color:var(--muted);text-decoration:none;font-size:14px}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{max-width:1280px;margin:0 auto;padding:16px clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot-base p{margin:0}
+.foot-base .legal{display:flex;gap:18px}
+.foot-base .legal b{color:var(--ink)}
+@media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -117,8 +125,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="../support.html">자주 묻는 질문</a><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
-  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+  <div class="foot-in">
+    <div class="foot-brand"><b>사이트 검색 랭킹</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
+    <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
+    <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
+  </div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"굽네치킨","domain":"goobne.co.kr","category":"생활","sub":"외식","value":0.364,"change":-2.7,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.416,0.425,0.413,0.53,0.542,0.491,0.374,0.392,0.398,0.765,0.774,0.571,0.556,0.364],"weekly":[["2025-12-29",0.679],["2026-01-05",0.601],["2026-01-12",0.575],["2026-01-19",0.558],["2026-01-26",0.523],["2026-02-02",0.51],["2026-02-09",0.479],["2026-02-16",0.544],["2026-02-23",0.523],["2026-03-02",0.526],["2026-03-09",0.48],["2026-03-16",0.533],["2026-03-23",0.469],["2026-03-30",0.484],["2026-04-06",0.497],["2026-04-13",0.494],["2026-04-20",0.523],["2026-04-27",0.55],["2026-05-04",0.58],["2026-05-11",0.538],["2026-05-18",0.574],["2026-05-25",0.573],["2026-06-01",0.59],["2026-06-08",0.584],["2026-06-15",0.569],["2026-06-22",0.562],["2026-06-29",0.54],["2026-07-06",0.522],["2026-07-13",0.669],["2026-07-20",0.573],["2026-07-27",0.543],["2026-08-03",0.536],["2026-08-10",0.569],["2026-08-17",0.479],["2026-08-24",0.473],["2026-08-31",0.445],["2026-09-07",0.445],["2026-09-14",0.445],["2026-09-21",0.478],["2026-09-28",0.456],["2026-10-05",0.447],["2026-10-12",0.422],["2026-10-19",0.422],["2026-10-26",0.43],["2026-11-02",0.443],["2026-11-09",0.444],["2026-11-16",0.459],["2026-11-23",0.423],["2026-11-30",0.437],["2026-12-07",0.464],["2026-12-14",0.446],["2026-12-21",0.535],["2026-12-28",0.051]],"tranco":621743,"app":null,"icon":true,"slug":"goobne-co-kr","rank":350,"total":1000,"catRank":41,"catTotal":82,"subRank":14,"subTotal":21,"scope":"외식","scopeTotal":21,"peers":[{"rank":12,"name":"캐치테이블","slug":"catchtable-co-kr","value":0.455,"change":-34.2,"series":[0.415,0.482,0.447,0.498,0.533,0.685,0.692,0.648,0.642,0.761,0.904,0.521,0.385,0.455]},{"rank":13,"name":"이디야","slug":"ediya-com","value":0.365,"change":-16.7,"series":[0.433,0.402,0.4,0.394,0.427,0.387,0.438,0.392,0.389,0.383,0.391,0.402,0.392,0.365]},{"rank":14,"name":"굽네치킨","slug":"goobne-co-kr","value":0.364,"change":-2.7,"series":[0.416,0.425,0.413,0.53,0.542,0.491,0.374,0.392,0.398,0.765,0.774,0.571,0.556,0.364]},{"rank":15,"name":"피자헛","slug":"pizzahut-co-kr","value":0.256,"change":17.4,"series":[0.245,0.251,0.247,0.284,0.376,0.389,0.218,0.241,0.284,0.6,0.737,0.472,0.497,0.256]},{"rank":16,"name":"더본코리아","slug":"theborn-co-kr","value":0.229,"change":-10.5,"series":[0.288,0.272,0.27,0.246,0.198,0.167,0.256,0.28,0.258,0.212,0.149,0.161,0.151,0.229]}]};

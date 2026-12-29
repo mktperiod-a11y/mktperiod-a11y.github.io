@@ -64,6 +64,17 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags i{font-style:normal;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 10px}
 .btn{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+.contact{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;scroll-margin-top:76px}
+.contact label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.contact input:not([type=checkbox]),.contact select,.contact textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;width:100%}
+.contact textarea{resize:vertical;line-height:1.6}
+.contact .agree{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;display:block}
+.contact .trap{position:absolute;left:-9999px;opacity:0}
+.contact button{align-self:flex-start;font:inherit;font-weight:600;padding:12px 26px;border-radius:999px;border:0;background:var(--accent);color:var(--surface);cursor:pointer}
+.contact button:disabled{opacity:.6;cursor:default}
+.status{margin:0;font-size:14px;min-height:1.6em}
+.status[data-kind="ok"]{color:var(--accent);font-weight:600}
+.status[data-kind="bad"]{color:var(--up)}
 .none{padding:28px 4px;color:var(--muted)}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
@@ -106,7 +117,7 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
 <h2>제7조 (약관의 변경)</h2>
 <p>약관을 바꿀 때에는 시행일과 바뀐 내용을 공지사항에 미리 알립니다.</p>
 <h2>제8조 (문의)</h2>
-<p>문의 창구를 준비하고 있습니다. 열리는 대로 공지사항에 알려 드리겠습니다.</p>
+<p>문의는 <a href="support.html#contact">고객센터의 문의 창</a>으로 보내 주세요.</p>
 
 </main>
 <footer class="sitefoot">

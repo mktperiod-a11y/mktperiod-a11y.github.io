@@ -110,7 +110,28 @@ h2{font-size:18px;font-weight:700;margin:0}
 .strip .v{font-size:20px;font-weight:700}
 .strip .c{font-size:12px}
 .strip svg{margin:0}
-.homegrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.homegrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr) 208px;gap:16px;align-items:stretch}
+.sidehist{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px);overflow:auto}
+.sidehist .card-head{padding:14px 14px 8px}
+.sidehist h2{font-size:16px}
+.sidehist .hint{padding:6px 14px 14px;font-size:12px}
+.hist{list-style:none;margin:0;padding:0 6px}
+.hist a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;color:inherit;text-decoration:none;font-size:13px}
+.hist a:hover{background:var(--bg)}
+.hist .av{width:26px;height:26px;font-size:12px}
+.hist .nm{display:flex;flex-direction:column;min-width:0;line-height:1.3;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist small{font-weight:400;color:var(--muted);font-size:12px}
+.home .rank{min-width:0}
+.home .rank th,.home .rank td{padding:7px 8px}
+.home .rank td.pos{width:32px}
+.home .rank .site{white-space:nowrap}
+.home .rank .cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16ch;display:block}
+.home .rank .av{width:26px;height:26px}
+.home .who{gap:8px}
+.fill{flex:1;display:flex;flex-direction:column}
+.fill .also{flex:1}
+.also article{display:flex;flex-direction:column}
+.also ol{flex:1;display:flex;flex-direction:column;justify-content:space-around}
 .homegrid .col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .duo .pane{min-width:0}
@@ -238,6 +259,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+@media (max-width:1320px){.homegrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.sidehist{position:static;grid-column:1/-1;grid-row:1;max-height:none}.sidehist.empty{display:none}.hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.sidehist .hint{display:none}}
 @media (max-width:1100px){.also{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid{grid-template-columns:minmax(0,1fr)}.flowgrid{grid-template-columns:minmax(0,1fr)}.recent{position:static}.board{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}.top5 a:first-child{grid-column:1/-1}.detail .grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
@@ -380,7 +402,7 @@ function chart(series, el) {
     <polyline fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7" points="${line(prev)}"/>
     <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${line(cur)}"/>
     <circle cx="${x(n - 1).toFixed(1)}" cy="${y(cur[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>
-    ${DATA.dates.slice(-7).map((d, i) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${md(d)}</text>`).join('')}</svg>`;
+    ${DATA.dates.slice(-7).map((d, i) => W < 420 && i % 2 ? '' : `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${md(d)}</text>`).join('')}</svg>`;
 }
 function wide(series) {
   const W = 640, H = 170, L = 8, R = 46, T = 10, B = 24, n = series.length;
@@ -451,7 +473,7 @@ const SCREENS = {
     const rows = () => {
       $('tabs').innerHTML = ['', ...CATS.map(c => c.name)].map(n => `<button class="tab" aria-pressed="${n === cat}" data-cat="${esc(n)}">${esc(n || '전체')}</button>`).join('');
       const list = DATA.sites.filter(x => !cat || x.category === cat).slice(0, 20);
-      $('rows').innerHTML = list.map((x, i) => siteRow(x, i + 1).replace('data-site=', `data-href="s/${x.slug}.html" data-site=`)).join('');
+      $('rows').innerHTML = list.map((x, i) => siteRow(x, i + 1).replace('data-site=', `data-href="s/${x.slug}.html" data-site=`).replace(spark(x.series, 84, 26), spark(x.series, 56, 22))).join('');
       $('allLink').href = 'ranking.html' + (cat ? '?c=' + encodeURIComponent(cat) : '');
     };
     const max = Math.max(1, ...DATA.trends.map(t => t.traffic));
@@ -461,12 +483,16 @@ const SCREENS = {
     const movers = DATA.sites.filter(x => x.change != null && x.value >= 0.5).sort((a, b) => b.change - a.change).slice(0, 3);
     const subs = groupBy(DATA.sites, 'sub').filter(g => g.sites.length >= 5 && g.change != null).sort((a, b) => b.change - a.change).filter((g, i, all) => all.findIndex(o => o.sites[0].category === g.sites[0].category) === i).slice(0, 3);  // 분야가 겹치지 않게
     const card = (title, note, href, list) => `<article class="card"><header><a href="${href}"><h3>${esc(title)}</h3></a><span>${note}</span></header><ol>${list.map((x, i) => `<li><a href="s/${x.slug}.html"><span class="no">${i + 1}</span>${avatar(x.name)}<span class="nm">${esc(x.name)}</span><span class="num">${chg(x.change)}</span></a></li>`).join('')}</ol><a class="all" href="${href}">전체 보기 ›</a></article>`;
-    $('also').innerHTML = card('많이 오른 사이트', '지난주 대비', 'ranking.html', movers) + subs.map(g => card(g.name, `${esc(g.sites[0].category)} · ${chg(g.change)}`, `ranking.html?c=${encodeURIComponent(g.sites[0].category)}&s=${encodeURIComponent(g.name)}`, g.sites.slice(0, 3))).join('');
+    const fit = n => { $('also').innerHTML = also(n); };
+    const also = n => card('많이 오른 사이트', '지난주 대비', 'ranking.html', moversAll.slice(0, n)) + subs.map(g => card(g.name, `${esc(g.sites[0].category)} · ${chg(g.change)}`, `ranking.html?c=${encodeURIComponent(g.sites[0].category)}&s=${encodeURIComponent(g.name)}`, g.sites.slice(0, n))).join('');
+    const moversAll = DATA.sites.filter(x => x.change != null && x.value >= 0.5).sort((a, b) => b.change - a.change);
     const recent = () => {
       let list = []; try { list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
       list = list.map(r => DATA.sites.find(x => x.slug === r)).filter(Boolean);
-      $('recent').innerHTML = list.map(x => `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span>${esc(x.name)}</span></a></li>`).join('');
-      $('recentCard').hidden = !list.length;
+      $('recent').innerHTML = list.map(x => `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span class="nm">${esc(x.name)}<small>${overall(x.name)}위 · ${chg(x.change)}</small></span></a></li>`).join('');
+      $('recentHint').textContent = list.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다.';
+      $('recentClear').hidden = !list.length;
+      $('recentCard').classList.toggle('empty', !list.length);
     };
     $('recentClear').addEventListener('click', () => { try { localStorage.removeItem('recent'); } catch (e) {} recent(); });
     addEventListener('pageshow', recent); recent();
@@ -474,8 +500,9 @@ const SCREENS = {
       const f = e.target.closest('[data-focus]'), c = e.target.closest('[data-cat]');
       if (f) { focus = f.dataset.focus; rise(); } else if (c) { cat = c.dataset.cat; rows(); } else goRow(e);
     });
-    addEventListener('resize', rise);
-    rise(); rows();
+    const layout = () => { fit(3); if (innerWidth <= 1100) return; const room = $('also').clientHeight - 120; fit(Math.max(3, Math.min(6, Math.floor(room / 58)))); };
+    addEventListener('resize', () => { rise(); layout(); });
+    rise(); rows(); layout(); addEventListener('load', layout); addEventListener('pageshow', layout);
   },
 
   industry() {

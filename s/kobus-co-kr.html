@@ -11,15 +11,15 @@
 /* 레이아웃: 상단 바 + 머리(이름·분류) + 순위 4칸 + 2단(왼쪽 추이 차트, 오른쪽 같은 분류 순위·참고 지표) + 하단 안내 */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#0a5560; --accent-soft:#e0eef0; --up:#c9342b; --down:#55606c; --deep:#0a363e; --on-deep:#ffffff;
+  --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#1f5fd0; --deep:#0a363e; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -38,6 +38,7 @@ main{max-width:1280px;margin:0 auto;padding:24px clamp(16px,2vw,32px) 56px;displ
 .head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:700;flex:none}
 h1{font-size:clamp(26px,3vw,36px);line-height:1.3;margin:0;letter-spacing:-.01em}
+.av.ico{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;object-fit:contain}
 .head .sub{color:var(--muted);font-size:14px}
 .head .go{margin-left:auto;padding:9px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;background:var(--surface)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
@@ -87,7 +88,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
 <main>
   <div class="crumb" id="crumb"></div>
@@ -120,7 +121,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"고속버스 티머니","domain":"kobus.co.kr","category":"여행","sub":"철도/버스","value":0.407,"change":-7.1,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.402,0.402,0.437,0.454,0.367,0.355,0.438,0.416,0.414,0.422,0.312,0.28,0.351,0.407],"weekly":[["2025-12-29",0.293],["2026-01-05",0.326],["2026-01-12",0.361],["2026-01-19",0.385],["2026-01-26",0.356],["2026-02-02",0.403],["2026-02-09",0.524],["2026-02-16",0.388],["2026-02-23",0.38],["2026-03-02",0.288],["2026-03-09",0.322],["2026-03-16",0.332],["2026-03-23",0.359],["2026-03-30",0.376],["2026-04-06",0.403],["2026-04-13",0.414],["2026-04-20",0.461],["2026-04-27",0.623],["2026-05-04",0.408],["2026-05-11",0.427],["2026-05-18",0.485],["2026-05-25",0.491],["2026-06-01",0.342],["2026-06-08",0.365],["2026-06-15",0.372],["2026-06-22",0.38],["2026-06-29",0.371],["2026-07-06",0.388],["2026-07-13",0.428],["2026-07-20",0.414],["2026-07-27",0.451],["2026-08-03",0.415],["2026-08-10",0.491],["2026-08-17",0.369],["2026-08-24",0.357],["2026-08-31",0.396],["2026-09-07",0.707],["2026-09-14",0.566],["2026-09-21",0.586],["2026-09-28",0.467],["2026-10-05",0.429],["2026-10-12",0.382],["2026-10-19",0.394],["2026-10-26",0.371],["2026-11-02",0.392],["2026-11-09",0.375],["2026-11-16",0.396],["2026-11-23",0.385],["2026-11-30",0.377],["2026-12-07",0.389],["2026-12-14",0.408],["2026-12-21",0.376],["2026-12-28",0.058]],"tranco":210840,"app":null,"rank":322,"total":1000,"catRank":28,"catTotal":84,"subRank":3,"subTotal":8,"scope":"철도/버스","scopeTotal":8,"peers":[{"rank":1,"name":"코레일","slug":"korail-com","value":1.559,"change":-6.9,"series":[1.761,1.782,1.688,1.666,1.041,0.971,1.674,1.5,1.52,1.453,0.924,0.876,0.955,1.559]},{"rank":2,"name":"K-패스","slug":"korea-pass-kr","value":0.442,"change":10.0,"series":[0.431,0.418,0.379,0.368,0.255,0.271,0.402,0.378,0.36,0.318,0.232,0.248,0.282,0.442]},{"rank":3,"name":"고속버스 티머니","slug":"kobus-co-kr","value":0.407,"change":-7.1,"series":[0.402,0.402,0.437,0.454,0.367,0.355,0.438,0.416,0.414,0.422,0.312,0.28,0.351,0.407]},{"rank":4,"name":"SRT","slug":"srail-kr","value":0.185,"change":3.9,"series":[0.207,0.193,0.193,0.188,0.136,0.138,0.178,0.176,0.172,0.162,0.118,0.124,0.137,0.185]},{"rank":5,"name":"레츠코레일","slug":"letskorail-com","value":0.152,"change":0.0,"series":[0.15,0.157,0.149,0.139,0.077,0.075,0.152,0.139,0.137,0.13,0.071,0.07,0.075,0.152]}]};
+const P = {"name":"고속버스 티머니","domain":"kobus.co.kr","category":"여행","sub":"철도/버스","value":0.407,"change":-7.1,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.402,0.402,0.437,0.454,0.367,0.355,0.438,0.416,0.414,0.422,0.312,0.28,0.351,0.407],"weekly":[["2025-12-29",0.293],["2026-01-05",0.326],["2026-01-12",0.361],["2026-01-19",0.385],["2026-01-26",0.356],["2026-02-02",0.403],["2026-02-09",0.524],["2026-02-16",0.388],["2026-02-23",0.38],["2026-03-02",0.288],["2026-03-09",0.322],["2026-03-16",0.332],["2026-03-23",0.359],["2026-03-30",0.376],["2026-04-06",0.403],["2026-04-13",0.414],["2026-04-20",0.461],["2026-04-27",0.623],["2026-05-04",0.408],["2026-05-11",0.427],["2026-05-18",0.485],["2026-05-25",0.491],["2026-06-01",0.342],["2026-06-08",0.365],["2026-06-15",0.372],["2026-06-22",0.38],["2026-06-29",0.371],["2026-07-06",0.388],["2026-07-13",0.428],["2026-07-20",0.414],["2026-07-27",0.451],["2026-08-03",0.415],["2026-08-10",0.491],["2026-08-17",0.369],["2026-08-24",0.357],["2026-08-31",0.396],["2026-09-07",0.707],["2026-09-14",0.566],["2026-09-21",0.586],["2026-09-28",0.467],["2026-10-05",0.429],["2026-10-12",0.382],["2026-10-19",0.394],["2026-10-26",0.371],["2026-11-02",0.392],["2026-11-09",0.375],["2026-11-16",0.396],["2026-11-23",0.385],["2026-11-30",0.377],["2026-12-07",0.389],["2026-12-14",0.408],["2026-12-21",0.376],["2026-12-28",0.058]],"tranco":210840,"app":null,"icon":false,"slug":"kobus-co-kr","rank":322,"total":1000,"catRank":28,"catTotal":84,"subRank":3,"subTotal":8,"scope":"철도/버스","scopeTotal":8,"peers":[{"rank":1,"name":"코레일","slug":"korail-com","value":1.559,"change":-6.9,"series":[1.761,1.782,1.688,1.666,1.041,0.971,1.674,1.5,1.52,1.453,0.924,0.876,0.955,1.559]},{"rank":2,"name":"K-패스","slug":"korea-pass-kr","value":0.442,"change":10.0,"series":[0.431,0.418,0.379,0.368,0.255,0.271,0.402,0.378,0.36,0.318,0.232,0.248,0.282,0.442]},{"rank":3,"name":"고속버스 티머니","slug":"kobus-co-kr","value":0.407,"change":-7.1,"series":[0.402,0.402,0.437,0.454,0.367,0.355,0.438,0.416,0.414,0.422,0.312,0.28,0.351,0.407]},{"rank":4,"name":"SRT","slug":"srail-kr","value":0.185,"change":3.9,"series":[0.207,0.193,0.193,0.188,0.136,0.138,0.178,0.176,0.172,0.162,0.118,0.124,0.137,0.185]},{"rank":5,"name":"레츠코레일","slug":"letskorail-com","value":0.152,"change":0.0,"series":[0.15,0.157,0.149,0.139,0.077,0.075,0.152,0.139,0.137,0.13,0.071,0.07,0.075,0.152]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);
@@ -156,8 +157,8 @@ function draw() {
   document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === range));
 }
 
-$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
-$('head').innerHTML = `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>
+$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
+$('head').innerHTML = `${P.icon ? `<img class="av ico" src="../icons/${P.slug}.png" alt="" width="56" height="56">` : `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>`}
   <div><h1>${esc(P.name)}</h1><div class="sub">${P.domain ? esc(P.domain) + ' · ' : ''}${esc(P.category)} › ${esc(P.sub)}</div></div>
   ${P.domain ? `<a class="go" href="https://${esc(P.domain)}" target="_blank" rel="noopener nofollow">사이트 바로가기 ↗</a>` : ''}`;
 $('stats').innerHTML = [

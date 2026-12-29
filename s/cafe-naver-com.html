@@ -11,15 +11,15 @@
 /* 레이아웃: 상단 바 + 머리(이름·분류) + 순위 4칸 + 2단(왼쪽 추이 차트, 오른쪽 같은 분류 순위·참고 지표) + 하단 안내 */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#0a5560; --accent-soft:#e0eef0; --up:#c9342b; --down:#55606c; --deep:#0a363e; --on-deep:#ffffff;
+  --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#1f5fd0; --deep:#0a363e; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -38,6 +38,7 @@ main{max-width:1280px;margin:0 auto;padding:24px clamp(16px,2vw,32px) 56px;displ
 .head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:700;flex:none}
 h1{font-size:clamp(26px,3vw,36px);line-height:1.3;margin:0;letter-spacing:-.01em}
+.av.ico{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;object-fit:contain}
 .head .sub{color:var(--muted);font-size:14px}
 .head .go{margin-left:auto;padding:9px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;background:var(--surface)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
@@ -87,7 +88,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
 <main>
   <div class="crumb" id="crumb"></div>
@@ -120,7 +121,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"네이버 카페","domain":"cafe.naver.com","category":"커뮤니티/SNS","sub":"블로그","value":1.341,"change":0.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.365,1.373,1.397,1.439,1.188,1.165,1.341,1.31,1.331,1.298,1.139,1.172,1.182,1.341],"weekly":[["2025-12-29",1.53],["2026-01-05",1.601],["2026-01-12",1.625],["2026-01-19",1.603],["2026-01-26",1.657],["2026-02-02",1.676],["2026-02-09",1.589],["2026-02-16",1.474],["2026-02-23",1.595],["2026-03-02",1.6],["2026-03-09",1.626],["2026-03-16",1.602],["2026-03-23",1.572],["2026-03-30",1.564],["2026-04-06",1.539],["2026-04-13",1.534],["2026-04-20",1.503],["2026-04-27",1.446],["2026-05-04",1.47],["2026-05-11",1.511],["2026-05-18",1.618],["2026-05-25",1.611],["2026-06-01",1.623],["2026-06-08",1.595],["2026-06-15",1.591],["2026-06-22",1.539],["2026-06-29",1.567],["2026-07-06",1.551],["2026-07-13",1.536],["2026-07-20",1.547],["2026-07-27",1.566],["2026-08-03",1.572],["2026-08-10",1.519],["2026-08-17",1.501],["2026-08-24",1.48],["2026-08-31",1.516],["2026-09-07",1.478],["2026-09-14",1.456],["2026-09-21",1.307],["2026-09-28",1.399],["2026-10-05",1.328],["2026-10-12",1.37],["2026-10-19",1.362],["2026-10-26",1.369],["2026-11-02",1.366],["2026-11-09",1.353],["2026-11-16",1.359],["2026-11-23",1.334],["2026-11-30",1.358],["2026-12-07",1.345],["2026-12-14",1.305],["2026-12-21",1.225],["2026-12-28",0.187]],"tranco":null,"app":null,"rank":143,"total":1000,"catRank":14,"catTotal":81,"subRank":2,"subTotal":15,"scope":"블로그","scopeTotal":15,"peers":[{"rank":1,"name":"다음 카페","slug":"cafe-daum-net","value":1.705,"change":1.1,"series":[1.692,1.66,1.635,1.607,1.339,1.404,1.687,1.692,1.658,1.64,1.325,1.373,1.386,1.705]},{"rank":2,"name":"네이버 카페","slug":"cafe-naver-com","value":1.341,"change":0.0,"series":[1.365,1.373,1.397,1.439,1.188,1.165,1.341,1.31,1.331,1.298,1.139,1.172,1.182,1.341]},{"rank":3,"name":"네이버 블로그","slug":"blog-naver-com","value":0.54,"change":-12.2,"series":[0.627,0.613,0.573,0.556,0.525,0.556,0.615,0.575,0.535,0.497,0.451,0.474,0.486,0.54]},{"rank":4,"name":"아임웹","slug":"imweb-me","value":0.218,"change":-4.8,"series":[0.22,0.211,0.214,0.192,0.095,0.114,0.229,0.201,0.201,0.172,0.081,0.085,0.089,0.218]},{"rank":5,"name":"티스토리","slug":"tistory-com","value":0.167,"change":-8.7,"series":[0.194,0.199,0.19,0.187,0.115,0.12,0.183,0.176,0.166,0.152,0.089,0.105,0.108,0.167]}]};
+const P = {"name":"네이버 카페","domain":"cafe.naver.com","category":"커뮤니티/SNS","sub":"블로그","value":1.341,"change":0.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.365,1.373,1.397,1.439,1.188,1.165,1.341,1.31,1.331,1.298,1.139,1.172,1.182,1.341],"weekly":[["2025-12-29",1.53],["2026-01-05",1.601],["2026-01-12",1.625],["2026-01-19",1.603],["2026-01-26",1.657],["2026-02-02",1.676],["2026-02-09",1.589],["2026-02-16",1.474],["2026-02-23",1.595],["2026-03-02",1.6],["2026-03-09",1.626],["2026-03-16",1.602],["2026-03-23",1.572],["2026-03-30",1.564],["2026-04-06",1.539],["2026-04-13",1.534],["2026-04-20",1.503],["2026-04-27",1.446],["2026-05-04",1.47],["2026-05-11",1.511],["2026-05-18",1.618],["2026-05-25",1.611],["2026-06-01",1.623],["2026-06-08",1.595],["2026-06-15",1.591],["2026-06-22",1.539],["2026-06-29",1.567],["2026-07-06",1.551],["2026-07-13",1.536],["2026-07-20",1.547],["2026-07-27",1.566],["2026-08-03",1.572],["2026-08-10",1.519],["2026-08-17",1.501],["2026-08-24",1.48],["2026-08-31",1.516],["2026-09-07",1.478],["2026-09-14",1.456],["2026-09-21",1.307],["2026-09-28",1.399],["2026-10-05",1.328],["2026-10-12",1.37],["2026-10-19",1.362],["2026-10-26",1.369],["2026-11-02",1.366],["2026-11-09",1.353],["2026-11-16",1.359],["2026-11-23",1.334],["2026-11-30",1.358],["2026-12-07",1.345],["2026-12-14",1.305],["2026-12-21",1.225],["2026-12-28",0.187]],"tranco":null,"app":null,"icon":false,"slug":"cafe-naver-com","rank":143,"total":1000,"catRank":14,"catTotal":81,"subRank":2,"subTotal":15,"scope":"블로그","scopeTotal":15,"peers":[{"rank":1,"name":"다음 카페","slug":"cafe-daum-net","value":1.705,"change":1.1,"series":[1.692,1.66,1.635,1.607,1.339,1.404,1.687,1.692,1.658,1.64,1.325,1.373,1.386,1.705]},{"rank":2,"name":"네이버 카페","slug":"cafe-naver-com","value":1.341,"change":0.0,"series":[1.365,1.373,1.397,1.439,1.188,1.165,1.341,1.31,1.331,1.298,1.139,1.172,1.182,1.341]},{"rank":3,"name":"네이버 블로그","slug":"blog-naver-com","value":0.54,"change":-12.2,"series":[0.627,0.613,0.573,0.556,0.525,0.556,0.615,0.575,0.535,0.497,0.451,0.474,0.486,0.54]},{"rank":4,"name":"아임웹","slug":"imweb-me","value":0.218,"change":-4.8,"series":[0.22,0.211,0.214,0.192,0.095,0.114,0.229,0.201,0.201,0.172,0.081,0.085,0.089,0.218]},{"rank":5,"name":"티스토리","slug":"tistory-com","value":0.167,"change":-8.7,"series":[0.194,0.199,0.19,0.187,0.115,0.12,0.183,0.176,0.166,0.152,0.089,0.105,0.108,0.167]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);
@@ -156,8 +157,8 @@ function draw() {
   document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === range));
 }
 
-$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
-$('head').innerHTML = `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>
+$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
+$('head').innerHTML = `${P.icon ? `<img class="av ico" src="../icons/${P.slug}.png" alt="" width="56" height="56">` : `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>`}
   <div><h1>${esc(P.name)}</h1><div class="sub">${P.domain ? esc(P.domain) + ' · ' : ''}${esc(P.category)} › ${esc(P.sub)}</div></div>
   ${P.domain ? `<a class="go" href="https://${esc(P.domain)}" target="_blank" rel="noopener nofollow">사이트 바로가기 ↗</a>` : ''}`;
 $('stats').innerHTML = [

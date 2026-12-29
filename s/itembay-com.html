@@ -11,15 +11,15 @@
 /* 레이아웃: 상단 바 + 머리(이름·분류) + 순위 4칸 + 2단(왼쪽 추이 차트, 오른쪽 같은 분류 순위·참고 지표) + 하단 안내 */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#0a5560; --accent-soft:#e0eef0; --up:#c9342b; --down:#55606c; --deep:#0a363e; --on-deep:#ffffff;
+  --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#1f5fd0; --deep:#0a363e; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -38,6 +38,7 @@ main{max-width:1280px;margin:0 auto;padding:24px clamp(16px,2vw,32px) 56px;displ
 .head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:700;flex:none}
 h1{font-size:clamp(26px,3vw,36px);line-height:1.3;margin:0;letter-spacing:-.01em}
+.av.ico{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;object-fit:contain}
 .head .sub{color:var(--muted);font-size:14px}
 .head .go{margin-left:auto;padding:9px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;background:var(--surface)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
@@ -87,7 +88,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
 <main>
   <div class="crumb" id="crumb"></div>
@@ -120,7 +121,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"아이템베이","domain":"itembay.com","category":"게임","sub":"게임정보","value":0.406,"change":-2.9,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.454,0.426,0.425,0.426,0.399,0.406,0.418,0.406,0.404,0.407,0.408,0.4,0.396,0.406],"weekly":[["2025-12-29",0.436],["2026-01-05",0.424],["2026-01-12",0.444],["2026-01-19",0.444],["2026-01-26",0.444],["2026-02-02",0.5],["2026-02-09",0.766],["2026-02-16",0.831],["2026-02-23",0.929],["2026-03-02",0.851],["2026-03-09",0.881],["2026-03-16",0.767],["2026-03-23",0.698],["2026-03-30",0.656],["2026-04-06",0.675],["2026-04-13",0.654],["2026-04-20",0.604],["2026-04-27",0.588],["2026-05-04",0.555],["2026-05-11",0.513],["2026-05-18",0.498],["2026-05-25",0.52],["2026-06-01",0.52],["2026-06-08",0.506],["2026-06-15",0.469],["2026-06-22",0.448],["2026-06-29",0.437],["2026-07-06",0.438],["2026-07-13",0.435],["2026-07-20",0.407],["2026-07-27",0.398],["2026-08-03",0.386],["2026-08-10",0.388],["2026-08-17",0.393],["2026-08-24",0.431],["2026-08-31",0.451],["2026-09-07",0.433],["2026-09-14",0.415],["2026-09-21",0.395],["2026-09-28",0.393],["2026-10-05",0.378],["2026-10-12",0.38],["2026-10-19",0.372],["2026-10-26",0.37],["2026-11-02",0.365],["2026-11-09",0.373],["2026-11-16",0.381],["2026-11-23",0.36],["2026-11-30",0.394],["2026-12-07",0.409],["2026-12-14",0.411],["2026-12-21",0.397],["2026-12-28",0.057]],"tranco":178360,"app":null,"rank":324,"total":1000,"catRank":10,"catTotal":79,"subRank":5,"subTotal":20,"scope":"게임정보","scopeTotal":20,"peers":[{"rank":3,"name":"아이템매니아","slug":"itemmania-com","value":2.284,"change":-2.9,"series":[2.76,2.368,2.419,2.374,2.323,2.369,2.352,2.258,2.335,2.262,2.222,2.273,2.287,2.284]},{"rank":4,"name":"로아와","slug":"loawa-com","value":0.556,"change":151.6,"series":[0.08,0.456,0.124,0.104,0.183,0.198,0.221,0.206,0.635,0.723,0.555,0.526,0.557,0.556]},{"rank":5,"name":"아이템베이","slug":"itembay-com","value":0.406,"change":-2.9,"series":[0.454,0.426,0.425,0.426,0.399,0.406,0.418,0.406,0.404,0.407,0.408,0.4,0.396,0.406]},{"rank":6,"name":"딥롤","slug":"deeplol-gg","value":0.29,"change":-4.3,"series":[0.292,0.307,0.307,0.311,0.313,0.325,0.303,0.291,0.276,0.267,0.295,0.301,0.298,0.29]},{"rank":7,"name":"닥지지","slug":"dak-gg","value":0.225,"change":2.3,"series":[0.225,0.219,0.221,0.222,0.234,0.232,0.22,0.215,0.204,0.204,0.218,0.231,0.242,0.225]}]};
+const P = {"name":"아이템베이","domain":"itembay.com","category":"게임","sub":"게임정보","value":0.406,"change":-2.9,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.454,0.426,0.425,0.426,0.399,0.406,0.418,0.406,0.404,0.407,0.408,0.4,0.396,0.406],"weekly":[["2025-12-29",0.436],["2026-01-05",0.424],["2026-01-12",0.444],["2026-01-19",0.444],["2026-01-26",0.444],["2026-02-02",0.5],["2026-02-09",0.766],["2026-02-16",0.831],["2026-02-23",0.929],["2026-03-02",0.851],["2026-03-09",0.881],["2026-03-16",0.767],["2026-03-23",0.698],["2026-03-30",0.656],["2026-04-06",0.675],["2026-04-13",0.654],["2026-04-20",0.604],["2026-04-27",0.588],["2026-05-04",0.555],["2026-05-11",0.513],["2026-05-18",0.498],["2026-05-25",0.52],["2026-06-01",0.52],["2026-06-08",0.506],["2026-06-15",0.469],["2026-06-22",0.448],["2026-06-29",0.437],["2026-07-06",0.438],["2026-07-13",0.435],["2026-07-20",0.407],["2026-07-27",0.398],["2026-08-03",0.386],["2026-08-10",0.388],["2026-08-17",0.393],["2026-08-24",0.431],["2026-08-31",0.451],["2026-09-07",0.433],["2026-09-14",0.415],["2026-09-21",0.395],["2026-09-28",0.393],["2026-10-05",0.378],["2026-10-12",0.38],["2026-10-19",0.372],["2026-10-26",0.37],["2026-11-02",0.365],["2026-11-09",0.373],["2026-11-16",0.381],["2026-11-23",0.36],["2026-11-30",0.394],["2026-12-07",0.409],["2026-12-14",0.411],["2026-12-21",0.397],["2026-12-28",0.057]],"tranco":178360,"app":null,"icon":true,"slug":"itembay-com","rank":324,"total":1000,"catRank":10,"catTotal":79,"subRank":5,"subTotal":20,"scope":"게임정보","scopeTotal":20,"peers":[{"rank":3,"name":"아이템매니아","slug":"itemmania-com","value":2.284,"change":-2.9,"series":[2.76,2.368,2.419,2.374,2.323,2.369,2.352,2.258,2.335,2.262,2.222,2.273,2.287,2.284]},{"rank":4,"name":"로아와","slug":"loawa-com","value":0.556,"change":151.6,"series":[0.08,0.456,0.124,0.104,0.183,0.198,0.221,0.206,0.635,0.723,0.555,0.526,0.557,0.556]},{"rank":5,"name":"아이템베이","slug":"itembay-com","value":0.406,"change":-2.9,"series":[0.454,0.426,0.425,0.426,0.399,0.406,0.418,0.406,0.404,0.407,0.408,0.4,0.396,0.406]},{"rank":6,"name":"딥롤","slug":"deeplol-gg","value":0.29,"change":-4.3,"series":[0.292,0.307,0.307,0.311,0.313,0.325,0.303,0.291,0.276,0.267,0.295,0.301,0.298,0.29]},{"rank":7,"name":"닥지지","slug":"dak-gg","value":0.225,"change":2.3,"series":[0.225,0.219,0.221,0.222,0.234,0.232,0.22,0.215,0.204,0.204,0.218,0.231,0.242,0.225]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);
@@ -156,8 +157,8 @@ function draw() {
   document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === range));
 }
 
-$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
-$('head').innerHTML = `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>
+$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
+$('head').innerHTML = `${P.icon ? `<img class="av ico" src="../icons/${P.slug}.png" alt="" width="56" height="56">` : `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>`}
   <div><h1>${esc(P.name)}</h1><div class="sub">${P.domain ? esc(P.domain) + ' · ' : ''}${esc(P.category)} › ${esc(P.sub)}</div></div>
   ${P.domain ? `<a class="go" href="https://${esc(P.domain)}" target="_blank" rel="noopener nofollow">사이트 바로가기 ↗</a>` : ''}`;
 $('stats').innerHTML = [

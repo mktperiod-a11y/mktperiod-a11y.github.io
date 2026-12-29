@@ -10,15 +10,15 @@
 /* 레이아웃: 상단 바 + 가운데 한 단(읽기 폭)의 안내 문서 + 하단 안내 링크 */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#0a5560; --accent-soft:#e0eef0; --up:#c9342b; --down:#55606c; --deep:#0a363e; --on-deep:#ffffff;
+  --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#1f5fd0; --deep:#0a363e; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -99,7 +99,7 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="ranking.html">랭킹</a><a href="about.html">서비스 소개</a><a href="support.html">자주 묻는 질문</a><a href="contact.html">문의하기</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="ranking.html">랭킹</a><a href="industry.html">산업 동향</a><a href="about.html">서비스 소개</a><a href="support.html">자주 묻는 질문</a><a href="contact.html">문의하기</a></nav>
 </header>
 <main>
 <h1>문의하기</h1>

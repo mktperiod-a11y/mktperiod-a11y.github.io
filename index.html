@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* 한 틀에서 세 화면을 만든다. 홈: 요약(상위 5곳 → 분야 지도 → 상위 10곳 | 많이 오른 곳·인기 검색어).
-   랭킹: 분야·세부 분류로 좁히는 전체 표. 분야 탐색: 파고드는 지도 + 현재 범위의 흐름과 목록. */
+/* 한 틀에서 세 화면을 만든다. 홈: 산업 동향(파고드는 분야 지도 → 그 범위의 순위 표 | 조회 내역).
+   랭킹: 분야·세부 분류로 좁히는 전체 표. */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
   --accent:#0a5560; --accent-soft:#e0eef0; --up:#c9342b; --down:#55606c;
@@ -63,7 +63,7 @@ h2{font-size:18px;font-weight:700;margin:0}
 .crumbs button[aria-current="true"]{color:var(--ink);cursor:default}
 .crumbs span{color:var(--muted)}
 .tree{position:relative;margin:0 14px;aspect-ratio:16/5;min-height:260px;overflow:hidden;border-radius:10px}
-.explore .tree{aspect-ratio:16/6;min-height:340px}
+.tree{aspect-ratio:16/6;min-height:340px}
 .tile{position:absolute;padding:2px;border:0;background:none;cursor:pointer;font:inherit;text-decoration:none;display:block}
 .tree.anim .tile{transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .tile > span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;height:100%;border-radius:8px;overflow:hidden;padding:6px;text-align:center;line-height:1.25}
@@ -99,8 +99,14 @@ h2{font-size:18px;font-weight:700;margin:0}
 .cat-card li .num{font-size:12px}
 .cat-card .all{padding:10px 16px 12px;font-size:13px;font-weight:500;text-decoration:none;border-top:1px solid var(--line);margin-top:6px}
 /* 배치 */
+.flowgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.flowgrid .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.recent{position:sticky;top:72px}
+.recent .list li a{grid-template-columns:30px minmax(0,1fr) auto auto}
+.recent .nm{display:flex;flex-direction:column;line-height:1.3}
+.recent .sub2{margin:0}
+.clear{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:2px 4px}
 .board{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
-.explore .board{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .list{list-style:none;margin:0;padding:0 8px 10px}
 .list li a,.list li.plain{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;color:inherit;text-decoration:none}
@@ -155,12 +161,12 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
-@media (max-width:1100px){.board,.explore .board{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.flowgrid{grid-template-columns:minmax(0,1fr)}.recent{position:static}.board{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}.top5 a:first-child{grid-column:1/-1}.detail .grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .cats{grid-template-columns:minmax(0,1fr)}
   .topbar{flex-wrap:wrap;padding-top:8px;row-gap:0}.menu{order:9;flex:1 0 100%;height:40px}.menu a{padding:0 10px}.basis{display:none}
-  .tree,.explore .tree{aspect-ratio:1/1}.method dl{grid-template-columns:minmax(0,1fr);gap:2px}.method dd{margin-bottom:8px}
+  .tree{aspect-ratio:1/1}.method dl{grid-template-columns:minmax(0,1fr);gap:2px}.method dd{margin-bottom:8px}
 }
 </style>
 </head>
@@ -170,37 +176,33 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav class="menu" aria-label="주 메뉴"><a href="./" data-nav="home">홈</a><a href="ranking.html" data-nav="ranking">랭킹</a><a href="explore.html" data-nav="explore">분야 탐색</a><a href="about.html">서비스 소개</a></nav>
+  <nav class="menu" aria-label="주 메뉴"><a href="./" data-nav="home">홈</a><a href="ranking.html" data-nav="ranking">랭킹</a><a href="about.html">서비스 소개</a></nav>
   <form class="find" action="ranking.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off"></form>
   <div class="basis" id="basis"></div>
 </header>
 <main>
 
-  <div class="intro"><h1>지금 가장 많이 검색되는 사이트</h1><p class="lead" id="lead"></p></div>
-  <div class="top5" id="top5"></div>
-  <section aria-labelledby="catTitle">
-    <div class="sec-head"><h2 id="catTitle">분야별 순위</h2><a href="explore.html">분야 지도로 보기 →</a></div>
-    <div class="cats" id="cats"></div>
-  </section>
-  <div class="board">
-    <section class="card" aria-labelledby="rankTitle">
-      <div class="card-head"><h2 id="rankTitle">사이트 랭킹 상위 10곳</h2><span class="note" id="rankCount"></span></div>
-      <div class="table-wrap"><table class="rank"><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="rows"></tbody></table></div>
-      <a class="golink" href="ranking.html" id="allLink"></a>
-    </section>
-    <div class="side">
-      <section class="card" aria-labelledby="moverTitle">
-        <div class="card-head"><h2 id="moverTitle">많이 오른 사이트</h2><span class="note">지난주 같은 요일 대비</span></div>
-        <ol class="list" id="moverList"></ol>
+
+  <div class="intro"><h1>산업 동향</h1><p class="lead" id="lead"></p></div>
+  <div class="flowgrid">
+    <div class="col">
+      <section class="card" aria-label="분야 지도">
+        <div class="card-head"><nav class="crumbs" id="crumbs" aria-label="현재 위치"></nav><div class="scale" aria-label="색 범례: 지난주 같은 요일 대비"><span>내림</span><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="z"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><span>오름</span></div></div>
+        <div class="tree" id="tree"></div>
+        <p class="hint" id="treeHint"></p>
       </section>
-      <section class="card" aria-labelledby="liveTitle">
-        <div class="card-head"><h2 id="liveTitle">실시간 인기 검색어</h2><span class="note" id="liveSub"></span></div>
-        <ol class="list" id="trend"></ol>
+      <section class="card" aria-labelledby="scopeTitle">
+        <div class="card-head"><h2 id="scopeTitle"></h2><span class="note" id="scopeCount"></span></div>
+        <div class="table-wrap"><table class="rank"><thead id="scopeHead"></thead><tbody id="scopeRows"></tbody></table></div>
+        <a class="golink" id="scopeLink" href="ranking.html"></a>
       </section>
     </div>
+    <aside class="card recent" aria-labelledby="recentTitle">
+      <div class="card-head"><h2 id="recentTitle">조회 내역</h2><button type="button" class="clear" id="recentClear" hidden>지우기</button></div>
+      <ol class="list" id="recent"></ol>
+      <p class="hint" id="recentHint"></p>
+    </aside>
   </div>
-
-
 
 </main>
 <div class="tip" id="tip" hidden></div>
@@ -257,7 +259,7 @@ function drawTree(items, from, attrs) {
   const pos = (t, f) => f ? `left:${f.x + t.x * f.w / 100}%;top:${f.y + t.y * f.h / 100}%;width:${t.w * f.w / 100}%;height:${t.h * f.h / 100}%` : `left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%`;
   el.classList.remove('anim');
   el.innerHTML = tiles.map((t, i) => { const a = attrs(t.n); return `<${a.href ? 'a href="' + a.href + '"' : 'button type="button"'} class="tile" data-i="${i}" ${a.data || ''} style="${pos(t, from)}"
-    aria-label="${esc(t.n.name)}, 지수 ${fmt(t.n.value)}, 지난주 대비 ${pct(t.n.change)}"><span class="${band(t.n.change)}">${t.w > 8 && t.h > 20 ? `<b>${t.n.site ? avatar(t.n.name) : ''}${esc(t.n.name)}</b><small>${pct(t.n.change)}</small>` : t.w > 4.5 && t.h > 9 ? `<small>${esc(t.n.name.split('/')[0])}</small>` : ''}</span></${a.href ? 'a' : 'button'}>`; }).join('');
+    aria-label="${esc(t.n.name)}, 지수 ${fmt(t.n.value)}, 지난주 대비 ${pct(t.n.change)}"><span class="${band(t.n.change)}">${t.w > 8 && t.h > 20 && t.w * el.clientWidth / 100 > [...t.n.name].length * 17 + (t.n.site ? 40 : 12) ? `<b>${t.n.site ? avatar(t.n.name) : ''}${esc(t.n.name)}</b><small>${pct(t.n.change)}</small>` : t.w > 4.5 && t.h > 9 ? `<small>${esc(t.n.name.split('/')[0])}</small>` : ''}</span></${a.href ? 'a' : 'button'}>`; }).join('');
   if (from && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('anim'); el.querySelectorAll('.tile').forEach((b, i) => b.style.cssText = pos(tiles[i])); }));
   else el.querySelectorAll('.tile').forEach((b, i) => b.style.cssText = pos(tiles[i]));
 }
@@ -307,22 +309,6 @@ document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === MOD
 const goRow = e => { const r = e.target.closest('tr.go[data-href]'); if (r && !e.target.closest('a')) location.href = r.dataset.href; };
 
 const SCREENS = {
-  home() {
-    $('lead').innerHTML = `국내 주요 사이트 <b>${DATA.sites.length.toLocaleString("ko-KR")}곳</b>의 이름이 네이버에서 얼마나 검색되는지를 <b>${CATS.length}개 분야</b>로 나눠 순위로 보여 줍니다. ${md(last)} 기준입니다.`;
-    $('top5').innerHTML = DATA.sites.slice(0, 5).map((s, i) => `<a href="s/${s.slug}.html"><span class="no">${i + 1}위</span><span class="nm">${esc(s.name)}</span><span class="ct">${esc(s.category)}</span><span class="ch num">지난주보다 ${chg(s.change)}</span></a>`).join('');
-    $('cats').innerHTML = CATS.map(c => `<article class="cat-card"><header><a href="ranking.html?c=${encodeURIComponent(c.name)}"><h3>${esc(c.name)}</h3></a><span class="num">${chg(c.change)}</span></header>
-      <ol>${c.sites.slice(0, 5).map((x, i) => `<li><a href="s/${x.slug}.html"><span class="no">${i + 1}</span><span class="nm">${esc(x.name)}</span><span class="num">${chg(x.change)}</span></a></li>`).join('')}</ol>
-      <a class="all" href="ranking.html?c=${encodeURIComponent(c.name)}">${c.sites.length}곳 모두 보기 →</a></article>`).join('');
-    $('rankCount').textContent = `전체 ${DATA.sites.length.toLocaleString("ko-KR")}곳 중`;
-    $('rows').innerHTML = DATA.sites.slice(0, 10).map((s, i) => siteRow(s, i + 1).replace('data-site=', `data-href="s/${s.slug}.html" data-site=`)).join('');
-    $('allLink').textContent = `전체 ${DATA.sites.length.toLocaleString("ko-KR")}곳 랭킹 보기 →`;
-    const movers = DATA.sites.filter(s => s.change != null && s.value >= 0.5).sort((a, b) => b.change - a.change).slice(0, 8);
-    $('moverList').innerHTML = movers.map((s, i) => `<li><a href="s/${s.slug}.html"><span class="no">${i + 1}</span><span class="nm">${esc(s.name)}<span class="sub2">${esc(s.category)}</span></span><span class="v">${fmt(s.value)}</span><span class="num">${chg(s.change)}</span></a></li>`).join('');
-    $('liveSub').textContent = DATA.trendDate ? `구글 · ${md(DATA.trendDate)} 수집` : '수집된 검색어가 없습니다';
-    $('trend').innerHTML = DATA.trends.map((t, i) => `<li class="plain"><span class="no">${i + 1}</span><span class="nm">${esc(t.title)}</span><span></span><span class="v">+ ${t.traffic.toLocaleString('ko-KR')}</span></li>`).join('');
-    document.addEventListener('click', goRow);
-  },
-
   ranking() {
     let cat = params.get('c') || '', sub = params.get('s') || '', query = params.get('q') || '', shown = 30, open = null;
     if (!CATS.some(c => c.name === cat)) cat = '';
@@ -362,7 +348,8 @@ const SCREENS = {
     render();
   },
 
-  explore() {
+  home() {
+    $('lead').innerHTML = `국내 주요 사이트 <b>${DATA.sites.length.toLocaleString('ko-KR')}곳</b>의 검색 규모와 변화를 분야, 세부 분류, 사이트 순서로 들여다봅니다.`;
     let cat = params.get('c') || '', sub = params.get('s') || '';
     const node = () => {
       const c = CATS.find(x => x.name === cat);
@@ -378,10 +365,7 @@ const SCREENS = {
       drawTree(n.kids, from, k => k.site ? { href: `s/${k.slug}.html` } : { data: `data-go="${esc(n.level ? cat : k.name)}|${esc(n.level ? k.name : '')}"` });
       $('treeHint').textContent = n.level === 2 ? '칸의 넓이는 사이트의 검색 지수, 색은 지난주 같은 요일 대비 변화입니다. 칸을 누르면 그 사이트의 상세 화면으로 갑니다.'
         : `칸의 넓이는 ${kind}의 검색 지수 합계, 색은 지난주 같은 요일 대비 변화입니다. 칸을 누르면 그 안으로 들어갑니다.`;
-      $('flowName').textContent = n.self.name; $('flowNote').textContent = `사이트 ${n.self.sites.length}곳의 합계`;
-      $('flowVal').textContent = fmt(n.self.value); $('flowChg').innerHTML = `지난주 대비 ${chg(n.self.change)}`;
-      $('chart').innerHTML = chart(n.self.series, $('chart'));
-      $('scopeTitle').textContent = `${n.self.name}의 ${kind}`; $('scopeCount').textContent = `${n.kids.length}${n.level === 2 ? '곳' : '개'}`;
+      $('scopeTitle').textContent = n.level ? `${n.self.name}의 ${kind}` : '분야별 순위'; $('scopeCount').textContent = `${n.kids.length}${n.level === 2 ? '곳' : '개'}`;
       $('scopeHead').innerHTML = n.level === 2 ? '<tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr>'
         : `<tr><th>순위</th><th>${kind}</th><th class="r">지수 합계</th><th class="r">사이트 수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr>`;
       $('scopeRows').innerHTML = n.kids.map((k, i) => k.site ? siteRow(k, i + 1).replace('data-site=', `data-href="s/${k.slug}.html" data-site=`)
@@ -399,6 +383,16 @@ const SCREENS = {
     document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('tr[data-go]'); if (g && e.key === 'Enter') go(g); });
     addEventListener('resize', () => render(null));
     render(null);
+    // 조회 내역: 사이트 상세 화면을 본 기록. 이 브라우저에만 저장한다.
+    const recent = () => {
+      let list = []; try { list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
+      list = list.map(r => DATA.sites.find(x => x.slug === r)).filter(Boolean);
+      $('recent').innerHTML = list.map(x => `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span class="nm">${esc(x.name)}<span class="sub2">${esc(x.sub)}</span></span><span class="v">${overall(x.name)}위</span><span class="num">${chg(x.change)}</span></a></li>`).join('');
+      $('recentHint').textContent = list.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다. 기록은 이 브라우저에만 저장됩니다.';
+      $('recentClear').hidden = !list.length;
+    };
+    $('recentClear').addEventListener('click', () => { try { localStorage.removeItem('recent'); } catch (e) {} recent(); });
+    addEventListener('pageshow', recent); recent();
   },
 };
 SCREENS[MODE]();

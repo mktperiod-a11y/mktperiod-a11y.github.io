@@ -87,7 +87,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../explore.html">분야 탐색</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
 <main>
   <div class="crumb" id="crumb"></div>
@@ -156,7 +156,7 @@ function draw() {
   document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === range));
 }
 
-$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../explore.html?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../explore.html?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
+$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
 $('head').innerHTML = `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>
   <div><h1>${esc(P.name)}</h1><div class="sub">${P.domain ? esc(P.domain) + ' · ' : ''}${esc(P.category)} › ${esc(P.sub)}</div></div>
   ${P.domain ? `<a class="go" href="https://${esc(P.domain)}" target="_blank" rel="noopener nofollow">사이트 바로가기 ↗</a>` : ''}`;
@@ -176,6 +176,7 @@ if (P.weekly.length < 8) document.querySelector('[data-range="year"]').hidden = 
 document.addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) { range = b.dataset.range; draw(); } });
 addEventListener('resize', draw);
 draw();
+try { const slug = location.pathname.split('/').pop().replace('.html', ''); const list = JSON.parse(localStorage.getItem('recent') || '[]').filter(x => x !== slug); list.unshift(slug); localStorage.setItem('recent', JSON.stringify(list.slice(0, 10))); } catch (e) {}
 </script>
 </body>
 </html>

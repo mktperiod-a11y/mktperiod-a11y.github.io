@@ -331,6 +331,8 @@ function chart(series, el) {
   const line = s => s.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 14일 추이">
     ${[0, 1, 2, 3, 4].map(i => lo + (hi - lo) * i / 4).map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${fmt(t)}</text>`).join('')}
+    <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <polygon fill="url(#gA)" points="${x(0)},${H - B} ${line(cur)} ${x(n - 1)},${H - B}"/>
     <polyline fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7" points="${line(prev)}"/>
     <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${line(cur)}"/>
     <circle cx="${x(n - 1).toFixed(1)}" cy="${y(cur[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>
@@ -343,7 +345,7 @@ function wide(series) {
   const pts = series.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="14일 검색 지수">
     ${[lo, (lo + hi) / 2, hi].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${fmt(t)}</text>`).join('')}
-    <polygon fill="var(--accent-soft)" points="${x(0)},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
+    <defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#gB)" points="${x(0)},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
     ${DATA.dates.map((d, i) => i % 3 === (n - 1) % 3 ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${md(d)}</text>` : '').join('')}</svg>`;
 }
 

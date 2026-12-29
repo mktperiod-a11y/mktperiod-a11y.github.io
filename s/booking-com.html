@@ -145,7 +145,8 @@ function chart() {
   const step = Math.max(1, Math.round(n / 7));
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.name)} 검색 지수 ${year ? '1년' : '14일'} 추이">
     ${[0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3).map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${fmt(t)}</text>`).join('')}
-    <polygon fill="var(--accent-soft)" points="${x(0)},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}"/>
+    <defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <polygon fill="url(#gC)" points="${x(0)},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}"/>
     <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
     <circle cx="${x(n - 1).toFixed(1)}" cy="${y(vals[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>
     ${labels.map((d, i) => (n - 1 - i) % step === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${year ? d.slice(2, 7).replace('-', '.') : md(d)}</text>` : '').join('')}</svg>`;

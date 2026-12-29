@@ -183,6 +183,9 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-re
 .topbar{box-shadow:inset 0 3px 0 var(--accent)}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@font-face{font-family:Brand;src:url(brand.woff2) format("woff2");font-display:block}
+.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:21px;line-height:1;letter-spacing:.01em;color:#35d6b6;background:#0a5560;padding:6px 12px 7px;transform:skewX(-8deg)}
+.brand:hover .logo{filter:brightness(1.12)}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/about.html">
 <meta property="og:type" content="website">
@@ -201,8 +204,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="./">
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a5560"/><path d="M25 7L6 14l7.500 3.500L17 25z" fill="#fff"/><path d="M25 7L13.500 17.500 17 25z" fill="#5fe6cb"/></svg>
-    지표랩
+    <span class="logo">지표랩</span>
   </a>
   <nav aria-label="이 페이지의 구획" id="spy"><a href="#claims">특징</a><a href="#scale">분야 규모</a><a href="#how">순위가 되기까지</a><a href="#features">기능</a><a href="#measure">측정 범위</a><a href="#faq">자주 묻는 질문</a></nav>
   <a class="btn small" href="ranking.html">랭킹 보기</a>

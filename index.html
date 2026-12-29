@@ -327,6 +327,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .strip a:hover{background:var(--accent-soft)}
 .find input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .hist a:hover{background:var(--accent-soft)}
+@font-face{font-family:Brand;src:url(brand.woff2) format("woff2");font-display:block}
+.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:21px;line-height:1;letter-spacing:.01em;color:#35d6b6;background:#0a5560;padding:6px 12px 7px;transform:skewX(-8deg)}
+.brand:hover .logo{filter:brightness(1.12)}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/">
 <meta property="og:type" content="website">
@@ -345,8 +348,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <body class="home">
 <header class="topbar">
   <a class="brand" href="./">
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a5560"/><path d="M25 7L6 14l7.500 3.500L17 25z" fill="#fff"/><path d="M25 7L13.500 17.500 17 25z" fill="#5fe6cb"/></svg>
-    지표랩
+    <span class="logo">지표랩</span>
   </a>
   <nav class="menu" aria-label="주 메뉴"><a href="./" data-nav="home">홈</a><a href="ranking.html" data-nav="ranking">랭킹</a><a href="industry.html" data-nav="industry">산업 동향</a><a href="about.html">서비스 소개</a></nav>
   <form class="find" action="ranking.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>검색</span></button></form>

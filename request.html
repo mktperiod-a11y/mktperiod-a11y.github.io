@@ -115,7 +115,7 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
 <ol><li>보내 주신 내용이 등록 대상에 맞는지 확인합니다.</li><li>맞으면 다음 집계부터 목록에 반영합니다.</li><li>반영 결과는 공지사항이나 회신으로 알려 드립니다.</li></ol>
 <h2>요청 보내기</h2>
 <form class="contact" id="contact" novalidate>
-  <label>문의 종류<select name="문의 종류" required><option>사이트 등록·수정 요청</option><option>서비스 문의</option><option>데이터 오류 제보</option><option>인용·제휴 문의</option><option>기타</option></select></label>
+  <label>문의 종류<select name="type" required><option>사이트 등록·수정 요청</option><option>서비스 문의</option><option>데이터 오류 제보</option><option>인용·제휴 문의</option><option>기타</option></select></label>
   <label>이름 또는 소속<input name="name" required maxlength="60" autocomplete="name"></label>
   <label>답장받을 이메일<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
   <label>내용<textarea name="message" required rows="7" maxlength="3000" placeholder="요청 종류, 사이트·브랜드 이름, 주소, 분야, 다른 표기, 운영자 본인 여부를 적어 주세요."></textarea></label>
@@ -139,7 +139,7 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
     if (!form.checkValidity()) { say('비어 있거나 형식이 맞지 않는 칸이 있습니다. 이메일 주소와 동의 표시를 확인해 주세요.', 'bad'); form.reportValidity(); return; }
     const data = new FormData(form);
     data.append('access_key', '9573bc9b-baf5-4e2f-a9f0-a7db34baed86');
-    data.append('subject', '[사이트 검색 랭킹] ' + data.get('문의 종류'));
+    data.append('subject', '[사이트 검색 랭킹] ' + data.get("type"));
     data.append('from_name', '사이트 검색 랭킹 문의');
     btn.disabled = true; btn.textContent = '보내는 중…'; say('', '');
     try {

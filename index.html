@@ -45,7 +45,12 @@ button{font:inherit;color:inherit}
 .topbar .about{color:var(--accent);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
 .topbar .basis{color:var(--muted);font-size:13px;white-space:nowrap}
 
-.shell{display:grid;grid-template-columns:56px minmax(0,1fr)}
+.shell{display:block}
+.menu{display:flex;gap:4px;align-self:stretch;overflow-x:auto;scrollbar-width:none}
+.menu a{display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+main [id]{scroll-margin-top:72px}
 .rail{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);background:var(--surface);border-right:1px solid var(--line);
   display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
 .rail a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
@@ -120,7 +125,7 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
 @media (max-width:1000px){.row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .topbar .about{display:none}
-  .shell{grid-template-columns:minmax(0,1fr)}.rail{display:none}.scope{display:none}
+  .topbar{height:auto;flex-wrap:wrap;row-gap:0;padding-top:8px}.menu{order:9;flex:1 0 100%;height:40px}.menu a{padding:0 10px}.topbar .basis{display:none}
   .method dl{grid-template-columns:minmax(0,1fr);gap:2px}.method dd{margin-bottom:8px}
 }
 </style>
@@ -131,20 +136,16 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--up)"/></svg>
     사이트 검색 랭킹
   </div>
-  <div class="scope" id="scope"></div>
+  <nav class="menu" aria-label="주 메뉴">
+    <a href="#home" aria-current="true">홈</a><a href="#ranking">사이트 랭킹</a><a href="#movers">급상승</a><a href="#method">집계 방법</a><a href="about.html">서비스 소개</a>
+  </nav>
+  <div class="scope" id="scope" hidden></div>
   <input class="search" id="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off">
-  <a class="about" href="about.html">서비스 소개</a>
   <div class="basis" id="basis"></div>
 </header>
 <div class="shell">
-  <nav class="rail" aria-label="바로 가기">
-    <a href="#home" aria-current="true" title="홈" aria-label="홈"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg></a>
-    <a href="#ranking" title="사이트 랭킹" aria-label="사이트 랭킹"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z"/></svg></a>
-    <a href="#movers" title="급상승" aria-label="급상승"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></a>
-    <a href="#method" title="집계 방법" aria-label="집계 방법"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></a>
-  </nav>
   <main>
-    <h1 id="home">홈</h1>
+    <h1 id="home">오늘의 검색 랭킹</h1>
 
     <div class="row">
       <section class="card" aria-label="분야 지수 추이">
@@ -291,8 +292,8 @@ document.addEventListener('click', e => {
   const row = e.target.closest('.site-row');
   if (row) { open = open === row.dataset.site ? null : row.dataset.site; render(); }
   if (e.target.id === 'chartLink') { tab = cat; shown = 30; render(); }
-  const nav = e.target.closest('.rail a');
-  if (nav) document.querySelectorAll('.rail a').forEach(a => a.setAttribute('aria-current', a === nav));
+  const nav = e.target.closest('.menu a[href^="#"]');
+  if (nav) document.querySelectorAll('.menu a').forEach(a => a.setAttribute('aria-current', a === nav));
 });
 $('q').value = query;
 $('q').addEventListener('input', e => { query = e.target.value; shown = 30; open = null; render(); e.target.focus(); });

@@ -130,24 +130,13 @@ footer{padding:28px clamp(16px,3vw,40px);border-top:1px solid var(--line);color:
 .treecap{font-size:13px;color:var(--muted)}
 mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .band mark{background:var(--on-deep);color:var(--deep)}
-.stage{padding:0;background:var(--surface);border-block:1px solid var(--line)}
-.stage .pin{padding:clamp(56px,8vw,112px) clamp(16px,3vw,40px)}
-.steps{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:clamp(20px,5vw,72px);align-items:start}
-.big{font-size:clamp(96px,18vw,240px);font-weight:700;line-height:.9;color:var(--accent)}
-.texts{display:flex;flex-direction:column;gap:28px}
-.step p{color:var(--muted);max-width:56ch;margin-top:10px}
-.dots{display:none;gap:8px}
-.dots i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
-.dots i.on{background:var(--accent)}
-/* 움직임을 허용한 넓은 화면에서만: 무대를 화면에 붙들고 스크롤에 따라 단계가 바뀐다 */
-.js .stage.pinned{height:340vh}
-.js .stage.pinned .pin{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;align-items:center;padding-block:0}
-.js .stage.pinned .pin .inner{width:100%}
-.js .stage.pinned .texts{display:grid}
-.js .stage.pinned .step{grid-area:1/1;opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
-.js .stage.pinned .step.on{opacity:1;transform:none;pointer-events:auto}
-.js .stage.pinned .dots{display:flex}
-.js .stage.pinned .big{transition:transform .35s ease}
+.how{background:var(--surface);border-block:1px solid var(--line);padding-block:clamp(48px,6vw,80px)}
+.flow3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.flow3 li{position:relative;display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--ink)}
+.flow3 .n{font-size:clamp(44px,5vw,64px);font-weight:700;line-height:1;color:var(--accent)}
+.flow3 p{color:var(--muted);font-size:15px}
+.flow3 li:not(:last-child)::after{content:"→";position:absolute;right:calc(clamp(16px,3vw,40px) / -2 - 8px);top:28px;color:var(--muted);font-size:20px}
+@media (max-width:820px){.flow3{grid-template-columns:minmax(0,1fr)}.flow3 li::after{display:none}}
 .faq{border-top:2px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:20px 4px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
@@ -206,21 +195,14 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
     </div>
   </section>
 
-  <section class="stage" id="how" aria-label="순위가 되기까지">
-    <div class="pin">
-      <div class="inner">
-        <span class="eyebrow">순위가 되기까지</span>
-        <div class="steps">
-          <div class="big num" id="stageNum">1</div>
-          <div class="texts">
-            <div class="step on"><h2>사람들이 쓰는 이름을 모읍니다</h2><p>한 사이트를 부르는 정식 이름, 영문명, 줄임말을 하나로 묶습니다. 표기가 달라도 같은 사이트를 찾은 검색이기 때문입니다.</p></div>
-            <div class="step"><h2>매일의 검색 추이를 봅니다</h2><p>하루 단위의 추이를 모아 어제와 오늘, 지난주와 이번 주를 비교할 수 있게 합니다.</p></div>
-            <div class="step"><h2>같은 척도의 지수로 바꿉니다</h2><p>모든 사이트를 하나의 기준값에 맞춰 환산합니다. 그래야 분야가 달라도 서로 비교할 수 있습니다.</p></div>
-            <div class="step"><h2>검색 지수 하나로 순위를 매깁니다</h2><p>다른 지표를 섞지 않습니다. 접속 순위와 앱 차트는 순위 옆의 참고 칸에만 둡니다.</p></div>
-          </div>
-        </div>
-        <div class="dots" id="stageDots"><i class="on"></i><i></i><i></i><i></i></div>
-      </div>
+  <section class="how" id="how">
+    <div class="inner">
+      <div><span class="eyebrow reveal">순위가 되기까지</span><h2 class="reveal" style="--d:80ms">세 단계로 순위를 만듭니다.</h2></div>
+      <ol class="flow3">
+        <li class="reveal"><span class="n num">1</span><h3>이름을 묶습니다</h3><p>정식 이름, 영문명, 줄임말을 한 사이트로 셉니다.</p></li>
+        <li class="reveal" style="--d:140ms"><span class="n num">2</span><h3>같은 척도로 바꿉니다</h3><p>매일의 검색 추이를 하나의 기준값에 맞춰 지수로 환산합니다.</p></li>
+        <li class="reveal" style="--d:280ms"><span class="n num">3</span><h3>지수 하나로 순위를 매깁니다</h3><p>다른 지표는 섞지 않고 참고 칸에만 둡니다.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -397,17 +379,9 @@ if (calm) {
   const bar = $('progress');
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  // 고정 무대와 현재 구획 표시
-  const stage = $('how'), stepEls = [...stage.querySelectorAll('.step')], dots = [...$('stageDots').children], num = $('stageNum');
-  if (innerWidth > 820 && innerHeight > 560) stage.classList.add('pinned');
-  let cur = 0;
+  // 현재 구획 표시
   const links = [...document.querySelectorAll('#spy a')], targets = links.map(a => document.querySelector(a.getAttribute('href')));
   const onScroll2 = () => {
-    if (stage.classList.contains('pinned')) {
-      const r = stage.getBoundingClientRect(), k = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
-      const i = Math.floor(k * stepEls.length);
-      if (i !== cur) { cur = i; stepEls.forEach((e, j) => e.classList.toggle('on', j === i)); dots.forEach((e, j) => e.classList.toggle('on', j <= i)); num.textContent = i + 1; }
-    }
     let on = -1; targets.forEach((t, j) => { if (t.getBoundingClientRect().top <= innerHeight * 0.4) on = j; });
     links.forEach((a, j) => a.classList.toggle('on', j === on));
   };

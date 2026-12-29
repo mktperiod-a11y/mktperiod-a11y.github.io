@@ -120,8 +120,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @font-face{font-family:Brand;src:url(brand.woff2) format("woff2");font-display:block}
-.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:21px;line-height:1;letter-spacing:.01em;color:#35d6b6;background:#0a5560;padding:6px 12px 7px;transform:skewX(-8deg)}
-.brand:hover .logo{filter:brightness(1.12)}
+.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:23px;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -131,8 +131,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @font-face{font-family:Brand;src:url(../brand.woff2) format("woff2");font-display:block}
-.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:21px;line-height:1;letter-spacing:.01em;color:#35d6b6;background:#0a5560;padding:6px 12px 7px;transform:skewX(-8deg)}
-.brand:hover .logo{filter:brightness(1.12)}
+.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:23px;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/samsunglions-com.html">
 <meta property="og:type" content="website">
@@ -151,7 +151,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <span class="logo">지표랩</span>
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aa0b0"/><stop offset="1" stop-color="#0a5560"/></linearGradient><linearGradient id="lgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5df"/><stop offset="1" stop-color="#22c7a6"/></linearGradient></defs><path d="M16 3l11.300 6.500v13L16 29 4.700 22.500v-13z" fill="url(#lgT)"/><path d="M16 16V3l11.300 6.500z" fill="#fff" opacity=".22"/><path d="M16 16l11.300-6.500v13z" fill="url(#lgM)"/><path d="M16 16l11.300 6.500L16 29z" fill="url(#lgM)" opacity=".65"/><path d="M16 16L4.700 9.500 16 3z" fill="#fff" opacity=".1"/></svg><span class="logo">지표랩</span>
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>

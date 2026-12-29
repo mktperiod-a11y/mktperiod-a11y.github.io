@@ -12,7 +12,7 @@
    산업 동향: 파고드는 분야 지도 → 그 범위의 순위 표 | 조회 내역.
    랭킹: 분야·세부 분류로 좁히는 전체 표. */
 :root{
-  --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
+  --bg:#f6f8f8; --surface:#ffffff; --ink:#14181d; --muted:#474b50; --line:#dfe1e5;
   --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#5b6777;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
@@ -24,7 +24,7 @@
   --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#a7b1bf; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
 .num{font-variant-numeric:tabular-nums}
 .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
 button{font:inherit;color:inherit}
@@ -99,6 +99,16 @@ h2{font-size:18px;font-weight:700;margin:0}
 .cat-card .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cat-card li .num{font-size:12px}
 .cat-card .all{padding:10px 16px 12px;font-size:13px;font-weight:500;text-decoration:none;border-top:1px solid var(--line);margin-top:6px}
+/* 글자 굵기: 사이트·분야 이름은 굵게, 값은 중간, 설명은 가볍게 */
+.rank .site{font-weight:700;font-size:15px}
+.rank td.num{font-weight:500}
+.rank .cat{font-weight:400}
+.nm{font-weight:600}
+.nm .sub2,.hist small{font-weight:400}
+.strip .k{font-weight:500}
+.menu a{font-weight:600}
+.cat-card h3,.also h3{font-weight:700}
+h2{letter-spacing:-.01em}
 /* 홈 */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .strip{display:flex;gap:0;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}

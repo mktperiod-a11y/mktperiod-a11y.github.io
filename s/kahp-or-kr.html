@@ -10,7 +10,7 @@
 <style>
 /* 레이아웃: 상단 바 + 머리(이름·분류) + 순위 4칸 + 2단(왼쪽 추이 차트, 오른쪽 같은 분류 순위·참고 지표) + 하단 안내 */
 :root{
-  --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
+  --bg:#f6f8f8; --surface:#ffffff; --ink:#14181d; --muted:#474b50; --line:#dfe1e5;
   --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#5b6777; --deep:#0a363e; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
@@ -65,12 +65,35 @@ td{padding:9px 14px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 tr.me td{background:var(--accent-soft);font-weight:600}
 .r{text-align:right}
-td a{color:var(--ink);text-decoration:none}
+td a{color:var(--ink);text-decoration:none;font-weight:600}
+td.num{font-weight:500}
+.stat .k{font-weight:500}
+.head .sub{font-weight:400}
 td a:hover{text-decoration:underline}
 td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.viz{padding:6px 18px 16px}
+.cap{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.none{margin:0;padding:28px 0;color:var(--muted);text-align:center}
+.hb{display:flex;flex-direction:column;gap:10px}
+.hb .row{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:10px;align-items:center}
+.hb .k{font-size:13px;color:var(--muted)}
+.hb .track{position:relative;height:18px;border-radius:4px;background:var(--bg)}
+.hb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-soft),var(--muted));opacity:.55}
+.hb i.hi{background:linear-gradient(90deg,var(--accent-soft),var(--accent));opacity:1}
+.hb em{position:absolute;top:-3px;bottom:-3px;border-left:1.5px dashed var(--ink);opacity:.45}
+.hb b{text-align:right;font-weight:700}
+.vb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.vb .col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vb b{font-size:13px;font-weight:700}
+.vb .bar{width:100%;height:150px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.vb i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--muted),var(--accent-soft));opacity:.6}
+.vb i.hi{background:linear-gradient(180deg,var(--accent),var(--accent-soft));opacity:1}
+.vb .k{font-size:13px;color:var(--muted)}
+.seg{flex-wrap:wrap}
 .tw{overflow-x:auto}
 .sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
 .foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
@@ -87,7 +110,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
-@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+@media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
 <body>
@@ -104,8 +127,8 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <section class="card stats" id="stats" aria-label="순위 요약"></section>
   <div class="cols">
     <section class="card" aria-labelledby="trendTitle">
-      <div class="card-head"><h2 id="trendTitle">검색 지수 추이</h2>
-        <div class="seg" role="group" aria-label="기간"><button type="button" data-range="14" aria-pressed="true">14일</button><button type="button" data-range="year" aria-pressed="false">1년</button></div></div>
+      <div class="card-head"><h2 id="trendTitle">순위 · 검색 지수 추이</h2>
+        <div class="seg" role="group" aria-label="보기"><button type="button" data-range="14" aria-pressed="true">지수 14일</button><button type="button" data-range="year" aria-pressed="false">지수 1년</button><button type="button" data-range="cat" aria-pressed="false">분야 순위</button><button type="button" data-range="all" aria-pressed="false">전체 순위</button></div></div>
       <div class="chart" id="chart"></div>
       <p class="note" id="chartNote"></p>
     </section>
@@ -122,6 +145,11 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
       </section>
     </div>
   </div>
+  <div class="trio">
+    <section class="card" aria-labelledby="gTitle"><div class="card-head"><h2 id="gTitle">성별 성향</h2></div><div class="viz" id="gender"></div></section>
+    <section class="card" aria-labelledby="aTitle"><div class="card-head"><h2 id="aTitle">연령대 성향</h2></div><div class="viz" id="age"></div></section>
+    <section class="card" aria-labelledby="wTitle"><div class="card-head"><h2 id="wTitle">요일별 검색</h2></div><div class="viz" id="week"></div></section>
+  </div>
   <p class="note" id="basis" style="padding:0"></p>
 </main>
 <footer class="sitefoot">
@@ -134,7 +162,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 사이트 검색 랭킹</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
-const P = {"name":"한국건강관리협회","domain":"kahp.or.kr","category":"건강","sub":"의료","value":0.293,"change":5.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.26,0.239,0.257,0.25,0.135,0.082,0.279,0.266,0.235,0.204,0.087,0.132,0.088,0.293],"weekly":[["2025-12-29",0.125],["2026-01-05",0.134],["2026-01-12",0.135],["2026-01-19",0.128],["2026-01-26",0.155],["2026-02-02",0.174],["2026-02-09",0.18],["2026-02-16",0.144],["2026-02-23",0.216],["2026-03-02",0.186],["2026-03-09",0.207],["2026-03-16",0.195],["2026-03-23",0.192],["2026-03-30",0.184],["2026-04-06",0.194],["2026-04-13",0.193],["2026-04-20",0.201],["2026-04-27",0.205],["2026-05-04",0.201],["2026-05-11",0.212],["2026-05-18",0.209],["2026-05-25",0.185],["2026-06-01",0.175],["2026-06-08",0.206],["2026-06-15",0.202],["2026-06-22",0.196],["2026-06-29",0.202],["2026-07-06",0.206],["2026-07-13",0.179],["2026-07-20",0.22],["2026-07-27",0.216],["2026-08-03",0.216],["2026-08-10",0.211],["2026-08-17",0.203],["2026-08-24",0.207],["2026-08-31",0.213],["2026-09-07",0.225],["2026-09-14",0.261],["2026-09-21",0.209],["2026-09-28",0.359],["2026-10-05",0.334],["2026-10-12",0.378],["2026-10-19",0.326],["2026-10-26",0.279],["2026-11-02",0.259],["2026-11-09",0.268],["2026-11-16",0.224],["2026-11-23",0.23],["2026-11-30",0.231],["2026-12-07",0.228],["2026-12-14",0.217],["2026-12-21",0.185],["2026-12-28",0.042]],"tranco":749287,"app":null,"icon":false,"slug":"kahp-or-kr","rank":387,"total":1000,"catRank":17,"catTotal":56,"subRank":2,"subTotal":12,"scope":"의료","scopeTotal":12,"peers":[{"rank":1,"name":"메디게이트","slug":"medigate-net","value":0.311,"change":-4.9,"series":[0.339,0.32,0.32,0.312,0.19,0.126,0.327,0.337,0.307,0.297,0.129,0.173,0.122,0.311]},{"rank":2,"name":"한국건강관리협회","slug":"kahp-or-kr","value":0.293,"change":5.0,"series":[0.26,0.239,0.257,0.25,0.135,0.082,0.279,0.266,0.235,0.204,0.087,0.132,0.088,0.293]},{"rank":3,"name":"헌혈","slug":"bloodinfo-net","value":0.191,"change":7.9,"series":[0.175,0.167,0.174,0.202,0.161,0.148,0.177,0.177,0.172,0.189,0.134,0.16,0.137,0.191]},{"rank":4,"name":"대한의사협회","slug":"kma-org","value":0.171,"change":171.4,"series":[0.057,0.058,0.055,0.058,0.025,0.026,0.063,0.053,0.047,0.066,0.02,0.022,0.021,0.171]},{"rank":5,"name":"모두닥","slug":"modoodoc-com","value":0.148,"change":43.7,"series":[0.094,0.086,0.093,0.089,0.092,0.087,0.103,0.096,0.117,0.134,0.105,0.136,0.136,0.148]}]};
+const P = {"name":"한국건강관리협회","domain":"kahp.or.kr","category":"건강","sub":"의료","value":0.293,"change":5.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.26,0.239,0.257,0.25,0.135,0.082,0.279,0.266,0.235,0.204,0.087,0.132,0.088,0.293],"weekly":[["2025-12-29",0.125],["2026-01-05",0.134],["2026-01-12",0.135],["2026-01-19",0.128],["2026-01-26",0.155],["2026-02-02",0.174],["2026-02-09",0.18],["2026-02-16",0.144],["2026-02-23",0.216],["2026-03-02",0.186],["2026-03-09",0.207],["2026-03-16",0.195],["2026-03-23",0.192],["2026-03-30",0.184],["2026-04-06",0.194],["2026-04-13",0.193],["2026-04-20",0.201],["2026-04-27",0.205],["2026-05-04",0.201],["2026-05-11",0.212],["2026-05-18",0.209],["2026-05-25",0.185],["2026-06-01",0.175],["2026-06-08",0.206],["2026-06-15",0.202],["2026-06-22",0.196],["2026-06-29",0.202],["2026-07-06",0.206],["2026-07-13",0.179],["2026-07-20",0.22],["2026-07-27",0.216],["2026-08-03",0.216],["2026-08-10",0.211],["2026-08-17",0.203],["2026-08-24",0.207],["2026-08-31",0.213],["2026-09-07",0.225],["2026-09-14",0.261],["2026-09-21",0.209],["2026-09-28",0.359],["2026-10-05",0.334],["2026-10-12",0.378],["2026-10-19",0.326],["2026-10-26",0.279],["2026-11-02",0.259],["2026-11-09",0.268],["2026-11-16",0.224],["2026-11-23",0.23],["2026-11-30",0.231],["2026-12-07",0.228],["2026-12-14",0.217],["2026-12-21",0.185],["2026-12-28",0.042]],"wk":[0.2997,0.2725,0.2525,0.2457,0.2126,0.1339,0.0885],"aud":null,"rankAll":[425,436,414,414,460,540,402,406,423,441,517,442,525,387],"rankCat":[19,21,19,16,16,23,16,17,19,21,21,16,23,17],"tranco":749287,"app":null,"icon":false,"slug":"kahp-or-kr","rank":387,"total":1000,"catRank":17,"catTotal":56,"subRank":2,"subTotal":12,"scope":"의료","scopeTotal":12,"peers":[{"rank":1,"name":"메디게이트","slug":"medigate-net","value":0.311,"change":-4.9,"series":[0.339,0.32,0.32,0.312,0.19,0.126,0.327,0.337,0.307,0.297,0.129,0.173,0.122,0.311]},{"rank":2,"name":"한국건강관리협회","slug":"kahp-or-kr","value":0.293,"change":5.0,"series":[0.26,0.239,0.257,0.25,0.135,0.082,0.279,0.266,0.235,0.204,0.087,0.132,0.088,0.293]},{"rank":3,"name":"헌혈","slug":"bloodinfo-net","value":0.191,"change":7.9,"series":[0.175,0.167,0.174,0.202,0.161,0.148,0.177,0.177,0.172,0.189,0.134,0.16,0.137,0.191]},{"rank":4,"name":"대한의사협회","slug":"kma-org","value":0.171,"change":171.4,"series":[0.057,0.058,0.055,0.058,0.025,0.026,0.063,0.053,0.047,0.066,0.02,0.022,0.021,0.171]},{"rank":5,"name":"모두닥","slug":"modoodoc-com","value":0.148,"change":43.7,"series":[0.094,0.086,0.093,0.089,0.092,0.087,0.103,0.096,0.117,0.134,0.105,0.136,0.136,0.148]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);
@@ -150,26 +178,44 @@ function spark(series, w, h) {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="var(--muted)" stroke-width="1.5" points="${pts}"/></svg>`;
 }
 function chart() {
-  const year = range === 'year', vals = year ? P.weekly.map(w => w[1]) : P.series, labels = year ? P.weekly.map(w => w[0]) : P.dates, n = vals.length;
-  const W = Math.max(320, $('chart').clientWidth - 36), H = 300, L = 8, R = 52, T = 12, B = 28;
-  const max = Math.max(...vals), min = Math.min(...vals), pad = (max - min) * 0.15 || max * 0.1 || 1, lo = Math.max(0, min - pad), hi = max + pad;
-  const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const rankMode = range === 'cat' || range === 'all', year = range === 'year';
+  const vals = year ? P.weekly.map(w => w[1]) : range === 'cat' ? P.rankCat : range === 'all' ? P.rankAll : P.series, labels = year ? P.weekly.map(w => w[0]) : P.dates, n = vals.length;
+  const W = Math.max(320, $('chart').clientWidth - 36), H = 300, L = 8, R = 52, T = 14, B = 28;
+  const max = Math.max(...vals), min = Math.min(...vals);
+  let lo, hi; if (rankMode) { lo = Math.max(1, min - 1); hi = Math.max(lo + 2, max + 1); } else { const pad = (max - min) * 0.15 || max * 0.1 || 1; lo = Math.max(0, min - pad); hi = max + pad; }
+  const x = i => L + i / (n - 1) * (W - L - R);
+  const y = v => rankMode ? T + (v - lo) / (hi - lo) * (H - T - B) : T + (hi - v) / (hi - lo) * (H - T - B);  // 순위는 1위가 위
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const step = Math.max(1, Math.round(n / 7));
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.name)} 검색 지수 ${year ? '1년' : '14일'} 추이">
-    ${[0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3).map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${fmt(t)}</text>`).join('')}
+  const step = Math.max(1, Math.round(n / 7)), base = H - B;
+  const ticks = rankMode ? [...new Set([0, 1, 2, 3].map(i => Math.round(lo + (hi - lo) * i / 3)))] : [0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.name)} ${rankMode ? '순위' : '검색 지수'} 추이">
     <defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
-    <polygon fill="url(#gC)" points="${x(0)},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}"/>
+    ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${rankMode ? t + '위' : fmt(t)}</text>`).join('')}
+    ${rankMode ? '' : `<polygon fill="url(#gC)" points="${x(0)},${base} ${pts} ${x(n - 1)},${base}"/>`}
     <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
-    <circle cx="${x(n - 1).toFixed(1)}" cy="${y(vals[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>
+    ${rankMode ? vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`).join('') : `<circle cx="${x(n - 1).toFixed(1)}" cy="${y(vals[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>`}
     ${labels.map((d, i) => (n - 1 - i) % step === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${year ? d.slice(2, 7).replace('-', '.') : md(d)}</text>` : '').join('')}</svg>`;
 }
 function draw() {
   $('chart').innerHTML = chart();
-  const vals = range === 'year' ? P.weekly.map(w => w[1]) : P.series;
-  $('chartNote').textContent = `${range === 'year' ? '주 단위 값입니다. ' : ''}최고 ${fmt(Math.max(...vals))} · 최저 ${fmt(Math.min(...vals))}`;
+  const rankMode = range === 'cat' || range === 'all';
+  const vals = range === 'year' ? P.weekly.map(w => w[1]) : range === 'cat' ? P.rankCat : range === 'all' ? P.rankAll : P.series;
+  $('chartNote').textContent = rankMode ? `${range === 'cat' ? P.category + ' 안에서의' : '전체'} 순위입니다. 최고 ${Math.min(...vals)}위 · 최저 ${Math.max(...vals)}위`
+    : `${range === 'year' ? '주 단위 값입니다. ' : ''}최고 ${fmt(Math.max(...vals))} · 최저 ${fmt(Math.min(...vals))}`;
   document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === range));
 }
+// 성향 지수 막대: 100이 기준선. 요일 막대: 가장 많은 요일을 100으로.
+const none = '<p class="none">아직 측정되지 않았습니다.</p>';
+function hbars(rows) {
+  const top = Math.max(200, ...rows.map(r => r[1]));
+  return `<div class="hb">${rows.map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="track"><i style="width:${(v / top * 100).toFixed(1)}%" class="${v >= 100 ? 'hi' : ''}"></i><em style="left:${(100 / top * 100).toFixed(1)}%"></em></span><b class="num">${Math.round(v)}</b></div>`).join('')}</div>
+    <p class="cap">100이면 기준(유튜브 검색)과 같은 비중, 200이면 두 배 쏠려 있다는 뜻입니다. 실제 이용자 비율이 아닙니다.</p>`;
+}
+$('gender').innerHTML = P.aud ? hbars([['남성', P.aud[0]], ['여성', P.aud[1]]]) : none;
+$('age').innerHTML = P.aud ? hbars(['10대', '20대', '30대', '40대', '50대', '60대+'].map((k, i) => [k, P.aud[i + 2]])) : none;
+{ const m = Math.max(...P.wk);
+  $('week').innerHTML = m ? `<div class="vb">${['월', '화', '수', '목', '금', '토', '일'].map((k, i) => { const v = P.wk[i] / m * 100; return `<div class="col"><b class="num">${Math.round(v)}</b><span class="bar"><i style="height:${v.toFixed(1)}%" class="${v === 100 ? 'hi' : ''}"></i></span><span class="k">${k}</span></div>`; }).join('')}</div>
+    <p class="cap">최근 30일의 요일별 평균입니다. 가장 많이 검색된 요일을 100으로 뒀습니다.</p>` : none; }
 
 $('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../industry.html?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
 $('head').innerHTML = `${P.icon ? `<img class="av ico" src="../icons/${P.slug}.png" alt="" width="56" height="56">` : `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>`}

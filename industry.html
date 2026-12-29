@@ -13,15 +13,15 @@
    랭킹: 분야·세부 분류로 좁히는 전체 표. */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#1f5fd0;
+  --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#5b6777;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; color-scheme:dark;}}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#a7b1bf; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#8ab4f8; color-scheme:dark;}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#ff8a80; --down:#a7b1bf; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}
@@ -74,7 +74,7 @@ h2{font-size:18px;font-weight:700;margin:0}
 .tile small{font-size:clamp(11px,1vw,14px);white-space:nowrap;font-variant-numeric:tabular-nums}
 .u3{background:#d62f2f;color:#fff}.u2{background:#f08a84;color:#3a0b08}.u1{background:#fbd5d1;color:#4a1511}
 .z{background:#eceef0;color:#2b2f33}
-.d1{background:#d3e2fb;color:#0f2a5c}.d2{background:#84abf0;color:#0a1f47}.d3{background:#2a62cf;color:#fff}
+.d1{background:#dde2e8;color:#1f2a33}.d2{background:#aab4c0;color:#141c26}.d3{background:#5b6777;color:#fff}
 .scale{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
 .scale i{width:22px;height:12px;border-radius:3px}
 .scale span{margin:0 4px}

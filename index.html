@@ -9,16 +9,16 @@
 <style>
 /* 레이아웃: 왼쪽 아이콘 레일 + 상단 바 + 넓은 본문. 본문은 (지표 탭이 달린 추이 카드 | 실시간 카드) → 급상승 카드 줄 → 전체 폭 랭킹 표 → 집계 방법. */
 :root{
-  --bg:#f8f9fa; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#1a67d2; --accent-soft:#e8f0fe; --up:#18803b; --down:#d23f31;
+  --bg:#f7f8f6; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
+  --accent:#0e5a43; --accent-soft:#e2f0ea; --up:#c9342b; --down:#55606c;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#8ab4f8; --accent-soft:#263347; --up:#81c995; --down:#f28b82; color-scheme:dark;}}
+  --accent:#74cfae; --accent-soft:#1c3a30; --up:#f28b82; --down:#a9b3bd; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#8ab4f8; --accent-soft:#263347; --up:#81c995; --down:#f28b82; color-scheme:dark;}
+  --accent:#74cfae; --accent-soft:#1c3a30; --up:#f28b82; --down:#a9b3bd; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}
@@ -148,7 +148,7 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
 <body>
 <header class="topbar">
   <div class="brand">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--up)"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </div>
   <nav class="menu" aria-label="주 메뉴">

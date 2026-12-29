@@ -10,16 +10,16 @@
 <style>
 /* 레이아웃: 상단 바 + 세로로 쌓이는 넓은 구획(머리말 → 특징 → 기능 3개 → 재는 것/재지 않는 것 → 쓰는 사람 → 마무리). 구획은 화면에 들어올 때 떠오른다. */
 :root{
-  --bg:#f7f8f6; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
-  --accent:#0e5a43; --accent-soft:#e2f0ea; --up:#c9342b; --down:#55606c; --deep:#0c3a2d; --on-deep:#ffffff;
+  --bg:#f6f8f8; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
+  --accent:#0a5560; --accent-soft:#e0eef0; --up:#c9342b; --down:#55606c; --deep:#0a363e; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#74cfae; --accent-soft:#1c3a30; --up:#f28b82; --down:#a9b3bd; --deep:#12382c; --on-deep:#e8eaed; color-scheme:dark;}}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#74cfae; --accent-soft:#1c3a30; --up:#f28b82; --down:#a9b3bd; --deep:#12382c; --on-deep:#e8eaed; color-scheme:dark;}
+  --accent:#73c6d1; --accent-soft:#1a373c; --up:#f28b82; --down:#a9b3bd; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0}
@@ -67,7 +67,7 @@ section{padding:clamp(56px,8vw,112px) clamp(16px,3vw,40px)}
 .feature.flip .copy{order:2}
 .feature .copy{display:flex;flex-direction:column;gap:14px}
 .feature .copy p{color:var(--muted)}
-.mock{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;box-shadow:0 12px 40px -24px rgba(12,58,45,.35)}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;box-shadow:0 12px 40px -24px rgba(10,54,62,.35)}
 .mock .cap{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
 .mock svg{display:block;width:100%;height:auto}
 .mock text{fill:var(--muted);font-size:11px;font-family:var(--font)}
@@ -150,8 +150,8 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
 .claim p{color:#fff;font-size:clamp(16px,1.5vw,19px);font-weight:500;max-width:48ch}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tags i{font-style:normal;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;color:var(--deep)}
-:root[data-theme="dark"] .tags i{color:#0c3a2d}
-@media (prefers-color-scheme:dark){.tags i{color:#0c3a2d}}
+:root[data-theme="dark"] .tags i{color:#0a363e}
+@media (prefers-color-scheme:dark){.tags i{color:#0a363e}}
 @media (max-width:820px){.claim{grid-template-columns:minmax(0,1fr)}}
 /* 스크롤 동작: 스크립트가 켜지고 움직임을 허용한 경우에만 숨겼다가 띄운다. 그렇지 않으면 처음부터 다 보인다. */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -163,6 +163,11 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
 .js .fade-late{opacity:0;transition:opacity .5s ease 1.2s}
 .js .in .fade-late{opacity:1}
 @media (max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}.feature.flip .copy{order:0}.topbar nav{display:none}.topbar .btn.small{margin-left:auto}}
+.sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
+.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
+.sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot p{margin:0}
 </style>
 </head>
 <body>
@@ -320,7 +325,10 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
     </div>
   </section>
 </main>
-<footer>검색 지수는 실제 검색 건수가 아닌 상대값입니다. 자세한 내용은 랭킹 화면의 집계 방법을 참고해 주세요.</footer>
+<footer class="sitefoot">
+  <nav aria-label="안내"><a href="notice.html">공지사항</a><a href="terms.html">이용약관</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="support.html">고객센터</a><a href="request.html">사이트 등록·수정 요청</a></nav>
+  <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
+</footer>
 
 <script>
 const INFO = {"sites":212,"cats":12,"days":14,"subs":71,"date":"2026-12-28","catName":"IT/테크","series":[9.009,9.064,8.796,8.43,4.888,4.909,8.86,8.478,8.381,7.756,4.552,4.609,4.788,8.256],"top":[{"name":"유튜브","category":"엔터테인먼트/예술","value":92.073,"change":14.4,"series":[95.788,97.191,95.482,94.257,82.891,81.056,93.442,94.296,95.922,92.648,81.307,81.772,80.481,92.073]},{"name":"챗GPT","category":"IT/테크","value":53.16,"change":57.2,"series":[57.481,56.681,55.276,51.693,33.41,35.587,56.293,56.164,54.425,49.582,31.045,32.093,33.816,53.16]},{"name":"구글","category":"IT/테크","value":41.878,"change":8.2,"series":[41.858,42.461,41.2,40.31,38.144,38.675,41.374,40.405,40.022,38.245,35.523,37.182,38.713,41.878]},{"name":"에펨코리아","category":"커뮤니티/SNS","value":38.046,"change":6.9,"series":[39.072,38.516,37.12,36.87,33.171,34.651,38.777,39.711,42.349,38.443,33.357,34.572,35.6,38.046]},{"name":"쿠팡","category":"쇼핑","value":33.136,"change":47.7,"series":[34.693,34.817,33.991,31.044,22.492,23.683,37.025,36.238,34.734,29.888,21.512,22.177,22.431,33.136]}],"ticker":["유튜브","챗GPT","구글","에펨코리아","쿠팡","삼성전자","제미나이","SK하이닉스","다음","나무위키","사람인","네이버지도","인스타그램","디시인사이드"],"categories":[{"name":"IT/테크","total":222.912,"change":72.4},{"name":"엔터테인먼트/예술","total":128.5,"change":8.1},{"name":"커뮤니티/SNS","total":77.656,"change":11.8},{"name":"쇼핑","total":95.004,"change":22.3},{"name":"경제","total":64.745,"change":176.8},{"name":"여행","total":36.288,"change":64.5},{"name":"교육/학문","total":29.68,"change":61.0},{"name":"사회/공공","total":25.676,"change":92.4},{"name":"생활","total":20.44,"change":71.0},{"name":"건강","total":9.152,"change":293.3},{"name":"스포츠/레저","total":10.319,"change":-8.3},{"name":"게임","total":6.556,"change":-14.1}],"movers":[{"name":"SK하이닉스","change":757.3},{"name":"삼성전자","change":726.5},{"name":"코스트코","change":-32.1},{"name":"이마트","change":-56.9}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};

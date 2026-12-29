@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>고객센터 · 사이트 검색 랭킹</title>
+<title>자주 묻는 질문 · 사이트 검색 랭킹</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,19 +48,27 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
 .notice summary::-webkit-details-marker{display:none}
 .notice time{color:var(--muted);font-weight:400;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .notice details > div{padding:0 4px 20px;color:var(--muted)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
-.tools input,.tools select{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 18px}
-.tools input{flex:1;min-width:180px}
+.tools{display:flex;margin:8px 0 12px}
+.tools input{flex:1;min-width:0;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{font:inherit;font-size:14px;font-weight:500;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .faq{border-top:2px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 4px;font-weight:600;display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:14px;align-items:center}
+.faq details[open]{background:var(--surface)}
+.faq summary,.ans{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:14px;padding:18px 16px}
+.faq summary{list-style:none;cursor:pointer;font-weight:600;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s;justify-self:center}
-.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;justify-self:center}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .qa{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
-.ans{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;background:var(--surface);border-radius:12px;padding:18px 14px 18px 4px;margin:0 0 16px}
+.ans{padding-top:2px;padding-bottom:24px;align-items:start}
 .ans .qa{background:var(--accent);color:var(--surface)}
+.ans > div{padding-top:4px}
 .ans p:last-of-type{margin-bottom:0}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}
+.ask p{margin:0;color:var(--muted)}
+.btn.solid{margin:0;background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600;padding:11px 22px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags i{font-style:normal;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 10px}
 .btn{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
@@ -91,13 +99,14 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="./">랭킹</a><a href="about.html">서비스 소개</a><a href="support.html">고객센터</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="./">랭킹</a><a href="about.html">서비스 소개</a><a href="support.html">자주 묻는 질문</a><a href="contact.html">문의하기</a></nav>
 </header>
 <main>
-<h1>고객센터</h1>
-<p class="lead">자주 묻는 질문을 모았습니다. 찾는 내용이 없으면 아래 문의처로 알려 주세요.</p>
+<h1>자주 묻는 질문</h1>
+<p class="lead">서비스와 데이터에 대해 자주 받는 질문과 답입니다.</p>
 <div class="tools"><input id="fq" type="search" placeholder="궁금한 내용을 검색하세요" aria-label="질문 검색">
-<select id="fc" aria-label="분류"><option value="">전체</option><option>서비스</option><option>데이터</option><option>이용</option></select></div>
+</div>
+<div class="chips" id="fc" role="group" aria-label="분류"><button type="button" data-cat="" aria-pressed="true">전체</button><button type="button" data-cat="서비스" aria-pressed="false">서비스</button><button type="button" data-cat="데이터" aria-pressed="false">데이터</button><button type="button" data-cat="이용" aria-pressed="false">이용</button></div>
 <div class="faq" id="faq">
 <details data-cat="서비스" open><summary><span class="qa">Q.</span><span>사이트 검색 랭킹은 어떤 서비스인가요?</span></summary><div class="ans"><span class="qa">A.</span><div><p>사이트 검색 랭킹은 공개된 검색 데이터를 바탕으로 세 가지를 보여 주는 서비스입니다.</p><p>① 사이트 랭킹 - 사이트·브랜드 이름이 검색되는 정도로 매긴 전체 순위와 분야별 순위</p><p>② 분야별 흐름 - 12개 분야의 검색 관심도가 지난주와 비교해 어떻게 움직였는지</p><p>③ 실시간 인기 검색어 - 지금 급상승한 검색어</p><p>마케터·브랜드 담당자·기획자는 물론, 요즘 어떤 서비스가 많이 찾아지는지 궁금한 누구나 쓸 수 있습니다.</p><div class="tags"><i>#서비스</i><i>#소개</i></div><a class="btn" href="about.html">서비스 소개 보기 ›</a></div></div></details>
 <details data-cat="서비스"><summary><span class="qa">Q.</span><span>이용 요금이 있나요?</span></summary><div class="ans"><span class="qa">A.</span><div><p>없습니다. 가입 없이 모든 화면을 무료로 볼 수 있습니다.</p><div class="tags"><i>#요금</i><i>#가입</i></div></div></div></details>
@@ -112,53 +121,23 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}
 <details data-cat="이용"><summary><span class="qa">Q.</span><span>우리 사이트의 이름이나 분류가 잘못돼 있어요.</span></summary><div class="ans"><span class="qa">A.</span><div><p>수정을 요청해 주세요. 확인한 뒤 다음 집계부터 반영합니다. 수정 요청은 순위에 영향을 주지 않습니다.</p><div class="tags"><i>#수정</i><i>#분류</i></div><a class="btn" href="request.html">사이트 등록·수정 요청 ›</a></div></div></details>
 <p class="none" id="none" hidden>해당하는 질문이 없습니다. 다른 낱말로 찾아보세요.</p>
 </div>
-<h2>문의하기</h2>
-<p class="meta">보내신 내용은 운영자에게 전달되며, 적어 주신 이메일로 답변드립니다.</p>
-<form class="contact" id="contact" novalidate>
-  <label>문의 종류<select name="type" required><option>서비스 문의</option><option>데이터 오류 제보</option><option>사이트 등록·수정 요청</option><option>인용·제휴 문의</option><option>기타</option></select></label>
-  <label>이름 또는 소속<input name="name" required maxlength="60" autocomplete="name"></label>
-  <label>답장받을 이메일<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
-  <label>내용<textarea name="message" required rows="7" maxlength="3000"></textarea></label>
-  <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="agree"><input type="checkbox" id="agree" required> 문의 답변을 위해 이름, 이메일, 문의 내용을 받는 데 동의합니다. <a href="privacy.html">개인정보처리방침</a></label>
-  <button type="submit">문의 보내기</button>
-  <p class="status" id="status" role="status" aria-live="polite"></p>
-</form>
+<div class="box ask"><div><h2>찾는 답이 없나요?</h2><p>문의를 남겨 주시면 적어 주신 이메일로 답변드립니다.</p></div><a class="btn solid" href="contact.html">문의하기</a></div>
 
 </main>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="notice.html">공지사항</a><a href="terms.html">이용약관</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="support.html">고객센터</a><a href="request.html">사이트 등록·수정 요청</a></nav>
+  <nav aria-label="안내"><a href="notice.html">공지사항</a><a href="terms.html">이용약관</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="support.html">자주 묻는 질문</a><a href="contact.html">문의하기</a><a href="request.html">사이트 등록·수정 요청</a></nav>
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const fq = document.getElementById('fq'), fc = document.getElementById('fc'), items = [...document.querySelectorAll('#faq details')];
+const fq = document.getElementById('fq'), chips = [...document.querySelectorAll('#fc button')], items = [...document.querySelectorAll('#faq details')];
+let cat = '';
 function filter() {
-  const q = fq.value.trim().toLowerCase(), c = fc.value; let n = 0;
-  items.forEach(d => { const ok = (!c || d.dataset.cat === c) && (!q || d.textContent.toLowerCase().includes(q)); d.hidden = !ok; if (ok) n++; });
+  const q = fq.value.trim().toLowerCase(); let n = 0;
+  items.forEach(d => { const ok = (!cat || d.dataset.cat === cat) && (!q || d.textContent.toLowerCase().includes(q)); d.hidden = !ok; if (ok) n++; });
   document.getElementById('none').hidden = n > 0;
 }
-fq.addEventListener('input', filter); fc.addEventListener('change', filter);
-</script><script>
-(function () {
-  const form = document.getElementById('contact'), btn = form.querySelector('button'), status = document.getElementById('status');
-  const say = (text, kind) => { status.textContent = text; status.dataset.kind = kind; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!form.checkValidity()) { say('비어 있거나 형식이 맞지 않는 칸이 있습니다. 이메일 주소와 동의 표시를 확인해 주세요.', 'bad'); form.reportValidity(); return; }
-    const data = new FormData(form);
-    data.append('access_key', '9573bc9b-baf5-4e2f-a9f0-a7db34baed86');
-    data.append('subject', '[사이트 검색 랭킹] ' + data.get("type"));
-    data.append('from_name', '사이트 검색 랭킹 문의');
-    btn.disabled = true; btn.textContent = '보내는 중…'; say('', '');
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-      const body = await res.json().catch(() => ({}));
-      if (res.ok && body.success !== false) { form.reset(); say('문의가 접수됐습니다. 적어 주신 이메일로 답변드리겠습니다.', 'ok'); }
-      else say('보내지 못했습니다. 잠시 뒤 다시 시도해 주세요. (' + (body.message || res.status) + ')', 'bad');
-    } catch (err) { say('연결에 문제가 있어 보내지 못했습니다. 쓰신 내용은 그대로 있으니 다시 시도해 주세요.', 'bad'); }
-    finally { btn.disabled = false; btn.textContent = '문의 보내기'; }
-  });
-})();
+fq.addEventListener('input', filter);
+chips.forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; chips.forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); }));
 </script>
 </body>
 </html>

@@ -10,15 +10,15 @@
 <style>
 /* 레이아웃: 상단 바 + 세로로 쌓이는 넓은 구획(머리말 → 특징 → 기능 3개 → 재는 것/재지 않는 것 → 쓰는 사람 → 다음 계획 → 마무리). 구획은 화면에 들어올 때 떠오른다. */
 :root{
-  --bg:#f8f9fa; --surface:#ffffff; --ink:#1f2328; --muted:#5f6368; --line:#dfe1e5;
+  --bg:#f8f9fa; --surface:#ffffff; --ink:#1f2328; --muted:#474b50; --line:#dfe1e5;
   --accent:#1a67d2; --accent-soft:#e8f0fe; --up:#18803b; --down:#d23f31; --deep:#0f2f66; --on-deep:#ffffff;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#9aa0a6; --line:#3a3d42;
+  --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
   --accent:#8ab4f8; --accent-soft:#263347; --up:#81c995; --down:#f28b82; --deep:#1b2f55; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
-  --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#9aa0a6; --line:#3a3d42;
+  --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
   --accent:#8ab4f8; --accent-soft:#263347; --up:#81c995; --down:#f28b82; --deep:#1b2f55; --on-deep:#e8eaed; color-scheme:dark;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -82,7 +82,7 @@ section{padding:clamp(56px,8vw,112px) clamp(16px,3vw,40px)}
 .chips span:last-child{color:var(--muted)}
 
 .band{background:var(--deep);color:var(--on-deep)}
-.band .lead,.band .eyebrow{color:var(--on-deep);opacity:.85}
+.band .lead,.band .eyebrow{color:var(--on-deep);opacity:1}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;width:100%;text-align:left}
 .col{border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .col.yes{background:var(--surface);color:var(--ink)}
@@ -149,6 +149,18 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
 .faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{padding:0 4px 22px;color:var(--muted);max-width:70ch}
+.claims{padding-block:clamp(40px,6vw,88px)}
+.claims .inner{gap:0}
+.claim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center;padding:clamp(28px,4vw,52px) 0}
+.claim + .claim{border-top:1px solid rgba(255,255,255,.25)}
+.claim h2{font-size:clamp(34px,5.4vw,72px);line-height:1.12;color:#fff}
+.claim h2 span{display:block;opacity:.72;font-weight:500}
+.claim p{color:#fff;font-size:clamp(16px,1.5vw,19px);font-weight:500;max-width:48ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags i{font-style:normal;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;color:var(--deep)}
+:root[data-theme="dark"] .tags i{color:#0f2f66}
+@media (prefers-color-scheme:dark){.tags i{color:#0f2f66}}
+@media (max-width:820px){.claim{grid-template-columns:minmax(0,1fr)}}
 /* 스크롤 동작: 스크립트가 켜지고 움직임을 허용한 경우에만 숨겼다가 띄운다. 그렇지 않으면 처음부터 다 보인다. */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
@@ -168,7 +180,7 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--up)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="이 페이지의 구획" id="spy"><a href="#scale">분야 규모</a><a href="#how">순위가 되기까지</a><a href="#features">기능</a><a href="#measure">측정 범위</a><a href="#faq">자주 묻는 질문</a></nav>
+  <nav aria-label="이 페이지의 구획" id="spy"><a href="#claims">특징</a><a href="#scale">분야 규모</a><a href="#how">순위가 되기까지</a><a href="#features">기능</a><a href="#measure">측정 범위</a><a href="#faq">자주 묻는 질문</a></nav>
   <a class="btn small" href="./">랭킹 보기</a>
 </header>
 
@@ -191,6 +203,20 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
   </section>
 
   <div class="ticker" aria-label="현재 상위 사이트"><div class="run" id="ticker"></div></div>
+
+  <section class="band claims" id="claims">
+    <div class="inner">
+      <div class="claim reveal">
+        <h2><span>산업별</span> 분류 제공</h2>
+        <div><p id="claimCats"></p><div class="tags" id="catTags"></div></div>
+      </div>
+      <div class="claim reveal">
+        <h2><span>공신력 있는</span> 데이터 사용</h2>
+        <div><p>누구나 출처를 확인할 수 있는 공식·공개 데이터만 씁니다. 추정으로 만든 숫자는 넣지 않습니다.</p>
+          <div class="tags"><i>네이버 데이터랩</i><i>구글 트렌드</i><i>Tranco 접속 순위</i><i>앱스토어 인기 차트</i></div></div>
+      </div>
+    </div>
+  </section>
 
   <section id="scale">
     <div class="inner">
@@ -317,7 +343,7 @@ mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box
 <footer>검색 지수는 실제 검색 건수가 아닌 상대값입니다. 자세한 내용은 랭킹 화면의 집계 방법을 참고해 주세요.</footer>
 
 <script>
-const INFO = {"sites":212,"cats":12,"days":14,"date":"2026-12-28","catName":"IT/테크","series":[9.009,9.064,8.796,8.43,4.888,4.909,8.86,8.478,8.381,7.756,4.552,4.609,4.788,8.256],"top":[{"name":"유튜브","category":"엔터테인먼트/예술","value":92.073,"change":14.4,"series":[95.788,97.191,95.482,94.257,82.891,81.056,93.442,94.296,95.922,92.648,81.307,81.772,80.481,92.073]},{"name":"챗GPT","category":"IT/테크","value":53.16,"change":57.2,"series":[57.481,56.681,55.276,51.693,33.41,35.587,56.293,56.164,54.425,49.582,31.045,32.093,33.816,53.16]},{"name":"구글","category":"IT/테크","value":41.878,"change":8.2,"series":[41.858,42.461,41.2,40.31,38.144,38.675,41.374,40.405,40.022,38.245,35.523,37.182,38.713,41.878]},{"name":"에펨코리아","category":"커뮤니티/SNS","value":38.046,"change":6.9,"series":[39.072,38.516,37.12,36.87,33.171,34.651,38.777,39.711,42.349,38.443,33.357,34.572,35.6,38.046]},{"name":"쿠팡","category":"쇼핑","value":33.136,"change":47.7,"series":[34.693,34.817,33.991,31.044,22.492,23.683,37.025,36.238,34.734,29.888,21.512,22.177,22.431,33.136]}],"ticker":["유튜브","챗GPT","구글","에펨코리아","쿠팡","삼성전자","제미나이","SK하이닉스","다음","나무위키","사람인","네이버지도","인스타그램","디시인사이드"],"categories":[{"name":"IT/테크","total":222.912,"change":72.4},{"name":"엔터테인먼트/예술","total":128.5,"change":8.1},{"name":"커뮤니티/SNS","total":77.656,"change":11.8},{"name":"쇼핑","total":95.004,"change":22.3},{"name":"경제","total":64.745,"change":176.8},{"name":"여행","total":36.288,"change":64.5},{"name":"교육/학문","total":29.68,"change":61.0},{"name":"사회/공공","total":25.676,"change":92.4},{"name":"생활","total":20.44,"change":71.0},{"name":"건강","total":9.152,"change":293.3},{"name":"스포츠/레저","total":10.319,"change":-8.3},{"name":"게임","total":6.556,"change":-14.1}],"movers":[{"name":"SK하이닉스","change":757.3},{"name":"삼성전자","change":726.5},{"name":"코스트코","change":-32.1},{"name":"이마트","change":-56.9}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};
+const INFO = {"sites":212,"cats":12,"days":14,"subs":71,"date":"2026-12-28","catName":"IT/테크","series":[9.009,9.064,8.796,8.43,4.888,4.909,8.86,8.478,8.381,7.756,4.552,4.609,4.788,8.256],"top":[{"name":"유튜브","category":"엔터테인먼트/예술","value":92.073,"change":14.4,"series":[95.788,97.191,95.482,94.257,82.891,81.056,93.442,94.296,95.922,92.648,81.307,81.772,80.481,92.073]},{"name":"챗GPT","category":"IT/테크","value":53.16,"change":57.2,"series":[57.481,56.681,55.276,51.693,33.41,35.587,56.293,56.164,54.425,49.582,31.045,32.093,33.816,53.16]},{"name":"구글","category":"IT/테크","value":41.878,"change":8.2,"series":[41.858,42.461,41.2,40.31,38.144,38.675,41.374,40.405,40.022,38.245,35.523,37.182,38.713,41.878]},{"name":"에펨코리아","category":"커뮤니티/SNS","value":38.046,"change":6.9,"series":[39.072,38.516,37.12,36.87,33.171,34.651,38.777,39.711,42.349,38.443,33.357,34.572,35.6,38.046]},{"name":"쿠팡","category":"쇼핑","value":33.136,"change":47.7,"series":[34.693,34.817,33.991,31.044,22.492,23.683,37.025,36.238,34.734,29.888,21.512,22.177,22.431,33.136]}],"ticker":["유튜브","챗GPT","구글","에펨코리아","쿠팡","삼성전자","제미나이","SK하이닉스","다음","나무위키","사람인","네이버지도","인스타그램","디시인사이드"],"categories":[{"name":"IT/테크","total":222.912,"change":72.4},{"name":"엔터테인먼트/예술","total":128.5,"change":8.1},{"name":"커뮤니티/SNS","total":77.656,"change":11.8},{"name":"쇼핑","total":95.004,"change":22.3},{"name":"경제","total":64.745,"change":176.8},{"name":"여행","total":36.288,"change":64.5},{"name":"교육/학문","total":29.68,"change":61.0},{"name":"사회/공공","total":25.676,"change":92.4},{"name":"생활","total":20.44,"change":71.0},{"name":"건강","total":9.152,"change":293.3},{"name":"스포츠/레저","total":10.319,"change":-8.3},{"name":"게임","total":6.556,"change":-14.1}],"movers":[{"name":"SK하이닉스","change":757.3},{"name":"삼성전자","change":726.5},{"name":"코스트코","change":-32.1},{"name":"이마트","change":-56.9}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);
@@ -328,6 +354,8 @@ const max = INFO.top[0].value;
 $('barMock').innerHTML = INFO.top.map((s, i) => `<div class="bar-row"><span class="name">${i + 1}. ${esc(s.name)}</span>
   <span class="track"><i style="--w:${(s.value / max * 100).toFixed(1)}%;--d:${i * 120}ms"></i></span><span class="val num">${fmt(s.value)}</span></div>`).join('');
 $('trendMock').innerHTML = INFO.trends.map(t => `<div><span>${esc(t.title)}</span><span class="num">+ ${t.traffic.toLocaleString('ko-KR')}</span></div>`).join('');
+$('claimCats').textContent = `${INFO.cats}개 분야, ${INFO.subs}개 세부 분류로 나눠 같은 업종끼리 순위를 비교합니다.`;
+$('catTags').innerHTML = INFO.categories.map(c => `<i>${esc(c.name)}</i>`).join('');
 $('ticker').innerHTML = [0, 1].map(() => INFO.ticker.map((n, i) => `<span><b>${i + 1}</b>${esc(n)}</span>`).join('')).join('');
 (function tree() {
   // 큰 분야부터 남은 직사각형의 긴 변을 따라 잘라 나가는 단순한 배치

@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
   background:var(--bg);color:var(--ink);font:inherit}
 .rank tbody tr.site-row{cursor:pointer}
 .detail td{background:var(--bg);padding:16px 18px}
-.detail .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:center}
+.detail .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .detail dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
 .detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}
 .detail text{fill:var(--muted);font-size:11px;font-family:var(--font)}
@@ -113,18 +113,54 @@ h2{font-size:18px;font-weight:500;margin:0}
 .mover .meta{font-size:12px;color:var(--muted)}
 .mover .delta{font-size:18px;grid-row:1 / span 2;grid-column:2}
 
+.strip{display:flex;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.cell{flex:1 0 164px;text-align:left;background:none;border:0;border-right:1px solid var(--line);border-bottom:3px solid transparent;padding:12px 16px 10px;cursor:pointer;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;color:inherit;font:inherit}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--bg)}
+.cell[aria-pressed="true"]{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.cell .name{grid-column:1/-1;font-size:12px;color:var(--muted);white-space:nowrap}
+.cell .val{font-size:20px;font-weight:700;line-height:1.2}
+.cell .chg{grid-column:1;font-size:12px;white-space:nowrap}
+.cell svg{grid-row:2/span 2;grid-column:2}
+.board{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:16px;align-items:start}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+.side > :first-child,.side > :last-child{grid-column:1/-1}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 18px 10px}
+.card-head h2{font-weight:700}
+.note{font-size:12px;color:var(--muted);white-space:nowrap}
+.flow-top{display:flex;align-items:baseline;gap:10px;padding:0 18px}
+.flow-name{font-weight:600}
+.flow-val{font-size:22px;font-weight:700}
+.list{list-style:none;margin:0;padding:0 8px 10px}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px}
+.list li.pick{cursor:pointer}
+.list li.pick:hover{background:var(--bg)}
+.list li[aria-current="true"]{background:var(--accent-soft)}
+.list .no{color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .sub2{color:var(--muted);font-size:12px;margin-left:6px}
+.list .v{color:var(--muted);font-variant-numeric:tabular-nums}
+#trend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.who > div{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.main .hint{padding:10px 18px 14px}
+@media (max-width:1180px){.board{grid-template-columns:minmax(0,1fr)}.main{order:-1}}
+@media (max-width:640px){.side{grid-template-columns:minmax(0,1fr)}#trend{grid-template-columns:minmax(0,1fr)}.cell{flex-basis:132px}}
+
 .rank-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px}
 .tab{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
 .tab:hover{border-color:var(--accent)}
 .tab[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft);font-weight:500}
 .table-wrap{overflow-x:auto}
-table.rank{width:100%;border-collapse:collapse;min-width:760px}
-.rank th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:8px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
-.rank td{padding:9px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.rank{width:100%;border-collapse:collapse;min-width:480px}
+.rank th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:8px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+.rank td{padding:8px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
 .rank tbody tr:hover{background:var(--bg)}
 .rank th.r,.rank td.r{text-align:right}
-.rank td.pos{color:var(--muted);width:56px}
+.rank td.pos{color:var(--muted);width:44px;text-align:center}
 .rank .site{font-weight:500}
 .rank .cat{color:var(--muted);font-size:12px}
 .rank .ref{color:var(--muted)}
@@ -171,37 +207,40 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
     </div>
     <div class="top5" id="top5"></div>
 
-    <div class="sec" id="movers"><h2>어제보다 검색이 크게 늘어난 곳</h2><p>전날과 비교해 검색 지수가 가장 많이 오른 사이트입니다.</p></div>
-    <div class="movers" id="moverCards"></div>
+    <div class="strip" id="strip" role="group" aria-label="분야 지수"></div>
 
-    <section class="card" id="ranking" aria-labelledby="rankTitle">
-      <div class="rank-head"><h2 id="rankTitle">사이트 랭킹</h2><span class="flat" id="rankCount"></span></div>
-      <p class="hint">분야를 골라 그 안의 순위를 볼 수 있습니다. 사이트를 누르면 최근 14일 추이가 펼쳐집니다.</p>
-      <div class="tabs" id="tabs"></div>
-      <div class="table-wrap"><table class="rank">
-        <thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">전일 대비</th><th class="r">14일 추이</th><th class="r">접속 순위(세계)</th><th class="r">앱 차트(한국)</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table></div>
-      <button class="more" id="more"></button>
-    </section>
+    <div class="board">
+      <div class="side">
+        <section class="card" id="flow" aria-labelledby="flowTitle">
+          <div class="card-head"><h2 id="flowTitle">분야별 흐름</h2><span class="note" id="chartNote"></span></div>
+          <div class="flow-top"><span class="flow-name" id="flowName"></span><span class="flow-val num" id="flowVal"></span></div>
+          <div class="chart" id="chart"></div>
+          <div class="legend"><span><i></i>지난 7일</span><span><i class="prev"></i>이전 7일</span></div>
+          <div class="card-foot"><span>위 띠나 오른쪽 목록에서 분야를 고르세요.</span><a href="#ranking" id="chartLink"></a></div>
+        </section>
+        <section class="card" aria-labelledby="catTitle">
+          <div class="card-head"><h2 id="catTitle">많이 오른 분야</h2><span class="note">어제 대비</span></div>
+          <ol class="list" id="catList"></ol>
+        </section>
+        <section class="card" id="movers" aria-labelledby="moverTitle">
+          <div class="card-head"><h2 id="moverTitle">많이 오른 사이트</h2><span class="note">어제 대비</span></div>
+          <ol class="list" id="moverList"></ol>
+        </section>
+        <section class="card" aria-labelledby="liveTitle">
+          <div class="card-head"><h2 id="liveTitle">실시간 인기 검색어</h2><span class="note" id="liveSub"></span></div>
+          <ol class="list" id="trend"></ol>
+        </section>
+      </div>
 
-    <div class="sec" id="flow"><h2>분야별 흐름</h2><p>분야를 누르면 그 분야의 검색 관심도가 지난주와 비교해 어떻게 움직였는지 보여 줍니다.</p></div>
-    <div class="row">
-      <section class="card" aria-label="분야 지수 추이">
-        <div class="metrics" id="metrics"></div>
-        <div class="chart" id="chart"></div>
-        <div class="legend"><span><i></i>지난 7일</span><span><i class="prev"></i>이전 7일</span></div>
-        <div class="card-foot"><span id="chartNote"></span><a href="#ranking" id="chartLink"></a></div>
-      </section>
-
-      <section class="card live" aria-label="실시간 인기 검색어">
-        <span class="label">실시간 인기 검색어 (구글)</span>
-        <span class="count num" id="liveCount"></span>
-        <span class="sub" id="liveSub"></span>
-        <table>
-          <thead><tr><th>검색어</th><th class="r">검색량</th></tr></thead>
-          <tbody id="trend"></tbody>
-        </table>
+      <section class="card main" id="ranking" aria-labelledby="rankTitle">
+        <div class="card-head"><h2 id="rankTitle">사이트 랭킹</h2><span class="note" id="rankCount"></span></div>
+        <div class="tabs" id="tabs"></div>
+        <div class="table-wrap"><table class="rank">
+          <thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">어제 대비</th><th class="r">14일 추이</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <button class="more" id="more"></button>
+        <p class="hint">사이트를 누르면 14일 추이와 참고 지표가 펼쳐집니다.</p>
       </section>
     </div>
 
@@ -230,7 +269,7 @@ const chg = c => c == null ? '<span class="flat">-</span>'
   : `<span class="${c > 0 ? 'up' : c < 0 ? 'down' : 'flat'}">${c > 0 ? '↑' : c < 0 ? '↓' : ''} ${Math.abs(c).toFixed(1)}%</span>`;
 const md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
 const rk = n => n ? n.toLocaleString('ko-KR') + '위' : '<span class="flat">-</span>';
-let cat = DATA.categories[0].name, tab = '전체', shown = 30, query = new URLSearchParams(location.search).get('q') || '', open = null;
+let cat = DATA.categories[0].name, tab = '전체', shown = 20, query = new URLSearchParams(location.search).get('q') || '', open = null;
 
 function spark(series, w, h) {
   const max = Math.max(...series), min = Math.min(...series), span = max - min || 1;
@@ -274,6 +313,8 @@ function bigChart(series, dates) {
     ${dates.map((d, i) => i % 3 === (n - 1) % 3 ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${md(d)}</text>` : '').join('')}</svg>`;
 }
 
+const avatar = name => { let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 360; return `<span class="av" style="background:hsl(${h} 42% 40%)" aria-hidden="true">${esc([...name][0])}</span>`; };
+
 function intro() {
   $('lead').innerHTML = `국내 주요 사이트 <b>${DATA.sites.length}곳</b>의 이름이 네이버에서 얼마나 검색되는지를 <b>${DATA.categories.length}개 분야</b>로 나눠 순위로 보여 줍니다. ${md(DATA.dates[DATA.dates.length - 1])} 기준입니다.`;
   $('top5').innerHTML = DATA.sites.slice(0, 5).map((s, i) => `<button data-pick="${esc(s.name)}"><span class="no">${i + 1}위</span><span class="nm">${esc(s.name)}</span>
@@ -284,21 +325,20 @@ function render() {
   const last = DATA.dates[DATA.dates.length - 1];
   $('basis').textContent = `${last} 기준`;
   $('scope').textContent = `분야 ${DATA.categories.length}개 · 사이트 ${DATA.sites.length}곳`;
-  $('metrics').innerHTML = DATA.categories.map(c => `<button class="metric" aria-pressed="${c.name === cat}" data-cat="${esc(c.name)}">
-    <span class="name">${esc(c.name)}</span><span class="val num">${fmt(c.value)}</span><span class="chg num">${chg(c.change)}</span></button>`).join('');
+  $('strip').innerHTML = DATA.categories.map(c => `<button class="cell" aria-pressed="${c.name === cat}" data-cat="${esc(c.name)}">
+    <span class="name">${esc(c.name)}</span><span class="val num">${fmt(c.value)}</span>${spark(c.series, 56, 28)}<span class="chg num">${chg(c.change)}</span></button>`).join('');
   const c = DATA.categories.find(c => c.name === cat);
   $('chart').innerHTML = chart(c.series, DATA.dates);
-  $('chartNote').textContent = `${c.name} 분야 지수 · 사이트 ${c.sites}곳의 평균`;
+  $('flowName').textContent = c.name; $('flowVal').innerHTML = `${fmt(c.value)} <span style="font-size:13px;font-weight:400">${chg(c.change)}</span>`;
+  $('chartNote').textContent = `사이트 ${c.sites}곳의 평균`;
   $('chartLink').textContent = `${c.name} 순위 보기 →`;
-
-  $('liveCount').textContent = DATA.trends.length;
-  $('liveSub').textContent = DATA.trendDate ? `${DATA.trendDate} 수집, 최근 순` : '수집된 검색어가 없습니다';
-  $('trend').innerHTML = DATA.trends.map(t => `<tr><td>${esc(t.title)}${t.site ? `<span class="chip">${esc(t.site)}</span>` : ''}</td>
-    <td class="r num">+ ${t.traffic.toLocaleString('ko-KR')}</td></tr>`).join('');
-
-  const movers = DATA.sites.filter(s => s.change != null && s.value >= 0.5).sort((a, b) => b.change - a.change).slice(0, 4);
-  $('moverCards').innerHTML = movers.map(s => `<div class="card mover"><span class="site">${esc(s.name)}</span>
-    <span class="delta num">${chg(s.change)}</span><span class="meta">${esc(s.category)} · 검색 지수 ${fmt(s.value)}</span></div>`).join('');
+  $('catList').innerHTML = DATA.categories.slice().sort((a, b) => (b.change ?? -1e9) - (a.change ?? -1e9)).map((x, i) => `<li class="pick" data-cat="${esc(x.name)}" aria-current="${x.name === cat}" tabindex="0">
+    <span class="no">${i + 1}</span><span class="nm">${esc(x.name)}</span><span class="v">${fmt(x.value)}</span><span class="num">${chg(x.change)}</span></li>`).join('');
+  $('liveSub').textContent = DATA.trendDate ? `구글 · ${md(DATA.trendDate)} 수집` : '수집된 검색어가 없습니다';
+  $('trend').innerHTML = DATA.trends.map((t, i) => `<li><span class="no">${i + 1}</span><span class="nm">${esc(t.title)}</span><span></span><span class="v">+ ${t.traffic.toLocaleString('ko-KR')}</span></li>`).join('');
+  const movers = DATA.sites.filter(s => s.change != null && s.value >= 0.5).sort((a, b) => b.change - a.change).slice(0, 12);
+  $('moverList').innerHTML = movers.map((s, i) => `<li class="pick" data-pick="${esc(s.name)}" tabindex="0"><span class="no">${i + 1}</span>
+    <span class="nm">${esc(s.name)}<span class="sub2">${esc(s.category)}</span></span><span class="v">${fmt(s.value)}</span><span class="num">${chg(s.change)}</span></li>`).join('');
 
   const names = ['전체', ...DATA.categories.map(c => c.name)];
   $('tabs').innerHTML = names.map(n => `<button class="tab" aria-pressed="${n === tab}" data-tab="${esc(n)}">${esc(n)}</button>`).join('');
@@ -309,24 +349,23 @@ function render() {
   const inCat = s => DATA.sites.filter(x => x.category === s.category).findIndex(x => x.name === s.name) + 1;
   $('rows').innerHTML = list.length ? list.slice(0, shown).map(s => `<tr class="site-row" data-site="${esc(s.name)}" tabindex="0" aria-expanded="${open === s.name}">
     <td class="pos num">${overall(s.name)}</td>
-    <td><span class="site">${esc(s.name)}</span> <span class="cat">${esc(s.category)} · ${esc(s.sub)}</span></td>
-    <td class="r num">${fmt(s.value)}</td><td class="r num">${chg(s.change)}</td><td class="r">${spark(s.series, 110, 26)}</td>
-    <td class="r num ref">${rk(s.tranco)}</td><td class="r num ref">${rk(s.app)}</td></tr>` + (open === s.name ? `<tr class="detail"><td colspan="7"><div class="grid">
+    <td><div class="who">${avatar(s.name)}<div><span class="site">${esc(s.name)}</span><span class="cat">${esc(s.category)} · ${esc(s.sub)}</span></div></div></td>
+    <td class="r num">${fmt(s.value)}</td><td class="r num">${chg(s.change)}</td><td class="r">${spark(s.series, 84, 26)}</td></tr>` + (open === s.name ? `<tr class="detail"><td colspan="5"><div class="grid">
       <div>${bigChart(s.series, DATA.dates)}</div>
       <dl><dt>전체 순위</dt><dd class="num">${overall(s.name)}위</dd><dt>${esc(s.category)} 안에서</dt><dd class="num">${inCat(s)}위</dd>
       <dt>검색 지수</dt><dd class="num">${fmt(s.value)}</dd><dt>14일 최고 · 최저</dt><dd class="num">${fmt(Math.max(...s.series))} · ${fmt(Math.min(...s.series))}</dd>
       <dt>접속 순위(세계)</dt><dd class="num">${rk(s.tranco)}</dd><dt>앱 차트(한국)</dt><dd class="num">${rk(s.app)}</dd></dl></div></td></tr>` : '')).join('')
-    : `<tr><td colspan="7" class="empty">"${esc(query)}"에 해당하는 사이트가 없습니다. 이름의 일부만 넣어 보세요.</td></tr>`;
+    : `<tr><td colspan="5" class="empty">"${esc(query)}"에 해당하는 사이트가 없습니다. 이름의 일부만 넣어 보세요.</td></tr>`;
   $('more').hidden = list.length <= shown;
   $('more').textContent = `${Math.min(30, list.length - shown)}곳 더 보기`;
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'), t = e.target.closest('[data-tab]');
   if (c) { cat = c.dataset.cat; render(); }
-  if (t) { tab = t.dataset.tab; shown = 30; render(); }
+  if (t) { tab = t.dataset.tab; shown = 20; render(); }
   if (e.target.id === 'more') { shown += 30; render(); }
   const pick = e.target.closest('[data-pick]');
-  if (pick) { tab = '전체'; query = ''; $('q').value = ''; open = pick.dataset.pick; shown = Math.max(shown, 30); render(); document.querySelector('.detail').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  if (pick) { tab = '전체'; query = ''; $('q').value = ''; open = pick.dataset.pick; shown = Math.max(shown, DATA.sites.findIndex(x => x.name === open) + 1, 20); render(); document.querySelector('.detail').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   const row = e.target.closest('.site-row');
   if (row) { open = open === row.dataset.site ? null : row.dataset.site; render(); }
   if (e.target.id === 'chartLink') { tab = cat; shown = 30; render(); }

@@ -120,8 +120,10 @@ footer{padding:28px clamp(16px,3vw,40px);border-top:1px solid var(--line);color:
 .js .tile{opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .5s ease;transition-delay:var(--d,0ms)}
 .js .in .tile{opacity:1;transform:none}
 .treecap{font-size:13px;color:var(--muted)}
-mark{background:var(--ink);color:var(--bg);padding:0 .18em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.band mark{background:var(--on-deep);color:var(--deep)}
+mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 92%/100% .14em;padding:0 .04em .06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.band mark{background-image:linear-gradient(var(--on-deep),var(--on-deep))}
+.js .reveal mark{background-size:0 .14em;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .5s}
+.js .reveal.in mark{background-size:100% .14em}
 .how{background:var(--surface);border-block:1px solid var(--line);padding-block:clamp(48px,6vw,80px)}
 .flow3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .flow3 li{display:grid;grid-template-columns:clamp(72px,12vw,160px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(28px,4.5vw,56px) 0;border-top:1px solid var(--line)}

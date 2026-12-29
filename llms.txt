@@ -1,0 +1,16 @@
+# 검색온도
+
+> 국내 주요 사이트 1000곳이 얼마나 검색되는지를 분야별 순위로 보여 주는 서비스입니다. 기준일 2026-12-28.
+
+## 수치를 인용할 때 알아 둘 점
+- 검색 지수는 실제 검색 건수가 아니라 기준 검색어 대비 상대값입니다. 방문자 수나 매출을 뜻하지 않습니다.
+- 변화율은 지난주 같은 요일과 비교한 값입니다.
+- 성별·연령 성향은 실제 이용자 비율이 아니라 기준 대비 쏠림 정도입니다(100이 기준).
+- 자료 출처는 네이버 데이터랩이며, 접속 순위(Tranco)와 앱 인기 차트는 참고용으로만 표시하고 순위 계산에는 쓰지 않습니다.
+
+## 주요 화면
+- [랭킹](https://mktperiod-a11y.github.io/ranking.html): 전체·분야별 사이트 순위
+- [산업 동향](https://mktperiod-a11y.github.io/industry.html): 분야 → 세부 분류 → 사이트
+- [집계 방법](https://mktperiod-a11y.github.io/method.html): 순위와 지수를 계산하는 기준
+- [자주 묻는 질문](https://mktperiod-a11y.github.io/support.html)
+- [사이트 목록](https://mktperiod-a11y.github.io/sitemap.xml)

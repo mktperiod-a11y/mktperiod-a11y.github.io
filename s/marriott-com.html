@@ -94,6 +94,12 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
 .vb i.hi{background:linear-gradient(180deg,var(--accent),var(--accent-soft));opacity:1}
 .vb .k{font-size:13px;color:var(--muted)}
 .seg{flex-wrap:wrap}
+.ctip{position:fixed;z-index:30;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 8px 24px -12px rgba(0,0,0,.4);font-size:13px;min-width:150px}
+.ctip[hidden]{display:none}
+.ctip .r{display:flex;justify-content:space-between;gap:16px;line-height:1.7}
+.ctip .r span{color:var(--muted)}
+.ctip b{font-weight:700;font-variant-numeric:tabular-nums}
+svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .tw{overflow-x:auto}
 .sitefoot{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
 .foot-in{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 24px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
@@ -112,6 +118,14 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
+<link rel="canonical" href="https://mktperiod-a11y.github.io/s/marriott-com.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="검색온도">
+<meta property="og:title" content="메리어트 검색 순위 · 검색온도">
+<meta property="og:description" content="메리어트의 검색 순위: 전체 778위, 여행 69위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta property="og:url" content="https://mktperiod-a11y.github.io/s/marriott-com.html">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"랭킹","item":"https://mktperiod-a11y.github.io/ranking.html"},{"@type":"ListItem","position":2,"name":"여행","item":"https://mktperiod-a11y.github.io/ranking.html?c=%EC%97%AC%ED%96%89"},{"@type":"ListItem","position":3,"name":"메리어트","item":"https://mktperiod-a11y.github.io/s/marriott-com.html"}]}</script>
 </head>
 <body>
 <header class="topbar">
@@ -188,7 +202,9 @@ function chart() {
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   const step = Math.max(1, Math.round(n / 7)), base = H - B;
   const ticks = rankMode ? [...new Set([0, 1, 2, 3].map(i => Math.round(lo + (hi - lo) * i / 3)))] : [0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3);
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.name)} ${rankMode ? '순위' : '검색 지수'} 추이">
+  const full = d => `${d.slice(0, 4)}년 ${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
+  const hv = { x: vals.map((_, i) => +x(i).toFixed(1)), top: T, bottom: H - B, rows: [[labels.map(d => full(d) + (year ? ' 주' : '')), vals.map(v => rankMode ? v + '위' : fmt(v)), vals.map(v => +y(v).toFixed(1))]] };
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.name)} ${rankMode ? '순위' : '검색 지수'} 추이" data-hv='${JSON.stringify(hv)}'>
     <defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
     ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${rankMode ? t + '위' : fmt(t)}</text>`).join('')}
     ${rankMode ? '' : `<polygon fill="url(#gC)" points="${x(0)},${base} ${pts} ${x(n - 1)},${base}"/>`}
@@ -196,6 +212,27 @@ function chart() {
     ${rankMode ? vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`).join('') : `<circle cx="${x(n - 1).toFixed(1)}" cy="${y(vals[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>`}
     ${labels.map((d, i) => (n - 1 - i) % step === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${year ? d.slice(2, 7).replace('-', '.') : md(d)}</text>` : '').join('')}</svg>`;
 }
+// 그래프 위에 올리면 그 날짜의 정확한 값을 보여 준다. svg의 data-hv = {x:[..], labels:[..], rows:[[이름, [값..], [y..]]..], top, bottom}
+(() => {
+  const box = document.createElement('div'); box.className = 'ctip'; box.hidden = true; document.body.appendChild(box);
+  let cur = null;
+  const off = () => { box.hidden = true; if (cur) { cur.querySelector('.hv')?.remove(); cur = null; } };
+  document.addEventListener('pointermove', e => {
+    const svg = e.target.closest && e.target.closest('svg[data-hv]');
+    if (!svg) return off();
+    if (cur && cur !== svg) off();
+    cur = svg;
+    const d = JSON.parse(svg.dataset.hv), r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (svg.viewBox.baseVal.width / r.width);
+    let i = 0; d.x.forEach((v, k) => { if (Math.abs(v - px) < Math.abs(d.x[i] - px)) i = k; });
+    svg.querySelector('.hv')?.remove();
+    svg.insertAdjacentHTML('beforeend', `<g class="hv" pointer-events="none"><line x1="${d.x[i]}" x2="${d.x[i]}" y1="${d.top}" y2="${d.bottom}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".5"/>${d.rows.map((w, k) => w[2][i] == null ? '' : `<circle cx="${d.x[i]}" cy="${w[2][i]}" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"${k ? ' opacity=".7"' : ''}/>`).join('')}</g>`);
+    box.innerHTML = d.rows.map(w => w[1][i] == null ? '' : `<span class="r"><span>${w[0][i] ?? w[0]}</span><b>${w[1][i]}</b></span>`).join('');
+    box.hidden = false;
+    box.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - box.offsetWidth - 8)) + 'px';
+    box.style.top = Math.max(8, e.clientY - box.offsetHeight - 12) + 'px';
+  });
+  document.addEventListener('pointerleave', off); addEventListener('scroll', off, { passive: true });
+})();
 function draw() {
   $('chart').innerHTML = chart();
   const rankMode = range === 'cat' || range === 'all';

@@ -85,7 +85,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="2" fill="var(--muted)"/><rect x="9.75" y="8" width="4.5" height="13" rx="2" fill="var(--accent)"/><rect x="16.5" y="3" width="4.5" height="18" rx="2" fill="var(--ink)"/></svg>
     사이트 검색 랭킹
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="../">랭킹</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
+  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../explore.html">분야 탐색</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
 <main>
   <div class="crumb" id="crumb"></div>
@@ -102,7 +102,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
         <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
-        <a class="more" href="../" id="peerMore">전체 랭킹 보기 →</a>
+        <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
         <div class="card-head"><h2 id="refTitle">참고 지표</h2></div>
@@ -154,7 +154,7 @@ function draw() {
   document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === range));
 }
 
-$('crumb').innerHTML = `<a href="../">랭킹</a> › ${esc(P.category)} › ${esc(P.sub)}`;
+$('crumb').innerHTML = `<a href="../ranking.html">랭킹</a> › <a href="../explore.html?c=${encodeURIComponent(P.category)}">${esc(P.category)}</a> › <a href="../explore.html?c=${encodeURIComponent(P.category)}&s=${encodeURIComponent(P.sub)}">${esc(P.sub)}</a>`;
 $('head').innerHTML = `<span class="av" style="background:hsl(${hue} 42% 40%)" aria-hidden="true">${esc([...P.name][0])}</span>
   <div><h1>${esc(P.name)}</h1><div class="sub">${P.domain ? esc(P.domain) + ' · ' : ''}${esc(P.category)} › ${esc(P.sub)}</div></div>
   ${P.domain ? `<a class="go" href="https://${esc(P.domain)}" target="_blank" rel="noopener nofollow">사이트 바로가기 ↗</a>` : ''}`;

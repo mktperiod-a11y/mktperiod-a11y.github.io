@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>야놀자 검색 순위 · 검색온도</title>
+<title>야놀자 검색 순위 · 지표랩</title>
 <meta name="description" content="야놀자의 검색 순위: 전체 186위, 여행 15위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/yanolja-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="야놀자 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="야놀자 검색 순위 · 지표랩">
 <meta property="og:description" content="야놀자의 검색 순위: 전체 186위, 여행 15위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/yanolja-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"야놀자","domain":"yanolja.com","category":"여행","sub":"숙박","value":0.958,"change":-2.3,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.914,0.911,0.889,0.833,0.617,0.603,0.981,0.915,0.919,0.927,0.68,0.594,0.574,0.958],"weekly":[["2025-12-29",0.896],["2026-01-05",0.928],["2026-01-12",0.921],["2026-01-19",0.885],["2026-01-26",0.896],["2026-02-02",0.937],["2026-02-09",0.906],["2026-02-16",0.758],["2026-02-23",0.945],["2026-03-02",0.743],["2026-03-09",0.866],["2026-03-16",0.839],["2026-03-23",0.836],["2026-03-30",0.866],["2026-04-06",1.042],["2026-04-13",0.968],["2026-04-20",0.978],["2026-04-27",1.109],["2026-05-04",0.774],["2026-05-11",0.922],["2026-05-18",1.083],["2026-05-25",0.842],["2026-06-01",0.954],["2026-06-08",1.049],["2026-06-15",1.116],["2026-06-22",1.089],["2026-06-29",1.296],["2026-07-06",1.304],["2026-07-13",1.326],["2026-07-20",1.36],["2026-07-27",1.451],["2026-08-03",1.331],["2026-08-10",1.337],["2026-08-17",0.967],["2026-08-24",0.965],["2026-08-31",1.003],["2026-09-07",1.075],["2026-09-14",1.098],["2026-09-21",0.82],["2026-09-28",1.146],["2026-10-05",0.925],["2026-10-12",1.276],["2026-10-19",1.284],["2026-10-26",0.897],["2026-11-02",1.116],["2026-11-09",0.808],["2026-11-16",0.787],["2026-11-23",0.79],["2026-11-30",0.832],["2026-12-07",0.824],["2026-12-14",0.823],["2026-12-21",0.799],["2026-12-28",0.137]],"wk":[0.9625,0.9565,0.9179,0.9037,0.8061,0.6021,0.577],"aud":[117.0,160.5,10.6,371.8,266.7,178.0,88.0,41.7],"rankAll":[191,184,197,204,194,199,186,190,194,188,182,197,207,186],"rankCat":[17,17,16,16,17,22,15,15,15,13,16,16,19,15],"tranco":27020,"app":null,"icon":false,"slug":"yanolja-com","rank":186,"total":1000,"catRank":15,"catTotal":84,"subRank":5,"subTotal":21,"scope":"숙박","scopeTotal":21,"peers":[{"rank":3,"name":"에어비앤비","slug":"airbnb-co-kr","value":1.636,"change":-3.5,"series":[1.6,1.565,1.482,1.368,1.106,1.293,1.696,1.569,1.473,1.305,1.076,1.13,1.227,1.636]},{"rank":4,"name":"여기어때","slug":"yeogi-com","value":0.996,"change":-0.9,"series":[0.946,0.942,0.891,0.853,0.641,0.657,1.005,0.915,0.909,0.896,0.678,0.66,0.67,0.996]},{"rank":5,"name":"야놀자","slug":"yanolja-com","value":0.958,"change":-2.3,"series":[0.914,0.911,0.889,0.833,0.617,0.603,0.981,0.915,0.919,0.927,0.68,0.594,0.574,0.958]},{"rank":6,"name":"국립자연휴양림","slug":"foresttrip-go-kr","value":0.6,"change":-2.1,"series":[0.691,0.718,0.621,0.57,0.455,0.489,0.613,0.635,0.671,0.592,0.524,0.445,0.488,0.6]},{"rank":7,"name":"소노호텔앤리조트","slug":"sonohotelsresorts-com","value":0.312,"change":2.6,"series":[0.29,0.261,0.283,0.26,0.17,0.199,0.304,0.279,0.297,0.265,0.207,0.183,0.208,0.312]}]};

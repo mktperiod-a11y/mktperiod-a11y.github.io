@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>병무청 검색 순위 · 검색온도</title>
+<title>병무청 검색 순위 · 지표랩</title>
 <meta name="description" content="병무청의 검색 순위: 전체 237위, 사회/공공 13위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/mma-go-kr.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="병무청 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="병무청 검색 순위 · 지표랩">
 <meta property="og:description" content="병무청의 검색 순위: 전체 237위, 사회/공공 13위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/mma-go-kr.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"병무청","domain":"mma.go.kr","category":"사회/공공","sub":"공공기관/정부","value":0.71,"change":33.5,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.286,0.28,0.338,0.769,0.289,0.261,0.532,0.5,0.428,0.336,0.183,0.197,0.232,0.71],"weekly":[["2025-12-29",0.625],["2026-01-05",0.525],["2026-01-12",0.561],["2026-01-19",0.619],["2026-01-26",0.617],["2026-02-02",0.556],["2026-02-09",0.535],["2026-02-16",0.355],["2026-02-23",0.649],["2026-03-02",0.487],["2026-03-09",0.441],["2026-03-16",0.539],["2026-03-23",0.527],["2026-03-30",0.457],["2026-04-06",0.422],["2026-04-13",0.457],["2026-04-20",0.483],["2026-04-27",0.355],["2026-05-04",0.354],["2026-05-11",0.317],["2026-05-18",0.341],["2026-05-25",0.327],["2026-06-01",0.297],["2026-06-08",0.307],["2026-06-15",0.318],["2026-06-22",0.352],["2026-06-29",0.353],["2026-07-06",0.342],["2026-07-13",0.296],["2026-07-20",0.48],["2026-07-27",0.278],["2026-08-03",0.286],["2026-08-10",0.298],["2026-08-17",0.302],["2026-08-24",0.481],["2026-08-31",0.478],["2026-09-07",0.487],["2026-09-14",0.56],["2026-09-21",0.292],["2026-09-28",0.478],["2026-10-05",0.35],["2026-10-12",0.49],["2026-10-19",0.376],["2026-10-26",0.389],["2026-11-02",0.33],["2026-11-09",0.376],["2026-11-16",0.424],["2026-11-23",0.714],["2026-11-30",0.487],["2026-12-07",0.303],["2026-12-14",0.363],["2026-12-21",0.344],["2026-12-28",0.101]],"wk":[0.547,0.4561,0.4313,0.3873,0.3935,0.2164,0.2414],"aud":null,"rankAll":[398,399,359,217,317,327,284,292,307,342,376,363,343,237],"rankCat":[27,27,23,12,15,16,16,16,18,22,20,19,16,13],"tranco":110236,"app":null,"icon":false,"slug":"mma-go-kr","rank":237,"total":1000,"catRank":13,"catTotal":82,"subRank":10,"subTotal":28,"scope":"공공기관/정부","scopeTotal":28,"peers":[{"rank":8,"name":"안전운전 통합민원","slug":"safedriving-or-kr","value":1.234,"change":46.2,"series":[0.752,0.743,0.567,0.563,0.273,0.33,0.844,0.844,0.651,0.57,0.257,0.266,0.43,1.234]},{"rank":9,"name":"국민신문고","slug":"epeople-go-kr","value":0.923,"change":-7.8,"series":[1.078,1.024,0.998,0.893,0.312,0.265,1.001,1.016,0.974,0.859,0.27,0.238,0.247,0.923]},{"rank":10,"name":"병무청","slug":"mma-go-kr","value":0.71,"change":33.5,"series":[0.286,0.28,0.338,0.769,0.289,0.261,0.532,0.5,0.428,0.336,0.183,0.197,0.232,0.71]},{"rank":11,"name":"하이코리아","slug":"hikorea-go-kr","value":0.506,"change":-21.1,"series":[0.679,0.595,0.491,0.421,0.161,0.166,0.641,0.54,0.485,0.417,0.138,0.129,0.132,0.506]},{"rank":12,"name":"자동차365","slug":"car365-go-kr","value":0.462,"change":7.4,"series":[0.41,0.383,0.373,0.353,0.175,0.163,0.43,0.386,0.361,0.318,0.143,0.154,0.169,0.462]}]};

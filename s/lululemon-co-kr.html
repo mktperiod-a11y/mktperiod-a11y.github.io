@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>룰루레몬 검색 순위 · 검색온도</title>
+<title>룰루레몬 검색 순위 · 지표랩</title>
 <meta name="description" content="룰루레몬의 검색 순위: 전체 143위, 스포츠/레저 7위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/lululemon-co-kr.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="룰루레몬 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="룰루레몬 검색 순위 · 지표랩">
 <meta property="og:description" content="룰루레몬의 검색 순위: 전체 143위, 스포츠/레저 7위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/lululemon-co-kr.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"룰루레몬","domain":"lululemon.co.kr","category":"스포츠/레저","sub":"스포츠브랜드","value":1.341,"change":-11.9,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[2.013,1.838,1.761,1.592,1.438,1.488,1.522,1.636,1.49,1.254,1.223,1.305,1.35,1.341],"weekly":[["2025-12-29",1.044],["2026-01-05",0.974],["2026-01-12",0.985],["2026-01-19",1.286],["2026-01-26",1.119],["2026-02-02",1.058],["2026-02-09",0.982],["2026-02-16",1.053],["2026-02-23",1.083],["2026-03-02",1.156],["2026-03-09",1.249],["2026-03-16",1.279],["2026-03-23",1.324],["2026-03-30",1.29],["2026-04-06",1.323],["2026-04-13",1.417],["2026-04-20",1.273],["2026-04-27",1.194],["2026-05-04",1.224],["2026-05-11",1.29],["2026-05-18",1.21],["2026-05-25",1.204],["2026-06-01",1.258],["2026-06-08",2.733],["2026-06-15",2.0],["2026-06-22",1.551],["2026-06-29",1.222],["2026-07-06",1.152],["2026-07-13",1.133],["2026-07-20",1.159],["2026-07-27",1.138],["2026-08-03",1.199],["2026-08-10",1.137],["2026-08-17",1.17],["2026-08-24",1.264],["2026-08-31",1.251],["2026-09-07",1.342],["2026-09-14",1.273],["2026-09-21",1.104],["2026-09-28",1.291],["2026-10-05",1.303],["2026-10-12",1.398],["2026-10-19",1.451],["2026-10-26",1.49],["2026-11-02",1.463],["2026-11-09",1.417],["2026-11-16",1.972],["2026-11-23",1.498],["2026-11-30",1.339],["2026-12-07",2.617],["2026-12-14",1.722],["2026-12-21",1.397],["2026-12-28",0.192]],"wk":[1.7814,2.1622,1.8969,1.6885,1.6192,1.5634,1.5281],"aud":null,"rankAll":[101,101,105,115,88,87,123,109,121,145,103,94,93,143],"rankCat":[6,2,2,2,6,6,7,3,2,5,7,6,6,7],"tranco":133192,"app":null,"icon":true,"slug":"lululemon-co-kr","rank":143,"total":1000,"catRank":7,"catTotal":85,"subRank":4,"subTotal":16,"scope":"스포츠브랜드","scopeTotal":16,"peers":[{"rank":2,"name":"뉴발란스","slug":"nbkorea-com","value":1.524,"change":-11.8,"series":[3.257,1.537,1.397,1.327,1.53,1.756,1.727,1.541,1.437,1.381,1.403,1.59,1.643,1.524]},{"rank":3,"name":"나이키","slug":"nike-com","value":1.481,"change":-4.3,"series":[2.848,1.505,1.404,1.363,1.455,1.598,1.547,1.485,1.407,1.487,1.446,1.448,1.553,1.481]},{"rank":4,"name":"룰루레몬","slug":"lululemon-co-kr","value":1.341,"change":-11.9,"series":[2.013,1.838,1.761,1.592,1.438,1.488,1.522,1.636,1.49,1.254,1.223,1.305,1.35,1.341]},{"rank":5,"name":"안다르","slug":"andar-co-kr","value":0.922,"change":-8.1,"series":[1.01,1.023,0.981,0.86,0.838,1.202,1.003,0.976,0.881,0.737,0.777,0.825,1.145,0.922]},{"rank":6,"name":"아디다스","slug":"adidas-co-kr","value":0.768,"change":-6.5,"series":[2.184,0.799,0.744,0.685,0.78,0.875,0.821,0.753,0.698,0.77,0.785,0.857,0.834,0.768]}]};

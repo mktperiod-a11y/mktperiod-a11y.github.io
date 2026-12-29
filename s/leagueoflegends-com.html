@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>리그오브레전드 검색 순위 · 검색온도</title>
+<title>리그오브레전드 검색 순위 · 지표랩</title>
 <meta name="description" content="리그오브레전드의 검색 순위: 전체 280위, 게임 8위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/leagueoflegends-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="리그오브레전드 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="리그오브레전드 검색 순위 · 지표랩">
 <meta property="og:description" content="리그오브레전드의 검색 순위: 전체 280위, 게임 8위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/leagueoflegends-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"리그오브레전드","domain":"leagueoflegends.com","category":"게임","sub":"온라인게임","value":0.54,"change":-2.9,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.571,0.717,0.663,0.713,0.721,0.667,0.556,0.53,0.556,0.552,0.65,0.659,0.641,0.54],"weekly":[["2025-12-29",1.431],["2026-01-05",2.878],["2026-01-12",1.502],["2026-01-19",1.32],["2026-01-26",1.151],["2026-02-02",1.165],["2026-02-09",1.012],["2026-02-16",1.166],["2026-02-23",0.869],["2026-03-02",0.881],["2026-03-09",0.786],["2026-03-16",0.938],["2026-03-23",0.666],["2026-03-30",0.888],["2026-04-06",0.736],["2026-04-13",0.747],["2026-04-20",0.709],["2026-04-27",0.894],["2026-05-04",0.732],["2026-05-11",0.705],["2026-05-18",0.697],["2026-05-25",0.697],["2026-06-01",0.674],["2026-06-08",0.884],["2026-06-15",0.764],["2026-06-22",0.799],["2026-06-29",0.824],["2026-07-06",0.807],["2026-07-13",1.172],["2026-07-20",0.788],["2026-07-27",0.984],["2026-08-03",0.719],["2026-08-10",0.691],["2026-08-17",0.629],["2026-08-24",0.732],["2026-08-31",0.649],["2026-09-07",0.667],["2026-09-14",0.636],["2026-09-21",0.802],["2026-09-28",0.951],["2026-10-05",0.69],["2026-10-12",0.659],["2026-10-19",0.69],["2026-10-26",0.662],["2026-11-02",0.761],["2026-11-09",0.734],["2026-11-16",0.752],["2026-11-23",0.693],["2026-11-30",0.687],["2026-12-07",0.709],["2026-12-14",0.664],["2026-12-21",0.592],["2026-12-28",0.077]],"wk":[0.5822,0.58,0.6884,0.6461,0.6861,0.7449,0.6999],"aud":[136.7,45.0,38.6,555.7,235.0,45.5,16.0,7.6],"rankAll":[282,237,244,228,174,181,279,280,270,267,187,185,188,280],"rankCat":[9,8,8,8,9,8,8,8,8,9,7,7,6,8],"tranco":4679,"app":null,"icon":true,"slug":"leagueoflegends-com","rank":280,"total":1000,"catRank":8,"catTotal":79,"subRank":2,"subTotal":20,"scope":"온라인게임","scopeTotal":20,"peers":[{"rank":1,"name":"로블록스","slug":"roblox-com","value":0.89,"change":1.5,"series":[0.766,0.842,0.873,0.967,1.23,1.19,0.877,0.921,0.942,1.135,1.818,1.347,1.137,0.89]},{"rank":2,"name":"리그오브레전드","slug":"leagueoflegends-com","value":0.54,"change":-2.9,"series":[0.571,0.717,0.663,0.713,0.721,0.667,0.556,0.53,0.556,0.552,0.65,0.659,0.641,0.54]},{"rank":3,"name":"메이플스토리","slug":"maplestory-nexon-com","value":0.467,"change":-23.3,"series":[0.578,0.821,2.495,1.042,0.869,0.722,0.609,0.567,0.553,0.63,0.589,0.659,0.585,0.467]},{"rank":4,"name":"GTA","slug":"rockstargames-com","value":0.375,"change":-27.9,"series":[0.621,0.56,0.5,0.606,0.799,0.649,0.52,0.453,0.43,0.502,0.489,0.424,0.402,0.375]},{"rank":5,"name":"한게임","slug":"hangame-com","value":0.36,"change":0.6,"series":[0.365,0.395,0.428,0.376,0.344,0.318,0.358,0.354,0.352,0.365,0.355,0.352,0.326,0.36]}]};

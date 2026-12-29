@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국립자연휴양림 검색 순위 · 검색온도</title>
+<title>국립자연휴양림 검색 순위 · 지표랩</title>
 <meta name="description" content="국립자연휴양림의 검색 순위: 전체 262위, 여행 23위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/foresttrip-go-kr.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="국립자연휴양림 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="국립자연휴양림 검색 순위 · 지표랩">
 <meta property="og:description" content="국립자연휴양림의 검색 순위: 전체 262위, 여행 23위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/foresttrip-go-kr.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"국립자연휴양림","domain":"foresttrip.go.kr","category":"여행","sub":"숙박","value":0.6,"change":-2.1,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.691,0.718,0.621,0.57,0.455,0.489,0.613,0.635,0.671,0.592,0.524,0.445,0.488,0.6],"weekly":[["2025-12-29",0.584],["2026-01-05",0.646],["2026-01-12",0.543],["2026-01-19",0.509],["2026-01-26",0.545],["2026-02-02",0.653],["2026-02-09",0.591],["2026-02-16",0.556],["2026-02-23",0.689],["2026-03-02",0.664],["2026-03-09",0.657],["2026-03-16",0.622],["2026-03-23",0.734],["2026-03-30",1.096],["2026-04-06",0.974],["2026-04-13",0.937],["2026-04-20",0.873],["2026-04-27",1.08],["2026-05-04",0.97],["2026-05-11",0.93],["2026-05-18",0.909],["2026-05-25",0.818],["2026-06-01",1.192],["2026-06-08",1.557],["2026-06-15",1.557],["2026-06-22",1.317],["2026-06-29",1.556],["2026-07-06",1.417],["2026-07-13",1.35],["2026-07-20",1.336],["2026-07-27",1.501],["2026-08-03",1.49],["2026-08-10",1.296],["2026-08-17",0.984],["2026-08-24",0.896],["2026-08-31",1.385],["2026-09-07",1.164],["2026-09-14",1.067],["2026-09-21",0.841],["2026-09-28",1.277],["2026-10-05",1.075],["2026-10-12",0.82],["2026-10-19",0.711],["2026-10-26",0.693],["2026-11-02",0.788],["2026-11-09",0.817],["2026-11-16",0.604],["2026-11-23",0.565],["2026-11-30",0.757],["2026-12-07",0.719],["2026-12-14",0.597],["2026-12-21",0.567],["2026-12-28",0.086]],"wk":[0.6672,0.776,0.7473,0.7578,0.6209,0.4937,0.5519],"aud":null,"rankAll":[240,236,256,264,240,226,259,245,235,251,214,241,226,262],"rankCat":[22,21,22,25,24,24,25,23,21,21,20,24,22,23],"tranco":153210,"app":null,"icon":false,"slug":"foresttrip-go-kr","rank":262,"total":1000,"catRank":23,"catTotal":84,"subRank":6,"subTotal":21,"scope":"숙박","scopeTotal":21,"peers":[{"rank":4,"name":"여기어때","slug":"yeogi-com","value":0.996,"change":-0.9,"series":[0.946,0.942,0.891,0.853,0.641,0.657,1.005,0.915,0.909,0.896,0.678,0.66,0.67,0.996]},{"rank":5,"name":"야놀자","slug":"yanolja-com","value":0.958,"change":-2.3,"series":[0.914,0.911,0.889,0.833,0.617,0.603,0.981,0.915,0.919,0.927,0.68,0.594,0.574,0.958]},{"rank":6,"name":"국립자연휴양림","slug":"foresttrip-go-kr","value":0.6,"change":-2.1,"series":[0.691,0.718,0.621,0.57,0.455,0.489,0.613,0.635,0.671,0.592,0.524,0.445,0.488,0.6]},{"rank":7,"name":"소노호텔앤리조트","slug":"sonohotelsresorts-com","value":0.312,"change":2.6,"series":[0.29,0.261,0.283,0.26,0.17,0.199,0.304,0.279,0.297,0.265,0.207,0.183,0.208,0.312]},{"rank":8,"name":"부킹닷컴","slug":"booking-com","value":0.261,"change":-0.4,"series":[0.262,0.274,0.254,0.238,0.185,0.21,0.262,0.25,0.243,0.219,0.184,0.183,0.206,0.261]}]};

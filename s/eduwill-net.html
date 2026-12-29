@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>에듀윌 검색 순위 · 검색온도</title>
+<title>에듀윌 검색 순위 · 지표랩</title>
 <meta name="description" content="에듀윌의 검색 순위: 전체 392위, 교육/학문 34위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/eduwill-net.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="에듀윌 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="에듀윌 검색 순위 · 지표랩">
 <meta property="og:description" content="에듀윌의 검색 순위: 전체 392위, 교육/학문 34위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/eduwill-net.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"에듀윌","domain":"eduwill.net","category":"교육/학문","sub":"자격증","value":0.282,"change":2.9,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.265,0.263,0.264,0.233,0.178,0.163,0.274,0.253,0.235,0.223,0.135,0.153,0.181,0.282],"weekly":[["2025-12-29",0.334],["2026-01-05",0.399],["2026-01-12",0.399],["2026-01-19",0.344],["2026-01-26",0.345],["2026-02-02",0.34],["2026-02-09",0.303],["2026-02-16",0.265],["2026-02-23",0.314],["2026-03-02",0.348],["2026-03-09",0.339],["2026-03-16",0.329],["2026-03-23",0.334],["2026-03-30",0.352],["2026-04-06",0.323],["2026-04-13",0.308],["2026-04-20",0.321],["2026-04-27",0.264],["2026-05-04",0.257],["2026-05-11",0.281],["2026-05-18",0.252],["2026-05-25",0.256],["2026-06-01",0.263],["2026-06-08",0.271],["2026-06-15",0.297],["2026-06-22",0.283],["2026-06-29",0.279],["2026-07-06",0.258],["2026-07-13",0.233],["2026-07-20",0.265],["2026-07-27",0.258],["2026-08-03",0.255],["2026-08-10",0.255],["2026-08-17",0.242],["2026-08-24",0.26],["2026-08-31",0.257],["2026-09-07",0.244],["2026-09-14",0.25],["2026-09-21",0.176],["2026-09-28",0.247],["2026-10-05",0.198],["2026-10-12",0.222],["2026-10-19",0.223],["2026-10-26",0.272],["2026-11-02",0.235],["2026-11-09",0.234],["2026-11-16",0.23],["2026-11-23",0.357],["2026-11-30",0.287],["2026-12-07",0.259],["2026-12-14",0.237],["2026-12-21",0.208],["2026-12-28",0.04]],"wk":[0.2921,0.2741,0.2996,0.276,0.229,0.1842,0.1725],"aud":[108.1,146.9,15.9,340.4,193.2,139.8,115.3,63.5],"rankAll":[416,414,408,430,401,415,404,411,422,422,436,412,394,392],"rankCat":[35,35,34,37,32,36,35,34,35,36,36,34,36,34],"tranco":255833,"app":null,"icon":true,"slug":"eduwill-net","rank":392,"total":1000,"catRank":34,"catTotal":82,"subRank":2,"subTotal":6,"scope":"자격증","scopeTotal":6,"peers":[{"rank":1,"name":"큐넷","slug":"q-net-or-kr","value":1.168,"change":-27.7,"series":[1.567,1.525,1.393,5.555,0.862,0.742,1.616,1.774,1.566,0.905,0.403,0.44,0.506,1.168]},{"rank":2,"name":"에듀윌","slug":"eduwill-net","value":0.282,"change":2.9,"series":[0.265,0.263,0.264,0.233,0.178,0.163,0.274,0.253,0.235,0.223,0.135,0.153,0.181,0.282]},{"rank":3,"name":"한국산업인력공단","slug":"hrdkorea-or-kr","value":0.173,"change":-41.9,"series":[0.196,0.213,0.195,0.313,0.082,0.192,0.298,0.208,0.188,0.149,0.058,0.059,0.064,0.173]},{"rank":4,"name":"박문각","slug":"pmg-co-kr","value":0.147,"change":14.0,"series":[0.116,0.118,0.109,0.107,0.08,0.087,0.129,0.113,0.108,0.096,0.069,0.081,0.09,0.147]},{"rank":5,"name":"시대에듀","slug":"sdedu-co-kr","value":0.065,"change":30.0,"series":[0.05,0.051,0.046,0.045,0.038,0.037,0.05,0.051,0.048,0.037,0.032,0.032,0.036,0.065]}]};

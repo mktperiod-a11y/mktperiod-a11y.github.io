@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하나투어 검색 순위 · 검색온도</title>
+<title>하나투어 검색 순위 · 지표랩</title>
 <meta name="description" content="하나투어의 검색 순위: 전체 89위, 여행 6위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/hanatour-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="하나투어 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="하나투어 검색 순위 · 지표랩">
 <meta property="og:description" content="하나투어의 검색 순위: 전체 89위, 여행 6위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/hanatour-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"하나투어","domain":"hanatour.com","category":"여행","sub":"여행사","value":2.113,"change":2.4,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[2.014,1.959,1.795,1.689,1.299,1.496,2.064,1.868,1.7,1.501,1.207,1.362,1.41,2.113],"weekly":[["2025-12-29",2.287],["2026-01-05",2.694],["2026-01-12",2.688],["2026-01-19",2.59],["2026-01-26",2.666],["2026-02-02",2.634],["2026-02-09",2.257],["2026-02-16",2.045],["2026-02-23",2.423],["2026-03-02",2.187],["2026-03-09",2.215],["2026-03-16",2.297],["2026-03-23",1.945],["2026-03-30",1.576],["2026-04-06",1.509],["2026-04-13",1.524],["2026-04-20",1.482],["2026-04-27",1.383],["2026-05-04",1.378],["2026-05-11",1.473],["2026-05-18",1.461],["2026-05-25",1.474],["2026-06-01",1.579],["2026-06-08",1.77],["2026-06-15",1.893],["2026-06-22",1.799],["2026-06-29",1.925],["2026-07-06",2.012],["2026-07-13",1.849],["2026-07-20",1.896],["2026-07-27",1.758],["2026-08-03",1.876],["2026-08-10",1.846],["2026-08-17",1.939],["2026-08-24",1.887],["2026-08-31",1.809],["2026-09-07",1.73],["2026-09-14",1.586],["2026-09-21",1.35],["2026-09-28",1.744],["2026-10-05",1.566],["2026-10-12",1.746],["2026-10-19",1.702],["2026-10-26",1.649],["2026-11-02",1.611],["2026-11-09",1.631],["2026-11-16",1.758],["2026-11-23",1.715],["2026-11-30",1.901],["2026-12-07",1.868],["2026-12-14",1.787],["2026-12-21",1.588],["2026-12-28",0.302]],"wk":[2.177,2.0328,1.9655,1.8011,1.6034,1.3599,1.533],"aud":[89.2,208.4,6.5,146.4,159.3,204.3,170.1,118.8],"rankAll":[100,97,102,106,94,86,89,95,106,114,104,89,91,89],"rankCat":[7,8,8,7,6,6,6,6,6,6,8,8,7,6],"tranco":97327,"app":null,"icon":false,"slug":"hanatour-com","rank":89,"total":1000,"catRank":6,"catTotal":84,"subRank":1,"subTotal":21,"scope":"여행사","scopeTotal":21,"peers":[{"rank":1,"name":"하나투어","slug":"hanatour-com","value":2.113,"change":2.4,"series":[2.014,1.959,1.795,1.689,1.299,1.496,2.064,1.868,1.7,1.501,1.207,1.362,1.41,2.113]},{"rank":2,"name":"마이리얼트립","slug":"myrealtrip-com","value":1.056,"change":-1.3,"series":[1.107,1.113,1.031,0.898,0.726,0.874,1.07,1.014,0.953,0.828,0.685,0.768,0.842,1.056]},{"rank":3,"name":"모두투어","slug":"modetour-com","value":0.916,"change":0.1,"series":[1.033,0.944,0.868,0.79,0.589,0.677,0.915,0.852,0.79,0.691,0.502,0.537,0.596,0.916]},{"rank":4,"name":"노랑풍선","slug":"ybtour-co-kr","value":0.748,"change":-4.5,"series":[0.785,0.772,0.729,0.649,0.516,0.632,0.783,0.685,0.66,0.555,0.442,0.477,0.565,0.748]},{"rank":5,"name":"클룩","slug":"klook-com","value":0.681,"change":-3.0,"series":[0.709,0.698,0.649,0.589,0.506,0.632,0.702,0.668,0.601,0.558,0.492,0.547,0.609,0.681]}]};

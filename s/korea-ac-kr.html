@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>고려대학교 검색 순위 · 검색온도</title>
+<title>고려대학교 검색 순위 · 지표랩</title>
 <meta name="description" content="고려대학교의 검색 순위: 전체 128위, 교육/학문 11위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/korea-ac-kr.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="고려대학교 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="고려대학교 검색 순위 · 지표랩">
 <meta property="og:description" content="고려대학교의 검색 순위: 전체 128위, 교육/학문 11위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/korea-ac-kr.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"고려대학교","domain":"korea.ac.kr","category":"교육/학문","sub":"교육","value":1.44,"change":28.8,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.756,2.212,1.729,6.717,1.717,0.9,1.118,1.109,1.493,2.076,0.765,0.768,1.059,1.44],"weekly":[["2025-12-29",0.595],["2026-01-05",0.39],["2026-01-12",0.379],["2026-01-19",0.604],["2026-01-26",0.444],["2026-02-02",0.566],["2026-02-09",0.569],["2026-02-16",0.393],["2026-02-23",0.481],["2026-03-02",0.39],["2026-03-09",0.352],["2026-03-16",0.346],["2026-03-23",0.318],["2026-03-30",0.368],["2026-04-06",0.304],["2026-04-13",0.273],["2026-04-20",0.269],["2026-04-27",0.277],["2026-05-04",0.273],["2026-05-11",0.287],["2026-05-18",0.322],["2026-05-25",0.297],["2026-06-01",0.298],["2026-06-08",0.307],["2026-06-15",0.288],["2026-06-22",0.281],["2026-06-29",0.326],["2026-07-06",0.311],["2026-07-13",0.301],["2026-07-20",0.285],["2026-07-27",0.273],["2026-08-03",0.294],["2026-08-10",0.318],["2026-08-17",0.355],["2026-08-24",0.394],["2026-08-31",0.472],["2026-09-07",0.878],["2026-09-14",0.304],["2026-09-21",0.222],["2026-09-28",0.28],["2026-10-05",0.247],["2026-10-12",0.266],["2026-10-19",0.371],["2026-10-26",0.389],["2026-11-02",0.318],["2026-11-09",0.292],["2026-11-16",0.606],["2026-11-23",0.574],["2026-11-30",0.413],["2026-12-07",0.43],["2026-12-14",2.102],["2026-12-21",1.199],["2026-12-28",0.206]],"wk":[0.83,0.6887,1.1431,1.1721,2.1588,0.7721,0.5659],"aud":null,"rankAll":[227,82,108,25,73,139,163,154,120,86,168,166,128,128],"rankCat":[11,4,10,3,4,8,11,13,8,6,14,15,11,11],"tranco":21702,"app":null,"icon":false,"slug":"korea-ac-kr","rank":128,"total":1000,"catRank":11,"catTotal":82,"subRank":7,"subTotal":35,"scope":"교육","scopeTotal":35,"peers":[{"rank":5,"name":"연세대학교","slug":"yonsei-ac-kr","value":1.645,"change":67.9,"series":[0.385,0.773,1.517,3.022,0.768,0.46,0.98,2.964,1.201,1.558,0.788,0.988,0.944,1.645]},{"rank":6,"name":"한양대학교","slug":"hanyang-ac-kr","value":1.511,"change":151.8,"series":[0.546,0.907,2.112,3.324,0.461,0.362,0.6,0.569,1.212,2.483,0.783,1.151,1.445,1.511]},{"rank":7,"name":"고려대학교","slug":"korea-ac-kr","value":1.44,"change":28.8,"series":[0.756,2.212,1.729,6.717,1.717,0.9,1.118,1.109,1.493,2.076,0.765,0.768,1.059,1.44]},{"rank":8,"name":"중앙대학교","slug":"cau-ac-kr","value":1.331,"change":-50.8,"series":[0.55,0.847,1.773,4.5,0.582,0.521,2.705,1.882,0.989,2.045,0.944,1.192,0.904,1.331]},{"rank":9,"name":"경희대학교","slug":"khu-ac-kr","value":1.322,"change":30.6,"series":[0.46,0.659,1.319,3.167,0.604,0.444,1.012,0.94,1.246,1.903,1.392,0.669,0.601,1.322]}]};

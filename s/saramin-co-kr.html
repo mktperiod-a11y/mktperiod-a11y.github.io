@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사람인 검색 순위 · 검색온도</title>
+<title>사람인 검색 순위 · 지표랩</title>
 <meta name="description" content="사람인의 검색 순위: 전체 12위, 경제 1위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/saramin-co-kr.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="사람인 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="사람인 검색 순위 · 지표랩">
 <meta property="og:description" content="사람인의 검색 순위: 전체 12위, 경제 1위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/saramin-co-kr.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"사람인","domain":"saramin.co.kr","category":"경제","sub":"채용/구직","value":11.931,"change":-2.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[12.345,11.829,11.256,10.03,4.59,4.67,12.245,11.687,10.901,8.887,3.676,4.074,4.557,11.931],"weekly":[["2025-12-29",8.188],["2026-01-05",10.621],["2026-01-12",10.466],["2026-01-19",10.247],["2026-01-26",10.233],["2026-02-02",10.279],["2026-02-09",9.195],["2026-02-16",6.667],["2026-02-23",10.303],["2026-03-02",9.75],["2026-03-09",10.793],["2026-03-16",10.623],["2026-03-23",10.451],["2026-03-30",10.243],["2026-04-06",10.296],["2026-04-13",10.33],["2026-04-20",9.937],["2026-04-27",8.393],["2026-05-04",8.277],["2026-05-11",9.741],["2026-05-18",9.554],["2026-05-25",8.803],["2026-06-01",8.651],["2026-06-08",9.704],["2026-06-15",9.913],["2026-06-22",9.721],["2026-06-29",9.787],["2026-07-06",9.875],["2026-07-13",8.737],["2026-07-20",9.706],["2026-07-27",9.088],["2026-08-03",9.091],["2026-08-10",9.483],["2026-08-17",9.136],["2026-08-24",9.958],["2026-08-31",9.889],["2026-09-07",9.72],["2026-09-14",9.352],["2026-09-21",6.035],["2026-09-28",9.42],["2026-10-05",7.678],["2026-10-12",9.772],["2026-10-19",9.625],["2026-10-26",9.427],["2026-11-02",9.287],["2026-11-09",9.46],["2026-11-16",9.55],["2026-11-23",9.484],["2026-11-30",9.696],["2026-12-07",9.882],["2026-12-14",9.65],["2026-12-21",8.006],["2026-12-28",1.705]],"wk":[12.5635,12.2022,11.6536,10.7684,8.4814,4.5342,4.7656],"aud":[116.7,172.7,1.4,400.1,364.0,175.9,62.3,18.7],"rankAll":[11,13,15,15,25,22,13,13,13,17,34,24,23,12],"rankCat":[1,1,1,1,1,1,1,1,1,2,1,1,1,1],"tranco":6453,"app":null,"icon":true,"slug":"saramin-co-kr","rank":12,"total":1000,"catRank":1,"catTotal":91,"subRank":1,"subTotal":16,"scope":"채용/구직","scopeTotal":16,"peers":[{"rank":1,"name":"사람인","slug":"saramin-co-kr","value":11.931,"change":-2.6,"series":[12.345,11.829,11.256,10.03,4.59,4.67,12.245,11.687,10.901,8.887,3.676,4.074,4.557,11.931]},{"rank":2,"name":"고용24","slug":"work24-go-kr","value":11.815,"change":-0.7,"series":[11.75,11.267,10.681,9.47,3.754,3.862,11.9,11.1,10.562,9.049,3.303,3.463,3.919,11.815]},{"rank":3,"name":"알바몬","slug":"albamon-com","value":5.726,"change":1.0,"series":[5.749,5.582,5.326,4.749,3.15,3.371,5.668,5.39,5.035,4.209,2.642,2.905,3.277,5.726]},{"rank":4,"name":"잡코리아","slug":"jobkorea-co-kr","value":5.475,"change":-4.2,"series":[5.666,5.458,5.208,4.665,2.026,2.198,5.716,5.351,4.982,3.999,1.599,1.797,2.101,5.475]},{"rank":5,"name":"알바천국","slug":"alba-co-kr","value":3.325,"change":-0.7,"series":[3.378,3.301,3.073,2.76,1.911,2.053,3.349,3.116,2.919,2.458,1.674,1.808,2.021,3.325]}]};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>코오롱몰 검색 순위 · 검색온도</title>
+<title>코오롱몰 검색 순위 · 지표랩</title>
 <meta name="description" content="코오롱몰의 검색 순위: 전체 307위, 쇼핑 47위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/kolonmall-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="코오롱몰 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="코오롱몰 검색 순위 · 지표랩">
 <meta property="og:description" content="코오롱몰의 검색 순위: 전체 307위, 쇼핑 47위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/kolonmall-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"코오롱몰","domain":"kolonmall.com","category":"쇼핑","sub":"패션/뷰티","value":0.449,"change":-10.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.444,0.424,0.394,0.436,0.392,0.449,0.499,0.515,0.469,0.41,0.414,0.444,0.435,0.449],"weekly":[["2025-12-29",0.363],["2026-01-05",0.333],["2026-01-12",0.348],["2026-01-19",0.352],["2026-01-26",0.303],["2026-02-02",0.276],["2026-02-09",0.258],["2026-02-16",0.263],["2026-02-23",0.303],["2026-03-02",0.299],["2026-03-09",0.309],["2026-03-16",0.308],["2026-03-23",0.324],["2026-03-30",0.365],["2026-04-06",0.358],["2026-04-13",0.335],["2026-04-20",0.304],["2026-04-27",0.288],["2026-05-04",0.335],["2026-05-11",0.327],["2026-05-18",0.288],["2026-05-25",0.277],["2026-06-01",0.336],["2026-06-08",0.356],["2026-06-15",0.283],["2026-06-22",0.255],["2026-06-29",0.259],["2026-07-06",0.264],["2026-07-13",0.273],["2026-07-20",0.289],["2026-07-27",0.258],["2026-08-03",0.243],["2026-08-10",0.245],["2026-08-17",0.254],["2026-08-24",0.277],["2026-08-31",0.282],["2026-09-07",0.358],["2026-09-14",0.408],["2026-09-21",0.365],["2026-09-28",0.42],["2026-10-05",0.401],["2026-10-12",0.433],["2026-10-19",0.482],["2026-10-26",0.54],["2026-11-02",0.774],["2026-11-09",0.9],["2026-11-16",0.781],["2026-11-23",0.547],["2026-11-30",0.495],["2026-12-07",0.528],["2026-12-14",0.442],["2026-12-21",0.455],["2026-12-28",0.064]],"wk":[0.5089,0.4878,0.479,0.4679,0.4719,0.4458,0.4732],"aud":null,"rankAll":[317,328,336,315,264,241,295,287,298,314,250,243,245,307],"rankCat":[53,54,55,52,50,49,48,48,47,49,47,44,47,47],"tranco":175694,"app":null,"icon":true,"slug":"kolonmall-com","rank":307,"total":1000,"catRank":47,"catTotal":94,"subRank":16,"subTotal":36,"scope":"패션/뷰티","scopeTotal":36,"peers":[{"rank":14,"name":"H&M","slug":"hm-com","value":0.556,"change":-12.0,"series":[0.724,0.706,0.716,0.653,0.618,0.66,0.632,0.707,0.569,0.519,0.522,0.572,0.624,0.556]},{"rank":15,"name":"한섬","slug":"thehandsome-com","value":0.525,"change":0.4,"series":[0.588,0.565,0.581,0.537,0.458,0.461,0.523,0.519,0.579,0.578,0.456,0.442,0.453,0.525]},{"rank":16,"name":"코오롱몰","slug":"kolonmall-com","value":0.449,"change":-10.0,"series":[0.444,0.424,0.394,0.436,0.392,0.449,0.499,0.515,0.469,0.41,0.414,0.444,0.435,0.449]},{"rank":17,"name":"LF몰","slug":"lfmall-co-kr","value":0.419,"change":-0.9,"series":[0.436,0.382,0.343,0.327,0.251,0.35,0.423,0.43,0.398,0.361,0.344,0.43,0.415,0.419]},{"rank":18,"name":"구찌","slug":"gucci-com","value":0.396,"change":-7.7,"series":[1.127,0.42,0.43,0.43,0.488,0.511,0.429,0.402,0.397,0.541,0.493,0.474,0.467,0.396]}]};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KIA 타이거즈 검색 순위 · 검색온도</title>
+<title>KIA 타이거즈 검색 순위 · 지표랩</title>
 <meta name="description" content="KIA 타이거즈의 검색 순위: 전체 455위, 스포츠/레저 32위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/tigers-co-kr.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="KIA 타이거즈 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="KIA 타이거즈 검색 순위 · 지표랩">
 <meta property="og:description" content="KIA 타이거즈의 검색 순위: 전체 455위, 스포츠/레저 32위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/tigers-co-kr.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"KIA 타이거즈","domain":"tigers.co.kr","category":"스포츠/레저","sub":"프로스포츠","value":0.195,"change":-47.4,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.314,0.33,0.351,0.493,0.277,0.475,0.371,0.297,0.244,0.217,0.183,0.18,0.208,0.195],"weekly":[["2025-12-29",0.229],["2026-01-05",0.24],["2026-01-12",0.256],["2026-01-19",0.426],["2026-01-26",0.343],["2026-02-02",0.261],["2026-02-09",0.235],["2026-02-16",0.243],["2026-02-23",0.36],["2026-03-02",0.447],["2026-03-09",0.977],["2026-03-16",1.147],["2026-03-23",2.402],["2026-03-30",4.506],["2026-04-06",4.619],["2026-04-13",6.553],["2026-04-20",4.933],["2026-04-27",4.542],["2026-05-04",4.296],["2026-05-11",4.193],["2026-05-18",5.002],["2026-05-25",5.075],["2026-06-01",5.238],["2026-06-08",4.256],["2026-06-15",4.363],["2026-06-22",3.965],["2026-06-29",4.93],["2026-07-06",2.243],["2026-07-13",2.528],["2026-07-20",3.934],["2026-07-27",3.623],["2026-08-03",1.366],["2026-08-10",4.155],["2026-08-17",5.239],["2026-08-24",5.007],["2026-08-31",4.662],["2026-09-07",4.276],["2026-09-14",3.045],["2026-09-21",2.381],["2026-09-28",3.583],["2026-10-05",5.725],["2026-10-12",5.307],["2026-10-19",3.681],["2026-10-26",9.479],["2026-11-02",0.722],["2026-11-09",0.344],["2026-11-16",0.243],["2026-11-23",0.294],["2026-11-30",0.327],["2026-12-07",0.521],["2026-12-14",0.385],["2026-12-21",0.243],["2026-12-28",0.028]],"wk":[0.346,0.3305,0.3042,0.5089,0.4374,0.2877,0.3103],"aud":null,"rankAll":[377,373,352,293,324,233,353,377,413,429,378,382,367,455],"rankCat":[28,23,21,20,26,22,22,23,26,29,32,33,32,32],"tranco":909903,"app":null,"icon":false,"slug":"tigers-co-kr","rank":455,"total":1000,"catRank":32,"catTotal":85,"subRank":11,"subTotal":29,"scope":"프로스포츠","scopeTotal":29,"peers":[{"rank":9,"name":"삼성 라이온즈","slug":"samsunglions-com","value":0.22,"change":-23.3,"series":[0.326,0.344,0.395,0.385,0.291,0.272,0.287,0.326,0.242,0.213,0.191,0.19,0.21,0.22]},{"rank":10,"name":"한화 이글스","slug":"hanwhaeagles-co-kr","value":0.202,"change":-36.9,"series":[0.234,0.211,0.205,0.26,0.194,0.215,0.32,0.273,0.336,0.225,0.168,0.165,0.188,0.202]},{"rank":11,"name":"KIA 타이거즈","slug":"tigers-co-kr","value":0.195,"change":-47.4,"series":[0.314,0.33,0.351,0.493,0.277,0.475,0.371,0.297,0.244,0.217,0.183,0.18,0.208,0.195]},{"rank":12,"name":"레알 마드리드","slug":"realmadrid-com","value":0.192,"change":-57.8,"series":[0.224,0.246,0.265,0.379,0.222,0.297,0.455,0.193,0.179,0.159,0.177,0.202,0.212,0.192]},{"rank":13,"name":"롯데 자이언츠","slug":"giantsclub-com","value":0.175,"change":-40.7,"series":[0.209,0.203,0.188,0.225,0.182,0.219,0.295,0.239,0.218,0.188,0.162,0.148,0.175,0.175]}]};

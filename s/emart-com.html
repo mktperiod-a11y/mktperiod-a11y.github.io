@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이마트 검색 순위 · 검색온도</title>
+<title>이마트 검색 순위 · 지표랩</title>
 <meta name="description" content="이마트의 검색 순위: 전체 78위, 쇼핑 10위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/emart-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="이마트 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="이마트 검색 순위 · 지표랩">
 <meta property="og:description" content="이마트의 검색 순위: 전체 78위, 쇼핑 10위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/emart-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"이마트","domain":"emart.com","category":"쇼핑","sub":"마트","value":2.275,"change":5.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.741,2.14,2.792,2.525,3.196,5.044,2.155,2.062,2.966,3.486,3.915,3.182,5.273,2.275],"weekly":[["2025-12-29",4.748],["2026-01-05",2.95],["2026-01-12",2.601],["2026-01-19",2.678],["2026-01-26",4.012],["2026-02-02",4.058],["2026-02-09",4.58],["2026-02-16",5.339],["2026-02-23",4.032],["2026-03-02",3.484],["2026-03-09",2.772],["2026-03-16",2.706],["2026-03-23",2.678],["2026-03-30",3.541],["2026-04-06",2.604],["2026-04-13",2.502],["2026-04-20",2.702],["2026-04-27",3.823],["2026-05-04",3.16],["2026-05-11",2.92],["2026-05-18",3.884],["2026-05-25",3.689],["2026-06-01",3.454],["2026-06-08",2.82],["2026-06-15",3.139],["2026-06-22",2.828],["2026-06-29",3.777],["2026-07-06",2.911],["2026-07-13",2.977],["2026-07-20",2.986],["2026-07-27",3.799],["2026-08-03",3.109],["2026-08-10",3.533],["2026-08-17",3.163],["2026-08-24",2.83],["2026-08-31",3.461],["2026-09-07",2.688],["2026-09-14",2.778],["2026-09-21",5.415],["2026-09-28",2.92],["2026-10-05",2.741],["2026-10-12",2.375],["2026-10-19",2.451],["2026-10-26",3.875],["2026-11-02",3.392],["2026-11-09",2.501],["2026-11-16",2.311],["2026-11-23",2.396],["2026-11-30",2.842],["2026-12-07",2.492],["2026-12-14",2.789],["2026-12-21",3.292],["2026-12-28",0.325]],"wk":[2.0799,1.8174,2.2816,2.7719,2.7121,3.1588,5.1155],"aud":[107.3,226.8,28.4,343.8,316.2,230.3,100.1,45.6],"rankAll":[112,87,65,78,37,20,86,87,58,51,29,38,18,78],"rankCat":[17,13,8,8,7,4,13,12,7,6,5,7,4,10],"tranco":136826,"app":null,"icon":false,"slug":"emart-com","rank":78,"total":1000,"catRank":10,"catTotal":94,"subRank":2,"subTotal":4,"scope":"마트","scopeTotal":4,"peers":[{"rank":1,"name":"코스트코","slug":"costco-co-kr","value":2.728,"change":3.1,"series":[2.307,2.235,2.189,2.241,2.997,3.935,2.645,2.245,2.539,2.843,3.837,3.264,4.016,2.728]},{"rank":2,"name":"이마트","slug":"emart-com","value":2.275,"change":5.6,"series":[1.741,2.14,2.792,2.525,3.196,5.044,2.155,2.062,2.966,3.486,3.915,3.182,5.273,2.275]},{"rank":3,"name":"홈플러스","slug":"homeplus-co-kr","value":1.055,"change":9.7,"series":[0.879,0.93,0.989,0.913,0.852,0.973,0.962,0.881,1.008,1.021,0.906,0.794,0.991,1.055]},{"rank":4,"name":"우리동네GS","slug":"gsretail-com","value":0.067,"change":-2.9,"series":[0.068,0.071,0.063,0.061,0.034,0.039,0.069,0.065,0.07,0.06,0.037,0.028,0.036,0.067]}]};

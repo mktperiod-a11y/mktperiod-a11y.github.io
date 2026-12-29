@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마이크로소프트 검색 순위 · 검색온도</title>
+<title>마이크로소프트 검색 순위 · 지표랩</title>
 <meta name="description" content="마이크로소프트의 검색 순위: 전체 341위, IT/테크 26위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/microsoft-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="마이크로소프트 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="마이크로소프트 검색 순위 · 지표랩">
 <meta property="og:description" content="마이크로소프트의 검색 순위: 전체 341위, IT/테크 26위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/microsoft-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"마이크로소프트","domain":"microsoft.com","category":"IT/테크","sub":"IT","value":0.369,"change":-9.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.496,0.504,0.478,0.456,0.347,0.303,0.408,0.478,0.405,0.364,0.304,0.278,0.276,0.369],"weekly":[["2025-12-29",0.531],["2026-01-05",0.678],["2026-01-12",0.663],["2026-01-19",0.714],["2026-01-26",1.764],["2026-02-02",1.238],["2026-02-09",0.855],["2026-02-16",0.705],["2026-02-23",0.994],["2026-03-02",0.884],["2026-03-09",0.75],["2026-03-16",0.711],["2026-03-23",0.745],["2026-03-30",0.655],["2026-04-06",0.812],["2026-04-13",0.93],["2026-04-20",0.769],["2026-04-27",0.859],["2026-05-04",0.74],["2026-05-11",0.854],["2026-05-18",0.713],["2026-05-25",0.691],["2026-06-01",0.763],["2026-06-08",0.643],["2026-06-15",0.67],["2026-06-22",0.815],["2026-06-29",0.658],["2026-07-06",0.578],["2026-07-13",0.512],["2026-07-20",0.502],["2026-07-27",1.198],["2026-08-03",0.768],["2026-08-10",0.572],["2026-08-17",0.465],["2026-08-24",0.465],["2026-08-31",0.476],["2026-09-07",0.443],["2026-09-14",0.419],["2026-09-21",0.41],["2026-09-28",0.47],["2026-10-05",0.409],["2026-10-12",0.454],["2026-10-19",0.429],["2026-10-26",0.527],["2026-11-02",0.543],["2026-11-09",2.034],["2026-11-16",0.501],["2026-11-23",0.421],["2026-11-30",0.438],["2026-12-07",0.415],["2026-12-14",0.436],["2026-12-21",0.359],["2026-12-28",0.053]],"wk":[0.4194,0.4885,0.4911,0.4328,0.3975,0.3367,0.3039],"aud":null,"rankAll":[303,306,306,307,285,304,332,304,317,329,300,308,314,341],"rankCat":[27,27,26,25,21,21,28,27,26,27,19,19,20,26],"tranco":14,"app":null,"icon":false,"slug":"microsoft-com","rank":341,"total":1000,"catRank":26,"catTotal":96,"subRank":5,"subTotal":17,"scope":"IT","scopeTotal":17,"peers":[{"rank":3,"name":"스페이스X","slug":"spacex-com","value":0.685,"change":-30.5,"series":[1.038,1.08,1.002,0.991,0.678,0.372,0.986,1.663,2.075,1.583,0.733,0.346,0.315,0.685]},{"rank":4,"name":"삼성SDS","slug":"samsungsds-com","value":0.416,"change":-35.4,"series":[0.532,0.436,0.503,0.414,0.106,0.089,0.644,0.418,0.349,0.417,0.105,0.09,0.102,0.416]},{"rank":5,"name":"마이크로소프트","slug":"microsoft-com","value":0.369,"change":-9.6,"series":[0.496,0.504,0.478,0.456,0.347,0.303,0.408,0.478,0.405,0.364,0.304,0.278,0.276,0.369]},{"rank":6,"name":"퀘이사존","slug":"quasarzone-com","value":0.332,"change":5.1,"series":[0.322,0.321,0.32,0.31,0.227,0.228,0.316,0.337,0.304,0.297,0.221,0.214,0.212,0.332]},{"rank":7,"name":"앤트로픽","slug":"anthropic-com","value":0.267,"change":-42.2,"series":[0.341,0.387,0.307,0.312,0.497,0.215,0.462,0.533,0.381,0.507,0.267,0.135,0.127,0.267]}]};

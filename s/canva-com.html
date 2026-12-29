@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>캔바 검색 순위 · 검색온도</title>
+<title>캔바 검색 순위 · 지표랩</title>
 <meta name="description" content="캔바의 검색 순위: 전체 107위, IT/테크 13위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/canva-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="캔바 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="캔바 검색 순위 · 지표랩">
 <meta property="og:description" content="캔바의 검색 순위: 전체 107위, IT/테크 13위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/canva-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"캔바","domain":"canva.com","category":"IT/테크","sub":"업무도구","value":1.669,"change":-22.7,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[2.259,2.21,2.256,1.921,0.728,0.89,2.159,2.146,1.944,1.571,0.507,0.581,0.718,1.669],"weekly":[["2025-12-29",1.689],["2026-01-05",1.582],["2026-01-12",1.479],["2026-01-19",1.565],["2026-01-26",1.623],["2026-02-02",1.758],["2026-02-09",1.64],["2026-02-16",1.183],["2026-02-23",1.817],["2026-03-02",1.999],["2026-03-09",2.238],["2026-03-16",2.364],["2026-03-23",2.412],["2026-03-30",2.494],["2026-04-06",2.612],["2026-04-13",2.668],["2026-04-20",2.495],["2026-04-27",2.259],["2026-05-04",2.305],["2026-05-11",3.004],["2026-05-18",3.002],["2026-05-25",2.755],["2026-06-01",2.454],["2026-06-08",2.688],["2026-06-15",2.345],["2026-06-22",2.091],["2026-06-29",2.006],["2026-07-06",2.392],["2026-07-13",2.036],["2026-07-20",1.753],["2026-07-27",1.212],["2026-08-03",1.176],["2026-08-10",1.238],["2026-08-17",1.45],["2026-08-24",1.799],["2026-08-31",1.932],["2026-09-07",2.105],["2026-09-14",2.12],["2026-09-21",1.392],["2026-09-28",1.954],["2026-10-05",1.6],["2026-10-12",2.121],["2026-10-19",2.166],["2026-10-26",2.203],["2026-11-02",2.143],["2026-11-09",2.104],["2026-11-16",2.013],["2026-11-23",2.091],["2026-11-30",1.893],["2026-12-07",1.772],["2026-12-14",1.785],["2026-12-21",1.376],["2026-12-28",0.238]],"wk":[2.1512,2.2745,2.1544,2.0706,1.5722,0.7219,0.9224],"aud":[41.9,175.7,93.3,371.8,152.2,109.3,38.5,12.5],"rankAll":[85,83,84,99,172,143,83,82,93,109,218,199,174,107],"rankCat":[14,14,14,15,16,13,13,13,14,15,17,14,13,13],"tranco":289,"app":null,"icon":false,"slug":"canva-com","rank":107,"total":1000,"catRank":13,"catTotal":96,"subRank":2,"subTotal":16,"scope":"업무도구","scopeTotal":16,"peers":[{"rank":1,"name":"미리캔버스","slug":"miricanvas-com","value":4.088,"change":-16.0,"series":[5.146,5.095,4.946,4.457,2.098,2.336,4.864,4.705,4.528,3.865,1.464,1.855,2.011,4.088]},{"rank":2,"name":"캔바","slug":"canva-com","value":1.669,"change":-22.7,"series":[2.259,2.21,2.256,1.921,0.728,0.89,2.159,2.146,1.944,1.571,0.507,0.581,0.718,1.669]},{"rank":3,"name":"노션","slug":"notion-so","value":0.519,"change":-1.0,"series":[0.539,0.526,0.508,0.457,0.243,0.257,0.524,0.484,0.482,0.388,0.171,0.233,0.263,0.519]},{"rank":4,"name":"한글과컴퓨터","slug":"hancom-com","value":0.416,"change":-10.3,"series":[0.485,0.512,0.442,0.39,0.158,0.178,0.464,0.528,0.431,0.344,0.135,0.158,0.16,0.416]},{"rank":5,"name":"아이클라우드","slug":"icloud-com","value":0.327,"change":4.1,"series":[0.317,0.314,0.301,0.291,0.239,0.247,0.314,0.305,0.296,0.277,0.217,0.247,0.253,0.327]}]};

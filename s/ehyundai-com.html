@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>현대백화점 검색 순위 · 검색온도</title>
+<title>현대백화점 검색 순위 · 지표랩</title>
 <meta name="description" content="현대백화점의 검색 순위: 전체 208위, 쇼핑 33위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/ehyundai-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="현대백화점 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="현대백화점 검색 순위 · 지표랩">
 <meta property="og:description" content="현대백화점의 검색 순위: 전체 208위, 쇼핑 33위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/ehyundai-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"현대백화점","domain":"ehyundai.com","category":"쇼핑","sub":"종합몰/오픈마켓","value":0.829,"change":-10.3,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.681,0.68,0.709,0.769,0.894,0.865,0.924,0.748,0.776,0.992,1.282,0.853,0.786,0.829],"weekly":[["2025-12-29",1.159],["2026-01-05",0.813],["2026-01-12",0.793],["2026-01-19",0.752],["2026-01-26",0.756],["2026-02-02",0.884],["2026-02-09",1.146],["2026-02-16",1.328],["2026-02-23",0.822],["2026-03-02",0.695],["2026-03-09",0.674],["2026-03-16",0.62],["2026-03-23",0.643],["2026-03-30",0.596],["2026-04-06",0.661],["2026-04-13",0.698],["2026-04-20",0.695],["2026-04-27",0.883],["2026-05-04",0.81],["2026-05-11",0.762],["2026-05-18",0.761],["2026-05-25",0.704],["2026-06-01",0.772],["2026-06-08",0.847],["2026-06-15",0.862],["2026-06-22",0.826],["2026-06-29",0.757],["2026-07-06",0.739],["2026-07-13",0.759],["2026-07-20",0.75],["2026-07-27",0.802],["2026-08-03",0.894],["2026-08-10",0.84],["2026-08-17",0.752],["2026-08-24",0.759],["2026-08-31",0.771],["2026-09-07",0.848],["2026-09-14",0.933],["2026-09-21",1.41],["2026-09-28",0.729],["2026-10-05",0.713],["2026-10-12",0.649],["2026-10-19",0.678],["2026-10-26",0.701],["2026-11-02",0.841],["2026-11-09",0.81],["2026-11-16",0.824],["2026-11-23",0.799],["2026-11-30",0.783],["2026-12-07",0.757],["2026-12-14",0.783],["2026-12-21",0.909],["2026-12-28",0.118]],"wk":[0.9019,0.6964,0.7063,0.7863,0.8762,0.848,0.8281],"aud":null,"rankAll":[243,243,238,216,142,147,194,220,224,180,98,151,165,208],"rankCat":[42,40,40,36,29,32,34,37,36,30,18,31,34,33],"tranco":184615,"app":null,"icon":false,"slug":"ehyundai-com","rank":208,"total":1000,"catRank":33,"catTotal":94,"subRank":10,"subTotal":17,"scope":"종합몰/오픈마켓","scopeTotal":17,"peers":[{"rank":8,"name":"신세계백화점","slug":"shinsegae-com","value":1.164,"change":-0.7,"series":[0.755,0.765,0.817,0.916,1.221,1.262,1.172,0.895,0.983,1.324,1.823,1.231,1.181,1.164]},{"rank":9,"name":"롯데홈쇼핑","slug":"lotteimall-com","value":1.033,"change":0.8,"series":[1.136,0.945,1.03,1.006,0.865,1.005,1.025,0.982,0.943,0.973,0.985,1.003,0.991,1.033]},{"rank":10,"name":"현대백화점","slug":"ehyundai-com","value":0.829,"change":-10.3,"series":[0.681,0.68,0.709,0.769,0.894,0.865,0.924,0.748,0.776,0.992,1.282,0.853,0.786,0.829]},{"rank":11,"name":"현대홈쇼핑","slug":"hmall-com","value":0.797,"change":-5.6,"series":[0.78,1.06,0.759,0.843,0.916,0.731,0.844,0.767,1.013,0.826,0.84,0.963,0.761,0.797]},{"rank":12,"name":"CJ온스타일","slug":"cjonstyle-com","value":0.79,"change":-2.7,"series":[0.839,0.917,0.959,0.873,0.788,0.802,0.812,0.68,0.795,0.834,0.886,0.966,0.835,0.79]}]};

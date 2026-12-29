@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마이테레사 검색 순위 · 검색온도</title>
+<title>마이테레사 검색 순위 · 지표랩</title>
 <meta name="description" content="마이테레사의 검색 순위: 전체 738위, 쇼핑 88위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,13 +115,23 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
+
+/* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
+.topbar{box-shadow:inset 0 3px 0 var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/mytheresa-com.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="검색온도">
-<meta property="og:title" content="마이테레사 검색 순위 · 검색온도">
+<meta property="og:site_name" content="지표랩">
+<meta property="og:title" content="마이테레사 검색 순위 · 지표랩">
 <meta property="og:description" content="마이테레사의 검색 순위: 전체 738위, 쇼핑 88위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <meta property="og:url" content="https://mktperiod-a11y.github.io/s/mytheresa-com.html">
 <meta property="og:locale" content="ko_KR">
@@ -130,8 +140,8 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v9.3a5 5 0 1 1-6 0z" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.6" fill="var(--up)"/><rect x="11" y="8" width="2" height="8" rx="1" fill="var(--up)"/></svg>
-    검색온도
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff" opacity=".6"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff" opacity=".8"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+    지표랩
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
@@ -168,12 +178,12 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 </main>
 <footer class="sitefoot">
   <div class="foot-in">
-    <div class="foot-brand"><b>검색온도</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
+    <div class="foot-brand"><b>지표랩</b><p>국내 주요 사이트가 얼마나 검색되는지를 분야별 순위로 보여 줍니다.</p></div>
     <nav aria-label="서비스"><h2>서비스</h2><a href=".././">홈</a><a href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a></nav>
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 검색온도</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"마이테레사","domain":"mytheresa.com","category":"쇼핑","sub":"해외직구","value":0.036,"change":-14.3,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.034,0.048,0.04,0.036,0.041,0.045,0.042,0.033,0.035,0.033,0.034,0.039,0.044,0.036],"weekly":[["2025-12-29",0.075],["2026-01-05",0.071],["2026-01-12",0.08],["2026-01-19",0.081],["2026-01-26",0.069],["2026-02-02",0.066],["2026-02-09",0.063],["2026-02-16",0.066],["2026-02-23",0.06],["2026-03-02",0.063],["2026-03-09",0.065],["2026-03-16",0.064],["2026-03-23",0.06],["2026-03-30",0.058],["2026-04-06",0.054],["2026-04-13",0.058],["2026-04-20",0.05],["2026-04-27",0.049],["2026-05-04",0.045],["2026-05-11",0.043],["2026-05-18",0.044],["2026-05-25",0.046],["2026-06-01",0.046],["2026-06-08",0.043],["2026-06-15",0.046],["2026-06-22",0.046],["2026-06-29",0.043],["2026-07-06",0.038],["2026-07-13",0.04],["2026-07-20",0.043],["2026-07-27",0.04],["2026-08-03",0.042],["2026-08-10",0.037],["2026-08-17",0.045],["2026-08-24",0.047],["2026-08-31",0.049],["2026-09-07",0.048],["2026-09-14",0.046],["2026-09-21",0.04],["2026-09-28",0.042],["2026-10-05",0.041],["2026-10-12",0.046],["2026-10-19",0.048],["2026-10-26",0.048],["2026-11-02",0.047],["2026-11-09",0.044],["2026-11-16",0.045],["2026-11-23",0.051],["2026-11-30",0.043],["2026-12-07",0.048],["2026-12-14",0.041],["2026-12-21",0.037],["2026-12-28",0.005]],"wk":[0.0431,0.0427,0.0452,0.0416,0.0376,0.0394,0.0453],"aud":null,"rankAll":[750,708,733,732,664,650,725,743,742,740,675,657,643,738],"rankCat":[87,86,87,87,84,84,87,88,87,88,88,86,85,88],"tranco":17020,"app":null,"icon":true,"slug":"mytheresa-com","rank":738,"total":1000,"catRank":88,"catTotal":94,"subRank":14,"subTotal":14,"scope":"해외직구","scopeTotal":14,"peers":[{"rank":10,"name":"몰테일","slug":"malltail-com","value":0.124,"change":-7.5,"series":[0.174,0.161,0.166,0.139,0.087,0.082,0.134,0.137,0.13,0.121,0.079,0.065,0.068,0.124]},{"rank":11,"name":"라쿠텐","slug":"rakuten-co-jp","value":0.08,"change":-9.1,"series":[0.099,0.094,0.093,0.089,0.07,0.079,0.088,0.093,0.087,0.075,0.072,0.066,0.077,0.08]},{"rank":12,"name":"1688","slug":"1688-com","value":0.077,"change":-3.8,"series":[0.083,0.086,0.079,0.069,0.038,0.037,0.08,0.073,0.068,0.056,0.034,0.035,0.039,0.077]},{"rank":13,"name":"파페치","slug":"farfetch-com","value":0.061,"change":5.2,"series":[0.066,0.067,0.061,0.056,0.057,0.061,0.058,0.058,0.054,0.047,0.048,0.06,0.092,0.061]},{"rank":14,"name":"마이테레사","slug":"mytheresa-com","value":0.036,"change":-14.3,"series":[0.034,0.048,0.04,0.036,0.041,0.045,0.042,0.033,0.035,0.033,0.034,0.039,0.044,0.036]}]};

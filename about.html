@@ -221,7 +221,7 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-re
     <div class="inner">
       <div><span class="eyebrow reveal">분야별 규모</span><h2 class="reveal" style="--d:80ms">어느 분야가 가장 많이 검색될까요</h2></div>
       <div class="reveal"><div class="tree" id="tree"></div></div>
-      <p class="treecap reveal">칸의 넓이는 분야에 속한 사이트들의 검색 지수 합계입니다. 칸 안의 비율은 분야 지수의 전일 대비 변화입니다.<span id="treeSmall"></span></p>
+      <p class="treecap reveal">칸의 넓이는 분야에 속한 사이트들의 검색 지수 합계입니다. 칸 안의 비율은 분야 지수의 지난주 같은 요일 대비 변화입니다.<span id="treeSmall"></span></p>
     </div>
   </section>
 
@@ -262,7 +262,7 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-re
     <div class="inner">
       <div class="feature flip reveal">
         <div class="copy"><span class="eyebrow">사이트 랭킹</span><h2>검색 지수로 매기는 사이트 순위</h2>
-          <p>전체 순위와 분야별 순위를 같은 기준으로 봅니다. 전일 대비 변화와 14일 추이가 함께 나와 순위 뒤의 움직임까지 확인할 수 있습니다.</p>
+          <p>전체 순위와 분야별 순위를 같은 기준으로 봅니다. 지난주 대비 변화와 14일 추이가 함께 나와 순위 뒤의 움직임까지 확인할 수 있습니다.</p>
           <p>검색 지수는 기준 검색어의 최댓값을 100으로 둔 상대값입니다.</p></div>
         <div class="mock"><div class="cap"><span>전체 상위 5곳</span><span>검색 지수</span></div><div class="bars" id="barMock"></div></div>
       </div>
@@ -286,7 +286,7 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-re
       <p class="lead reveal" style="--d:160ms">이 순위는 사람들이 그 이름을 얼마나 찾는지를 보여 주는 관심도 지표입니다. 무엇을 알 수 있고 무엇은 알 수 없는지 구분해 두었습니다.</p>
       <div class="two">
         <div class="col yes reveal"><h3>알 수 있는 것</h3><ul>
-          <li>사이트·브랜드 이름이 검색되는 정도</li><li>분야 안에서의 상대적 위치</li><li>전일 대비 변화와 최근 추이</li><li>지금 급상승한 검색어</li></ul></div>
+          <li>사이트·브랜드 이름이 검색되는 정도</li><li>분야 안에서의 상대적 위치</li><li>지난주 대비 변화와 최근 추이</li><li>지금 급상승한 검색어</li></ul></div>
         <div class="col no reveal" style="--d:120ms"><h3>알 수 없는 것</h3><ul>
           <li>실제 방문자 수와 체류 시간</li><li>앱 이용량</li><li>매출이나 거래 규모</li><li>주소로 바로 들어가는 이용</li></ul></div>
       </div>
@@ -333,7 +333,7 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-re
 </footer>
 
 <script>
-const INFO = {"sites":212,"cats":12,"days":14,"subs":71,"date":"2026-12-28","catName":"IT/테크","series":[9.009,9.064,8.796,8.43,4.888,4.909,8.86,8.478,8.381,7.756,4.552,4.609,4.788,8.256],"top":[{"name":"유튜브","category":"엔터테인먼트/예술","value":92.073,"change":14.4,"series":[95.788,97.191,95.482,94.257,82.891,81.056,93.442,94.296,95.922,92.648,81.307,81.772,80.481,92.073]},{"name":"챗GPT","category":"IT/테크","value":53.16,"change":57.2,"series":[57.481,56.681,55.276,51.693,33.41,35.587,56.293,56.164,54.425,49.582,31.045,32.093,33.816,53.16]},{"name":"구글","category":"IT/테크","value":41.878,"change":8.2,"series":[41.858,42.461,41.2,40.31,38.144,38.675,41.374,40.405,40.022,38.245,35.523,37.182,38.713,41.878]},{"name":"에펨코리아","category":"커뮤니티/SNS","value":38.046,"change":6.9,"series":[39.072,38.516,37.12,36.87,33.171,34.651,38.777,39.711,42.349,38.443,33.357,34.572,35.6,38.046]},{"name":"쿠팡","category":"쇼핑","value":33.136,"change":47.7,"series":[34.693,34.817,33.991,31.044,22.492,23.683,37.025,36.238,34.734,29.888,21.512,22.177,22.431,33.136]}],"ticker":["유튜브","챗GPT","구글","에펨코리아","쿠팡","삼성전자","제미나이","SK하이닉스","다음","나무위키","사람인","네이버지도","인스타그램","디시인사이드"],"categories":[{"name":"IT/테크","total":222.912,"change":72.4},{"name":"엔터테인먼트/예술","total":128.5,"change":8.1},{"name":"커뮤니티/SNS","total":77.656,"change":11.8},{"name":"쇼핑","total":95.004,"change":22.3},{"name":"경제","total":64.745,"change":176.8},{"name":"여행","total":36.288,"change":64.5},{"name":"교육/학문","total":29.68,"change":61.0},{"name":"사회/공공","total":25.676,"change":92.4},{"name":"생활","total":20.44,"change":71.0},{"name":"건강","total":9.152,"change":293.3},{"name":"스포츠/레저","total":10.319,"change":-8.3},{"name":"게임","total":6.556,"change":-14.1}],"movers":[{"name":"SK하이닉스","change":757.3},{"name":"삼성전자","change":726.5},{"name":"코스트코","change":-32.1},{"name":"이마트","change":-56.9}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};
+const INFO = {"sites":212,"cats":12,"days":14,"subs":71,"date":"2026-12-28","catName":"IT/테크","series":[9.009,9.064,8.796,8.43,4.888,4.909,8.86,8.478,8.381,7.756,4.552,4.609,4.788,8.256],"top":[{"name":"유튜브","category":"엔터테인먼트/예술","value":92.073,"change":-1.5,"series":[95.788,97.191,95.482,94.257,82.891,81.056,93.442,94.296,95.922,92.648,81.307,81.772,80.481,92.073]},{"name":"챗GPT","category":"IT/테크","value":53.16,"change":-5.6,"series":[57.481,56.681,55.276,51.693,33.41,35.587,56.293,56.164,54.425,49.582,31.045,32.093,33.816,53.16]},{"name":"구글","category":"IT/테크","value":41.878,"change":1.2,"series":[41.858,42.461,41.2,40.31,38.144,38.675,41.374,40.405,40.022,38.245,35.523,37.182,38.713,41.878]},{"name":"에펨코리아","category":"커뮤니티/SNS","value":38.046,"change":-1.9,"series":[39.072,38.516,37.12,36.87,33.171,34.651,38.777,39.711,42.349,38.443,33.357,34.572,35.6,38.046]},{"name":"쿠팡","category":"쇼핑","value":33.136,"change":-10.5,"series":[34.693,34.817,33.991,31.044,22.492,23.683,37.025,36.238,34.734,29.888,21.512,22.177,22.431,33.136]}],"ticker":["유튜브","챗GPT","구글","에펨코리아","쿠팡","삼성전자","제미나이","SK하이닉스","다음","나무위키","사람인","네이버지도","인스타그램","디시인사이드"],"categories":[{"name":"IT/테크","total":222.912,"change":-6.8},{"name":"엔터테인먼트/예술","total":128.5,"change":-2.1},{"name":"커뮤니티/SNS","total":77.656,"change":-2.6},{"name":"쇼핑","total":95.004,"change":-6.9},{"name":"경제","total":64.745,"change":5.2},{"name":"여행","total":36.288,"change":-6.2},{"name":"교육/학문","total":29.68,"change":21.5},{"name":"사회/공공","total":25.676,"change":6.9},{"name":"생활","total":20.44,"change":-19.9},{"name":"건강","total":9.152,"change":5.2},{"name":"스포츠/레저","total":10.319,"change":-9.8},{"name":"게임","total":6.556,"change":-5.8}],"movers":[{"name":"이투스","change":468.7},{"name":"맥도날드","change":60.1},{"name":"아시아나항공","change":-40.2},{"name":"현대자동차","change":-47.0}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

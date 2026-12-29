@@ -37,8 +37,13 @@ a{color:var(--accent)}
 .menu a{display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent}
 .menu a:hover{color:var(--ink)}
 .menu a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
-.find{margin-left:auto;flex:0 1 320px;min-width:120px}
-.find input{width:100%;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.find{margin-left:auto;flex:0 1 420px;min-width:150px;display:flex;gap:8px;align-items:center}
+.find input{flex:1;min-width:0;height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);font:inherit}
+.find input::placeholder{color:var(--muted)}
+.find button{flex:none;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:filter .15s,transform .15s}
+.find button:hover{filter:brightness(1.15)}
+.find button:active{transform:scale(.97)}
+@media (max-width:700px){.find button span{display:none}.find button{padding:0 12px}}
 .basis{color:var(--muted);font-size:13px;white-space:nowrap}
 main{max-width:1720px;margin:0 auto;padding:24px clamp(16px,2vw,28px) 48px;display:flex;flex-direction:column;gap:16px}
 h1{font-size:clamp(24px,2.6vw,34px);font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.35}
@@ -339,7 +344,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     지표랩
   </a>
   <nav class="menu" aria-label="주 메뉴"><a href="./" data-nav="home">홈</a><a href="ranking.html" data-nav="ranking">랭킹</a><a href="industry.html" data-nav="industry">산업 동향</a><a href="about.html">서비스 소개</a></nav>
-  <form class="find" action="ranking.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off"></form>
+  <form class="find" action="ranking.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>검색</span></button></form>
   <div class="basis" id="basis"></div>
 </header>
 <main>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSG닷컴 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="SSG닷컴의 검색 순위: 전체 100위, 쇼핑 21위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="SSG닷컴의 검색 순위: 전체 154위, 쇼핑 23위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"SSG닷컴","domain":"ssg.com","category":"쇼핑","sub":"종합몰/오픈마켓","value":1.254,"change":-8.7,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.357,1.255,1.269,1.186,0.832,0.921,1.374,1.256,1.187,1.088,0.764,0.798,0.836,1.254],"weekly":[["2025-12-29",1.442],["2026-01-05",1.659],["2026-01-12",1.613],["2026-01-19",1.56],["2026-01-26",1.467],["2026-02-02",1.674],["2026-02-09",1.711],["2026-02-16",1.261],["2026-02-23",1.497],["2026-03-02",1.509],["2026-03-09",1.801],["2026-03-16",1.638],["2026-03-23",1.589],["2026-03-30",1.814],["2026-04-06",1.899],["2026-04-13",1.635],["2026-04-20",1.568],["2026-04-27",1.514],["2026-05-04",1.505],["2026-05-11",1.496],["2026-05-18",1.413],["2026-05-25",1.567],["2026-06-01",1.781],["2026-06-08",1.568],["2026-06-15",1.511],["2026-06-22",1.341],["2026-06-29",1.563],["2026-07-06",1.332],["2026-07-13",1.272],["2026-07-20",1.289],["2026-07-27",1.234],["2026-08-03",1.223],["2026-08-10",1.217],["2026-08-17",1.266],["2026-08-24",1.293],["2026-08-31",1.443],["2026-09-07",1.521],["2026-09-14",1.754],["2026-09-21",1.142],["2026-09-28",1.395],["2026-10-05",1.299],["2026-10-12",1.544],["2026-10-19",1.195],["2026-10-26",1.735],["2026-11-02",2.102],["2026-11-09",1.394],["2026-11-16",1.255],["2026-11-23",1.166],["2026-11-30",1.553],["2026-12-07",1.211],["2026-12-14",1.164],["2026-12-21",1.044],["2026-12-28",0.179]],"tranco":17641,"app":null,"rank":100,"total":212,"catRank":21,"catTotal":26,"subRank":6,"subTotal":6,"scope":"종합몰/오픈마켓","scopeTotal":6,"peers":[{"rank":2,"name":"G마켓","slug":"gmarket-co-kr","value":6.442,"change":-14.7,"series":[7.875,7.611,7.351,6.549,3.595,3.705,7.552,7.641,7.085,5.523,3.154,3.143,3.347,6.442]},{"rank":3,"name":"11번가","slug":"11st-co-kr","value":1.835,"change":-11.0,"series":[2.12,2.024,1.931,1.671,0.959,1.008,2.061,1.997,1.838,1.55,0.912,0.944,0.945,1.835]},{"rank":4,"name":"롯데온","slug":"lotteon-com","value":1.631,"change":-9.0,"series":[1.901,1.753,1.616,1.503,1.193,1.292,1.793,1.808,1.586,1.298,1.017,1.079,1.127,1.631]},{"rank":5,"name":"옥션","slug":"auction-co-kr","value":1.467,"change":-5.1,"series":[1.535,1.506,1.445,1.283,0.884,0.935,1.546,1.538,1.445,1.203,0.828,0.851,0.864,1.467]},{"rank":6,"name":"SSG닷컴","slug":"ssg-com","value":1.254,"change":-8.7,"series":[1.357,1.255,1.269,1.186,0.832,0.921,1.374,1.256,1.187,1.088,0.764,0.798,0.836,1.254]}]};
+const P = {"name":"SSG닷컴","domain":"ssg.com","category":"쇼핑","sub":"종합몰/오픈마켓","value":1.254,"change":-8.7,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.357,1.255,1.269,1.186,0.832,0.921,1.374,1.256,1.187,1.088,0.764,0.798,0.836,1.254],"weekly":[["2025-12-29",1.442],["2026-01-05",1.659],["2026-01-12",1.613],["2026-01-19",1.56],["2026-01-26",1.467],["2026-02-02",1.674],["2026-02-09",1.711],["2026-02-16",1.261],["2026-02-23",1.497],["2026-03-02",1.509],["2026-03-09",1.801],["2026-03-16",1.638],["2026-03-23",1.589],["2026-03-30",1.814],["2026-04-06",1.899],["2026-04-13",1.635],["2026-04-20",1.568],["2026-04-27",1.514],["2026-05-04",1.505],["2026-05-11",1.496],["2026-05-18",1.413],["2026-05-25",1.567],["2026-06-01",1.781],["2026-06-08",1.568],["2026-06-15",1.511],["2026-06-22",1.341],["2026-06-29",1.563],["2026-07-06",1.332],["2026-07-13",1.272],["2026-07-20",1.289],["2026-07-27",1.234],["2026-08-03",1.223],["2026-08-10",1.217],["2026-08-17",1.266],["2026-08-24",1.293],["2026-08-31",1.443],["2026-09-07",1.521],["2026-09-14",1.754],["2026-09-21",1.142],["2026-09-28",1.395],["2026-10-05",1.299],["2026-10-12",1.544],["2026-10-19",1.195],["2026-10-26",1.735],["2026-11-02",2.102],["2026-11-09",1.394],["2026-11-16",1.255],["2026-11-23",1.166],["2026-11-30",1.553],["2026-12-07",1.211],["2026-12-14",1.164],["2026-12-21",1.044],["2026-12-28",0.179]],"tranco":17641,"app":null,"rank":154,"total":1000,"catRank":23,"catTotal":94,"subRank":6,"subTotal":17,"scope":"종합몰/오픈마켓","scopeTotal":17,"peers":[{"rank":4,"name":"롯데온","slug":"lotteon-com","value":1.631,"change":-9.0,"series":[1.901,1.753,1.616,1.503,1.193,1.292,1.793,1.808,1.586,1.298,1.017,1.079,1.127,1.631]},{"rank":5,"name":"옥션","slug":"auction-co-kr","value":1.467,"change":-5.1,"series":[1.535,1.506,1.445,1.283,0.884,0.935,1.546,1.538,1.445,1.203,0.828,0.851,0.864,1.467]},{"rank":6,"name":"SSG닷컴","slug":"ssg-com","value":1.254,"change":-8.7,"series":[1.357,1.255,1.269,1.186,0.832,0.921,1.374,1.256,1.187,1.088,0.764,0.798,0.836,1.254]},{"rank":7,"name":"롯데백화점","slug":"lotteshopping-com","value":1.221,"change":3.4,"series":[0.718,0.747,0.806,0.872,1.072,1.098,1.181,0.843,0.891,1.102,1.458,1.075,1.091,1.221]},{"rank":8,"name":"신세계백화점","slug":"shinsegae-com","value":1.191,"change":-0.6,"series":[0.773,0.782,0.836,0.937,1.249,1.291,1.198,0.916,1.006,1.355,1.865,1.26,1.208,1.191]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

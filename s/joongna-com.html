@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>중고나라 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="중고나라의 검색 순위: 전체 94위, 쇼핑 20위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="중고나라의 검색 순위: 전체 136위, 쇼핑 21위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"중고나라","domain":"joongna.com","category":"쇼핑","sub":"중고거래","value":1.41,"change":-14.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.465,1.481,1.419,1.317,1.088,1.162,1.64,1.376,1.341,1.239,1.067,1.114,1.119,1.41],"weekly":[["2025-12-29",2.188],["2026-01-05",2.355],["2026-01-12",2.377],["2026-01-19",2.357],["2026-01-26",2.353],["2026-02-02",2.294],["2026-02-09",2.199],["2026-02-16",2.159],["2026-02-23",2.326],["2026-03-02",2.249],["2026-03-09",2.364],["2026-03-16",2.36],["2026-03-23",2.281],["2026-03-30",2.22],["2026-04-06",2.249],["2026-04-13",2.224],["2026-04-20",2.158],["2026-04-27",2.049],["2026-05-04",1.959],["2026-05-11",1.995],["2026-05-18",1.987],["2026-05-25",1.93],["2026-06-01",1.786],["2026-06-08",1.81],["2026-06-15",1.828],["2026-06-22",1.791],["2026-06-29",1.814],["2026-07-06",1.78],["2026-07-13",1.676],["2026-07-20",1.736],["2026-07-27",1.729],["2026-08-03",1.787],["2026-08-10",1.827],["2026-08-17",1.742],["2026-08-24",1.772],["2026-08-31",1.805],["2026-09-07",1.721],["2026-09-14",1.671],["2026-09-21",1.413],["2026-09-28",1.632],["2026-10-05",1.524],["2026-10-12",1.567],["2026-10-19",1.539],["2026-10-26",1.455],["2026-11-02",1.47],["2026-11-09",1.424],["2026-11-16",1.413],["2026-11-23",1.39],["2026-11-30",1.424],["2026-12-07",1.411],["2026-12-14",1.348],["2026-12-21",1.271],["2026-12-28",0.202]],"tranco":49269,"app":null,"rank":94,"total":212,"catRank":20,"catTotal":26,"subRank":3,"subTotal":3,"scope":"중고거래","scopeTotal":3,"peers":[{"rank":1,"name":"당근","slug":"daangn-com","value":2.657,"change":-3.9,"series":[2.445,2.689,2.656,2.384,1.776,1.779,2.765,2.638,2.541,2.203,1.727,1.885,1.849,2.657]},{"rank":2,"name":"번개장터","slug":"bunjang-co-kr","value":1.419,"change":-5.1,"series":[1.476,1.521,1.47,1.36,1.15,1.2,1.496,1.429,1.392,1.258,1.106,1.139,1.157,1.419]},{"rank":3,"name":"중고나라","slug":"joongna-com","value":1.41,"change":-14.0,"series":[1.465,1.481,1.419,1.317,1.088,1.162,1.64,1.376,1.341,1.239,1.067,1.114,1.119,1.41]}]};
+const P = {"name":"중고나라","domain":"joongna.com","category":"쇼핑","sub":"중고거래","value":1.41,"change":-14.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.465,1.481,1.419,1.317,1.088,1.162,1.64,1.376,1.341,1.239,1.067,1.114,1.119,1.41],"weekly":[["2025-12-29",2.188],["2026-01-05",2.355],["2026-01-12",2.377],["2026-01-19",2.357],["2026-01-26",2.353],["2026-02-02",2.294],["2026-02-09",2.199],["2026-02-16",2.159],["2026-02-23",2.326],["2026-03-02",2.249],["2026-03-09",2.364],["2026-03-16",2.36],["2026-03-23",2.281],["2026-03-30",2.22],["2026-04-06",2.249],["2026-04-13",2.224],["2026-04-20",2.158],["2026-04-27",2.049],["2026-05-04",1.959],["2026-05-11",1.995],["2026-05-18",1.987],["2026-05-25",1.93],["2026-06-01",1.786],["2026-06-08",1.81],["2026-06-15",1.828],["2026-06-22",1.791],["2026-06-29",1.814],["2026-07-06",1.78],["2026-07-13",1.676],["2026-07-20",1.736],["2026-07-27",1.729],["2026-08-03",1.787],["2026-08-10",1.827],["2026-08-17",1.742],["2026-08-24",1.772],["2026-08-31",1.805],["2026-09-07",1.721],["2026-09-14",1.671],["2026-09-21",1.413],["2026-09-28",1.632],["2026-10-05",1.524],["2026-10-12",1.567],["2026-10-19",1.539],["2026-10-26",1.455],["2026-11-02",1.47],["2026-11-09",1.424],["2026-11-16",1.413],["2026-11-23",1.39],["2026-11-30",1.424],["2026-12-07",1.411],["2026-12-14",1.348],["2026-12-21",1.271],["2026-12-28",0.202]],"tranco":49269,"app":null,"rank":136,"total":1000,"catRank":21,"catTotal":94,"subRank":3,"subTotal":6,"scope":"중고거래","scopeTotal":6,"peers":[{"rank":1,"name":"당근","slug":"daangn-com","value":2.657,"change":-3.9,"series":[2.445,2.689,2.656,2.384,1.776,1.779,2.765,2.638,2.541,2.203,1.727,1.885,1.849,2.657]},{"rank":2,"name":"번개장터","slug":"bunjang-co-kr","value":1.419,"change":-5.1,"series":[1.476,1.521,1.47,1.36,1.15,1.2,1.496,1.429,1.392,1.258,1.106,1.139,1.157,1.419]},{"rank":3,"name":"중고나라","slug":"joongna-com","value":1.41,"change":-14.0,"series":[1.465,1.481,1.419,1.317,1.088,1.162,1.64,1.376,1.341,1.239,1.067,1.114,1.119,1.41]},{"rank":4,"name":"필웨이","slug":"feelway-com","value":0.09,"change":0.0,"series":[0.092,0.09,0.089,0.08,0.078,0.082,0.09,0.081,0.082,0.077,0.082,0.074,0.089,0.09]},{"rank":5,"name":"후루츠패밀리","slug":"fruitsfamily-com","value":0.034,"change":3.0,"series":[0.034,0.033,0.028,0.028,0.024,0.028,0.033,0.035,0.031,0.027,0.024,0.029,0.028,0.034]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

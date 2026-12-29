@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마인크래프트 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="마인크래프트의 검색 순위: 전체 166위, 게임 7위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="마인크래프트의 검색 순위: 전체 410위, 게임 17위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"마인크래프트","domain":"minecraft.net","category":"게임","sub":"온라인게임","value":0.253,"change":-14.2,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.223,0.231,0.235,0.299,0.37,0.373,0.295,0.434,0.281,0.303,0.437,0.369,0.337,0.253],"weekly":[["2025-12-29",0.477],["2026-01-05",0.46],["2026-01-12",0.439],["2026-01-19",0.451],["2026-01-26",0.445],["2026-02-02",0.44],["2026-02-09",0.441],["2026-02-16",0.504],["2026-02-23",0.412],["2026-03-02",0.369],["2026-03-09",0.328],["2026-03-16",0.331],["2026-03-23",0.325],["2026-03-30",0.309],["2026-04-06",0.297],["2026-04-13",0.274],["2026-04-20",0.286],["2026-04-27",0.338],["2026-05-04",0.333],["2026-05-11",0.344],["2026-05-18",0.315],["2026-05-25",0.309],["2026-06-01",0.349],["2026-06-08",0.267],["2026-06-15",0.288],["2026-06-22",0.295],["2026-06-29",0.341],["2026-07-06",0.337],["2026-07-13",0.342],["2026-07-20",0.32],["2026-07-27",0.375],["2026-08-03",0.4],["2026-08-10",0.364],["2026-08-17",0.332],["2026-08-24",0.294],["2026-08-31",0.286],["2026-09-07",0.241],["2026-09-14",0.233],["2026-09-21",0.273],["2026-09-28",0.276],["2026-10-05",0.271],["2026-10-12",0.247],["2026-10-19",0.242],["2026-10-26",0.225],["2026-11-02",0.23],["2026-11-09",0.228],["2026-11-16",0.251],["2026-11-23",0.272],["2026-11-30",0.257],["2026-12-07",0.253],["2026-12-14",0.281],["2026-12-21",0.351],["2026-12-28",0.036]],"tranco":2613,"app":null,"rank":166,"total":212,"catRank":7,"catTotal":11,"subRank":4,"subTotal":6,"scope":"온라인게임","scopeTotal":6,"peers":[{"rank":2,"name":"리그오브레전드","slug":"leagueoflegends-com","value":0.54,"change":-2.9,"series":[0.571,0.717,0.663,0.713,0.721,0.667,0.556,0.53,0.556,0.552,0.65,0.659,0.641,0.54]},{"rank":3,"name":"메이플스토리","slug":"maplestory-nexon-com","value":0.467,"change":-23.3,"series":[0.578,0.821,2.495,1.042,0.869,0.722,0.609,0.567,0.553,0.63,0.589,0.659,0.585,0.467]},{"rank":4,"name":"마인크래프트","slug":"minecraft-net","value":0.253,"change":-14.2,"series":[0.223,0.231,0.235,0.299,0.37,0.373,0.295,0.434,0.281,0.303,0.437,0.369,0.337,0.253]},{"rank":5,"name":"발로란트","slug":"playvalorant-com","value":0.249,"change":-0.8,"series":[0.271,0.288,0.281,0.305,0.376,0.356,0.251,0.241,0.242,0.264,0.374,0.363,0.336,0.249]},{"rank":6,"name":"배틀그라운드","slug":"pubg-com","value":0.17,"change":-4.0,"series":[0.18,0.246,0.174,0.182,0.201,0.21,0.177,0.185,0.195,0.179,0.214,0.232,0.224,0.17]}]};
+const P = {"name":"마인크래프트","domain":"minecraft.net","category":"게임","sub":"온라인게임","value":0.253,"change":-14.2,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.223,0.231,0.235,0.299,0.37,0.373,0.295,0.434,0.281,0.303,0.437,0.369,0.337,0.253],"weekly":[["2025-12-29",0.477],["2026-01-05",0.46],["2026-01-12",0.439],["2026-01-19",0.451],["2026-01-26",0.445],["2026-02-02",0.44],["2026-02-09",0.441],["2026-02-16",0.504],["2026-02-23",0.412],["2026-03-02",0.369],["2026-03-09",0.328],["2026-03-16",0.331],["2026-03-23",0.325],["2026-03-30",0.309],["2026-04-06",0.297],["2026-04-13",0.274],["2026-04-20",0.286],["2026-04-27",0.338],["2026-05-04",0.333],["2026-05-11",0.344],["2026-05-18",0.315],["2026-05-25",0.309],["2026-06-01",0.349],["2026-06-08",0.267],["2026-06-15",0.288],["2026-06-22",0.295],["2026-06-29",0.341],["2026-07-06",0.337],["2026-07-13",0.342],["2026-07-20",0.32],["2026-07-27",0.375],["2026-08-03",0.4],["2026-08-10",0.364],["2026-08-17",0.332],["2026-08-24",0.294],["2026-08-31",0.286],["2026-09-07",0.241],["2026-09-14",0.233],["2026-09-21",0.273],["2026-09-28",0.276],["2026-10-05",0.271],["2026-10-12",0.247],["2026-10-19",0.242],["2026-10-26",0.225],["2026-11-02",0.23],["2026-11-09",0.228],["2026-11-16",0.251],["2026-11-23",0.272],["2026-11-30",0.257],["2026-12-07",0.253],["2026-12-14",0.281],["2026-12-21",0.351],["2026-12-28",0.036]],"tranco":2613,"app":null,"rank":410,"total":1000,"catRank":17,"catTotal":79,"subRank":6,"subTotal":20,"scope":"온라인게임","scopeTotal":20,"peers":[{"rank":4,"name":"GTA","slug":"rockstargames-com","value":0.375,"change":-27.9,"series":[0.621,0.56,0.5,0.606,0.799,0.649,0.52,0.453,0.43,0.502,0.489,0.424,0.402,0.375]},{"rank":5,"name":"한게임","slug":"hangame-com","value":0.36,"change":0.6,"series":[0.365,0.395,0.428,0.376,0.344,0.318,0.358,0.354,0.352,0.365,0.355,0.352,0.326,0.36]},{"rank":6,"name":"마인크래프트","slug":"minecraft-net","value":0.253,"change":-14.2,"series":[0.223,0.231,0.235,0.299,0.37,0.373,0.295,0.434,0.281,0.303,0.437,0.369,0.337,0.253]},{"rank":7,"name":"발로란트","slug":"playvalorant-com","value":0.249,"change":-0.8,"series":[0.271,0.288,0.281,0.305,0.376,0.356,0.251,0.241,0.242,0.264,0.374,0.363,0.336,0.249]},{"rank":8,"name":"포켓몬","slug":"pokemonkorea-co-kr","value":0.246,"change":-25.0,"series":[0.279,0.277,0.272,0.277,0.339,0.366,0.328,0.29,0.296,0.282,0.329,0.307,0.279,0.246]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

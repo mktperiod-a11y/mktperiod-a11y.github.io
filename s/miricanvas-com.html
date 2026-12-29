@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미리캔버스 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="미리캔버스의 검색 순위: 전체 40위, IT/테크 10위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="미리캔버스의 검색 순위: 전체 48위, IT/테크 11위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"미리캔버스","domain":"miricanvas.com","category":"IT/테크","sub":"업무도구","value":4.088,"change":-16.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[5.146,5.095,4.946,4.457,2.098,2.336,4.864,4.705,4.528,3.865,1.464,1.855,2.011,4.088],"weekly":[["2025-12-29",5.434],["2026-01-05",5.481],["2026-01-12",5.258],["2026-01-19",5.245],["2026-01-26",5.593],["2026-02-02",5.896],["2026-02-09",5.822],["2026-02-16",3.865],["2026-02-23",6.413],["2026-03-02",6.771],["2026-03-09",7.448],["2026-03-16",7.371],["2026-03-23",7.398],["2026-03-30",7.698],["2026-04-06",7.41],["2026-04-13",6.934],["2026-04-20",6.354],["2026-04-27",6.278],["2026-05-04",6.682],["2026-05-11",7.884],["2026-05-18",7.641],["2026-05-25",7.584],["2026-06-01",6.824],["2026-06-08",6.936],["2026-06-15",5.966],["2026-06-22",5.171],["2026-06-29",5.129],["2026-07-06",6.074],["2026-07-13",5.168],["2026-07-20",4.691],["2026-07-27",4.026],["2026-08-03",4.007],["2026-08-10",4.215],["2026-08-17",4.343],["2026-08-24",5.031],["2026-08-31",5.284],["2026-09-07",5.427],["2026-09-14",5.379],["2026-09-21",3.691],["2026-09-28",5.017],["2026-10-05",4.24],["2026-10-12",5.171],["2026-10-19",5.131],["2026-10-26",5.452],["2026-11-02",5.402],["2026-11-09",5.32],["2026-11-16",5.105],["2026-11-23",5.307],["2026-11-30",4.989],["2026-12-07",4.383],["2026-12-14",4.185],["2026-12-21",3.328],["2026-12-28",0.584]],"tranco":46615,"app":null,"rank":40,"total":212,"catRank":10,"catTotal":27,"subRank":1,"subTotal":5,"scope":"업무도구","scopeTotal":5,"peers":[{"rank":1,"name":"미리캔버스","slug":"miricanvas-com","value":4.088,"change":-16.0,"series":[5.146,5.095,4.946,4.457,2.098,2.336,4.864,4.705,4.528,3.865,1.464,1.855,2.011,4.088]},{"rank":2,"name":"캔바","slug":"canva-com","value":1.669,"change":-22.7,"series":[2.259,2.21,2.256,1.921,0.728,0.89,2.159,2.146,1.944,1.571,0.507,0.581,0.718,1.669]},{"rank":3,"name":"노션","slug":"notion-so","value":0.519,"change":-1.0,"series":[0.539,0.526,0.508,0.457,0.243,0.257,0.524,0.484,0.482,0.388,0.171,0.233,0.263,0.519]},{"rank":4,"name":"줌 회의","slug":"zoom-us","value":0.155,"change":-19.7,"series":[0.187,0.193,0.183,0.142,0.059,0.059,0.193,0.165,0.193,0.11,0.029,0.043,0.054,0.155]},{"rank":5,"name":"슬랙","slug":"slack-com","value":0.113,"change":-15.0,"series":[0.131,0.127,0.136,0.11,0.051,0.057,0.133,0.115,0.114,0.092,0.033,0.04,0.043,0.113]}]};
+const P = {"name":"미리캔버스","domain":"miricanvas.com","category":"IT/테크","sub":"업무도구","value":4.088,"change":-16.0,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[5.146,5.095,4.946,4.457,2.098,2.336,4.864,4.705,4.528,3.865,1.464,1.855,2.011,4.088],"weekly":[["2025-12-29",5.434],["2026-01-05",5.481],["2026-01-12",5.258],["2026-01-19",5.245],["2026-01-26",5.593],["2026-02-02",5.896],["2026-02-09",5.822],["2026-02-16",3.865],["2026-02-23",6.413],["2026-03-02",6.771],["2026-03-09",7.448],["2026-03-16",7.371],["2026-03-23",7.398],["2026-03-30",7.698],["2026-04-06",7.41],["2026-04-13",6.934],["2026-04-20",6.354],["2026-04-27",6.278],["2026-05-04",6.682],["2026-05-11",7.884],["2026-05-18",7.641],["2026-05-25",7.584],["2026-06-01",6.824],["2026-06-08",6.936],["2026-06-15",5.966],["2026-06-22",5.171],["2026-06-29",5.129],["2026-07-06",6.074],["2026-07-13",5.168],["2026-07-20",4.691],["2026-07-27",4.026],["2026-08-03",4.007],["2026-08-10",4.215],["2026-08-17",4.343],["2026-08-24",5.031],["2026-08-31",5.284],["2026-09-07",5.427],["2026-09-14",5.379],["2026-09-21",3.691],["2026-09-28",5.017],["2026-10-05",4.24],["2026-10-12",5.171],["2026-10-19",5.131],["2026-10-26",5.452],["2026-11-02",5.402],["2026-11-09",5.32],["2026-11-16",5.105],["2026-11-23",5.307],["2026-11-30",4.989],["2026-12-07",4.383],["2026-12-14",4.185],["2026-12-21",3.328],["2026-12-28",0.584]],"tranco":46615,"app":null,"rank":48,"total":1000,"catRank":11,"catTotal":96,"subRank":1,"subTotal":16,"scope":"업무도구","scopeTotal":16,"peers":[{"rank":1,"name":"미리캔버스","slug":"miricanvas-com","value":4.088,"change":-16.0,"series":[5.146,5.095,4.946,4.457,2.098,2.336,4.864,4.705,4.528,3.865,1.464,1.855,2.011,4.088]},{"rank":2,"name":"캔바","slug":"canva-com","value":1.669,"change":-22.7,"series":[2.259,2.21,2.256,1.921,0.728,0.89,2.159,2.146,1.944,1.571,0.507,0.581,0.718,1.669]},{"rank":3,"name":"노션","slug":"notion-so","value":0.519,"change":-1.0,"series":[0.539,0.526,0.508,0.457,0.243,0.257,0.524,0.484,0.482,0.388,0.171,0.233,0.263,0.519]},{"rank":4,"name":"한글과컴퓨터","slug":"hancom-com","value":0.416,"change":-10.3,"series":[0.485,0.512,0.442,0.39,0.158,0.178,0.464,0.528,0.431,0.344,0.135,0.158,0.16,0.416]},{"rank":5,"name":"아이클라우드","slug":"icloud-com","value":0.327,"change":4.1,"series":[0.317,0.314,0.301,0.291,0.239,0.247,0.314,0.305,0.296,0.277,0.217,0.247,0.253,0.327]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

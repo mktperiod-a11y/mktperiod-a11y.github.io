@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KBO 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="KBO의 검색 순위: 전체 184위, 스포츠/레저 10위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="KBO의 검색 순위: 전체 501위, 스포츠/레저 38위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"KBO","domain":"koreabaseball.com","category":"스포츠/레저","sub":"프로스포츠","value":0.153,"change":-38.8,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.178,0.167,0.161,0.497,0.194,0.184,0.25,0.189,0.186,0.158,0.139,0.135,0.15,0.153],"weekly":[["2025-12-29",0.147],["2026-01-05",0.155],["2026-01-12",0.159],["2026-01-19",0.187],["2026-01-26",0.161],["2026-02-02",0.208],["2026-02-09",0.195],["2026-02-16",0.197],["2026-02-23",0.259],["2026-03-02",0.509],["2026-03-09",2.007],["2026-03-16",2.747],["2026-03-23",6.8],["2026-03-30",14.183],["2026-04-06",12.03],["2026-04-13",13.544],["2026-04-20",12.138],["2026-04-27",12.283],["2026-05-04",11.815],["2026-05-11",11.73],["2026-05-18",11.321],["2026-05-25",12.462],["2026-06-01",14.678],["2026-06-08",10.948],["2026-06-15",10.709],["2026-06-22",10.054],["2026-06-29",11.188],["2026-07-06",6.602],["2026-07-13",6.844],["2026-07-20",9.997],["2026-07-27",10.28],["2026-08-03",4.278],["2026-08-10",9.503],["2026-08-17",11.421],["2026-08-24",10.984],["2026-08-31",10.399],["2026-09-07",11.268],["2026-09-14",9.583],["2026-09-21",7.907],["2026-09-28",8.487],["2026-10-05",9.915],["2026-10-12",7.663],["2026-10-19",4.02],["2026-10-26",8.855],["2026-11-02",8.298],["2026-11-09",0.575],["2026-11-16",0.377],["2026-11-23",0.232],["2026-11-30",0.249],["2026-12-07",0.22],["2026-12-14",0.223],["2026-12-21",0.172],["2026-12-28",0.022]],"tranco":170744,"app":null,"rank":184,"total":212,"catRank":10,"catTotal":17,"subRank":3,"subTotal":5,"scope":"프로스포츠","scopeTotal":5,"peers":[{"rank":1,"name":"KBL","slug":"kbl-or-kr","value":0.863,"change":-4.0,"series":[0.871,0.8,0.738,0.802,1.035,1.171,0.899,0.924,0.832,0.996,1.267,1.151,1.197,0.863]},{"rank":2,"name":"KOVO","slug":"kovo-co-kr","value":0.171,"change":-16.6,"series":[0.303,0.268,0.292,0.269,0.247,0.269,0.205,0.318,0.255,0.28,0.255,0.259,0.275,0.171]},{"rank":3,"name":"KBO","slug":"koreabaseball-com","value":0.153,"change":-38.8,"series":[0.178,0.167,0.161,0.497,0.194,0.184,0.25,0.189,0.186,0.158,0.139,0.135,0.15,0.153]},{"rank":4,"name":"K리그","slug":"kleague-com","value":0.097,"change":-8.5,"series":[0.154,0.128,0.119,0.123,0.134,0.123,0.106,0.088,0.1,0.094,0.098,0.097,0.098,0.097]},{"rank":5,"name":"대한축구협회","slug":"kfa-or-kr","value":0.044,"change":-8.3,"series":[0.049,0.06,0.055,0.048,0.037,0.034,0.048,0.065,0.051,0.036,0.025,0.024,0.027,0.044]}]};
+const P = {"name":"KBO","domain":"koreabaseball.com","category":"스포츠/레저","sub":"프로스포츠","value":0.153,"change":-38.8,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[0.178,0.167,0.161,0.497,0.194,0.184,0.25,0.189,0.186,0.158,0.139,0.135,0.15,0.153],"weekly":[["2025-12-29",0.147],["2026-01-05",0.155],["2026-01-12",0.159],["2026-01-19",0.187],["2026-01-26",0.161],["2026-02-02",0.208],["2026-02-09",0.195],["2026-02-16",0.197],["2026-02-23",0.259],["2026-03-02",0.509],["2026-03-09",2.007],["2026-03-16",2.747],["2026-03-23",6.8],["2026-03-30",14.183],["2026-04-06",12.03],["2026-04-13",13.544],["2026-04-20",12.138],["2026-04-27",12.283],["2026-05-04",11.815],["2026-05-11",11.73],["2026-05-18",11.321],["2026-05-25",12.462],["2026-06-01",14.678],["2026-06-08",10.948],["2026-06-15",10.709],["2026-06-22",10.054],["2026-06-29",11.188],["2026-07-06",6.602],["2026-07-13",6.844],["2026-07-20",9.997],["2026-07-27",10.28],["2026-08-03",4.278],["2026-08-10",9.503],["2026-08-17",11.421],["2026-08-24",10.984],["2026-08-31",10.399],["2026-09-07",11.268],["2026-09-14",9.583],["2026-09-21",7.907],["2026-09-28",8.487],["2026-10-05",9.915],["2026-10-12",7.663],["2026-10-19",4.02],["2026-10-26",8.855],["2026-11-02",8.298],["2026-11-09",0.575],["2026-11-16",0.377],["2026-11-23",0.232],["2026-11-30",0.249],["2026-12-07",0.22],["2026-12-14",0.223],["2026-12-21",0.172],["2026-12-28",0.022]],"tranco":170744,"app":null,"rank":501,"total":1000,"catRank":38,"catTotal":85,"subRank":15,"subTotal":29,"scope":"프로스포츠","scopeTotal":29,"peers":[{"rank":13,"name":"롯데 자이언츠","slug":"giantsclub-com","value":0.179,"change":-40.7,"series":[0.214,0.208,0.192,0.23,0.186,0.224,0.302,0.244,0.223,0.193,0.166,0.151,0.179,0.179]},{"rank":14,"name":"KOVO","slug":"kovo-co-kr","value":0.171,"change":-16.6,"series":[0.303,0.268,0.292,0.269,0.247,0.269,0.205,0.318,0.255,0.28,0.255,0.259,0.275,0.171]},{"rank":15,"name":"KBO","slug":"koreabaseball-com","value":0.153,"change":-38.8,"series":[0.178,0.167,0.161,0.497,0.194,0.184,0.25,0.189,0.186,0.158,0.139,0.135,0.15,0.153]},{"rank":16,"name":"FIFA","slug":"fifa-com","value":0.134,"change":-2.9,"series":[0.146,0.149,0.213,0.191,0.164,0.16,0.138,0.134,0.144,0.148,0.202,0.172,0.154,0.134]},{"rank":17,"name":"키움 히어로즈","slug":"heroesbaseball-co-kr","value":0.124,"change":-68.5,"series":[0.163,0.132,0.113,0.136,0.13,0.518,0.394,0.219,0.167,0.163,0.152,0.122,0.132,0.124]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

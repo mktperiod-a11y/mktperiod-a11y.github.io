@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>넷플릭스 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="넷플릭스의 검색 순위: 전체 31위, 엔터테인먼트/예술 3위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="넷플릭스의 검색 순위: 전체 36위, 엔터테인먼트/예술 3위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"넷플릭스","domain":"netflix.com","category":"엔터테인먼트/예술","sub":"OTT/스트리밍","value":4.909,"change":0.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[4.771,4.8,4.728,5.358,4.633,4.445,4.879,4.548,4.64,5.65,5.339,5.062,4.627,4.909],"weekly":[["2025-12-29",6.139],["2026-01-05",5.755],["2026-01-12",5.526],["2026-01-19",5.873],["2026-01-26",5.356],["2026-02-02",5.254],["2026-02-09",4.951],["2026-02-16",4.957],["2026-02-23",4.684],["2026-03-02",4.648],["2026-03-09",4.381],["2026-03-16",5.502],["2026-03-23",4.332],["2026-03-30",4.464],["2026-04-06",4.583],["2026-04-13",4.152],["2026-04-20",4.026],["2026-04-27",4.529],["2026-05-04",4.091],["2026-05-11",4.115],["2026-05-18",4.241],["2026-05-25",4.032],["2026-06-01",4.678],["2026-06-08",6.061],["2026-06-15",5.036],["2026-06-22",4.821],["2026-06-29",5.153],["2026-07-06",5.203],["2026-07-13",5.544],["2026-07-20",5.542],["2026-07-27",4.722],["2026-08-03",4.56],["2026-08-10",4.403],["2026-08-17",4.164],["2026-08-24",4.32],["2026-08-31",4.297],["2026-09-07",3.926],["2026-09-14",3.799],["2026-09-21",3.874],["2026-09-28",3.658],["2026-10-05",3.724],["2026-10-12",4.006],["2026-10-19",4.258],["2026-10-26",4.072],["2026-11-02",4.204],["2026-11-09",4.362],["2026-11-16",4.419],["2026-11-23",4.444],["2026-11-30",4.348],["2026-12-07",4.69],["2026-12-14",4.824],["2026-12-21",4.965],["2026-12-28",0.701]],"tranco":35,"app":null,"rank":31,"total":212,"catRank":3,"catTotal":20,"subRank":1,"subTotal":6,"scope":"OTT/스트리밍","scopeTotal":6,"peers":[{"rank":1,"name":"넷플릭스","slug":"netflix-com","value":4.909,"change":0.6,"series":[4.771,4.8,4.728,5.358,4.633,4.445,4.879,4.548,4.64,5.65,5.339,5.062,4.627,4.909]},{"rank":2,"name":"티빙","slug":"tving-com","value":1.843,"change":-0.4,"series":[1.881,2.029,2.067,1.989,1.849,1.814,1.85,1.838,1.948,2.064,1.935,1.836,1.775,1.843]},{"rank":3,"name":"쿠팡플레이","slug":"coupangplay-com","value":1.505,"change":9.6,"series":[0.884,0.89,0.965,1.106,1.129,1.364,1.373,1.076,1.064,1.414,1.704,1.664,1.615,1.505]},{"rank":4,"name":"디즈니플러스","slug":"disneyplus-com","value":0.876,"change":-1.5,"series":[0.802,0.885,0.858,0.89,0.882,0.88,0.889,0.869,0.938,1.267,1.231,1.041,0.918,0.876]},{"rank":5,"name":"웨이브","slug":"wavve-com","value":0.668,"change":3.2,"series":[0.601,0.6,0.655,0.695,0.634,0.627,0.647,0.598,0.625,0.681,0.741,0.695,0.68,0.668]}]};
+const P = {"name":"넷플릭스","domain":"netflix.com","category":"엔터테인먼트/예술","sub":"OTT/스트리밍","value":4.909,"change":0.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[4.771,4.8,4.728,5.358,4.633,4.445,4.879,4.548,4.64,5.65,5.339,5.062,4.627,4.909],"weekly":[["2025-12-29",6.139],["2026-01-05",5.755],["2026-01-12",5.526],["2026-01-19",5.873],["2026-01-26",5.356],["2026-02-02",5.254],["2026-02-09",4.951],["2026-02-16",4.957],["2026-02-23",4.684],["2026-03-02",4.648],["2026-03-09",4.381],["2026-03-16",5.502],["2026-03-23",4.332],["2026-03-30",4.464],["2026-04-06",4.583],["2026-04-13",4.152],["2026-04-20",4.026],["2026-04-27",4.529],["2026-05-04",4.091],["2026-05-11",4.115],["2026-05-18",4.241],["2026-05-25",4.032],["2026-06-01",4.678],["2026-06-08",6.061],["2026-06-15",5.036],["2026-06-22",4.821],["2026-06-29",5.153],["2026-07-06",5.203],["2026-07-13",5.544],["2026-07-20",5.542],["2026-07-27",4.722],["2026-08-03",4.56],["2026-08-10",4.403],["2026-08-17",4.164],["2026-08-24",4.32],["2026-08-31",4.297],["2026-09-07",3.926],["2026-09-14",3.799],["2026-09-21",3.874],["2026-09-28",3.658],["2026-10-05",3.724],["2026-10-12",4.006],["2026-10-19",4.258],["2026-10-26",4.072],["2026-11-02",4.204],["2026-11-09",4.362],["2026-11-16",4.419],["2026-11-23",4.444],["2026-11-30",4.348],["2026-12-07",4.69],["2026-12-14",4.824],["2026-12-21",4.965],["2026-12-28",0.701]],"tranco":35,"app":null,"rank":36,"total":1000,"catRank":3,"catTotal":88,"subRank":1,"subTotal":12,"scope":"OTT/스트리밍","scopeTotal":12,"peers":[{"rank":1,"name":"넷플릭스","slug":"netflix-com","value":4.909,"change":0.6,"series":[4.771,4.8,4.728,5.358,4.633,4.445,4.879,4.548,4.64,5.65,5.339,5.062,4.627,4.909]},{"rank":2,"name":"티빙","slug":"tving-com","value":1.843,"change":-0.4,"series":[1.881,2.029,2.067,1.989,1.849,1.814,1.85,1.838,1.948,2.064,1.935,1.836,1.775,1.843]},{"rank":3,"name":"쿠팡플레이","slug":"coupangplay-com","value":1.505,"change":9.6,"series":[0.884,0.89,0.965,1.106,1.129,1.364,1.373,1.076,1.064,1.414,1.704,1.664,1.615,1.505]},{"rank":4,"name":"디즈니플러스","slug":"disneyplus-com","value":0.876,"change":-1.5,"series":[0.802,0.885,0.858,0.89,0.882,0.88,0.889,0.869,0.938,1.267,1.231,1.041,0.918,0.876]},{"rank":5,"name":"웨이브","slug":"wavve-com","value":0.668,"change":3.2,"series":[0.601,0.6,0.655,0.695,0.634,0.627,0.647,0.598,0.625,0.681,0.741,0.695,0.68,0.668]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

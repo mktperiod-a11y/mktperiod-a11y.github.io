@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK하이닉스 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="SK하이닉스의 검색 순위: 전체 8위, IT/테크 5위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="SK하이닉스의 검색 순위: 전체 9위, IT/테크 5위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"SK하이닉스","domain":"skhynix.com","category":"IT/테크","sub":"반도체/전자부품","value":18.089,"change":-15.4,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[22.954,22.675,21.631,21.999,2.96,1.991,21.386,18.78,18.796,17.167,2.747,1.792,2.11,18.089],"weekly":[["2025-12-29",6.127],["2026-01-05",12.247],["2026-01-12",8.854],["2026-01-19",8.509],["2026-01-26",16.652],["2026-02-02",16.206],["2026-02-09",11.225],["2026-02-16",6.563],["2026-02-23",18.214],["2026-03-02",20.11],["2026-03-09",15.395],["2026-03-16",13.82],["2026-03-23",14.765],["2026-03-30",15.303],["2026-04-06",15.861],["2026-04-13",19.712],["2026-04-20",21.63],["2026-04-27",15.194],["2026-05-04",27.497],["2026-05-11",45.63],["2026-05-18",32.812],["2026-05-25",32.928],["2026-06-01",29.94],["2026-06-08",38.464],["2026-06-15",38.132],["2026-06-22",55.125],["2026-06-29",42.762],["2026-07-06",45.009],["2026-07-13",48.57],["2026-07-20",38.127],["2026-07-27",62.715],["2026-08-03",42.184],["2026-08-10",32.155],["2026-08-17",30.726],["2026-08-24",25.6],["2026-08-31",20.733],["2026-09-07",25.038],["2026-09-14",20.555],["2026-09-21",13.51],["2026-09-28",17.154],["2026-10-05",10.844],["2026-10-12",27.354],["2026-10-19",25.414],["2026-10-26",27.491],["2026-11-02",26.631],["2026-11-09",23.879],["2026-11-16",22.212],["2026-11-23",26.753],["2026-11-30",23.987],["2026-12-07",17.57],["2026-12-14",16.664],["2026-12-21",11.829],["2026-12-28",2.585]],"tranco":34958,"app":null,"rank":8,"total":212,"catRank":5,"catTotal":27,"subRank":1,"subTotal":2,"scope":"반도체/전자부품","scopeTotal":2,"peers":[{"rank":1,"name":"SK하이닉스","slug":"skhynix-com","value":18.089,"change":-15.4,"series":[22.954,22.675,21.631,21.999,2.96,1.991,21.386,18.78,18.796,17.167,2.747,1.792,2.11,18.089]},{"rank":2,"name":"엔비디아","slug":"nvidia-com","value":0.958,"change":-31.5,"series":[2.365,3.324,2.705,3.304,1.498,0.571,1.398,1.987,1.924,1.58,0.814,0.399,0.359,0.958]}]};
+const P = {"name":"SK하이닉스","domain":"skhynix.com","category":"IT/테크","sub":"반도체/전자부품","value":18.089,"change":-15.4,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[22.954,22.675,21.631,21.999,2.96,1.991,21.386,18.78,18.796,17.167,2.747,1.792,2.11,18.089],"weekly":[["2025-12-29",6.127],["2026-01-05",12.247],["2026-01-12",8.854],["2026-01-19",8.509],["2026-01-26",16.652],["2026-02-02",16.206],["2026-02-09",11.225],["2026-02-16",6.563],["2026-02-23",18.214],["2026-03-02",20.11],["2026-03-09",15.395],["2026-03-16",13.82],["2026-03-23",14.765],["2026-03-30",15.303],["2026-04-06",15.861],["2026-04-13",19.712],["2026-04-20",21.63],["2026-04-27",15.194],["2026-05-04",27.497],["2026-05-11",45.63],["2026-05-18",32.812],["2026-05-25",32.928],["2026-06-01",29.94],["2026-06-08",38.464],["2026-06-15",38.132],["2026-06-22",55.125],["2026-06-29",42.762],["2026-07-06",45.009],["2026-07-13",48.57],["2026-07-20",38.127],["2026-07-27",62.715],["2026-08-03",42.184],["2026-08-10",32.155],["2026-08-17",30.726],["2026-08-24",25.6],["2026-08-31",20.733],["2026-09-07",25.038],["2026-09-14",20.555],["2026-09-21",13.51],["2026-09-28",17.154],["2026-10-05",10.844],["2026-10-12",27.354],["2026-10-19",25.414],["2026-10-26",27.491],["2026-11-02",26.631],["2026-11-09",23.879],["2026-11-16",22.212],["2026-11-23",26.753],["2026-11-30",23.987],["2026-12-07",17.57],["2026-12-14",16.664],["2026-12-21",11.829],["2026-12-28",2.585]],"tranco":34958,"app":null,"rank":9,"total":1000,"catRank":5,"catTotal":96,"subRank":1,"subTotal":7,"scope":"반도체/전자부품","scopeTotal":7,"peers":[{"rank":1,"name":"SK하이닉스","slug":"skhynix-com","value":18.089,"change":-15.4,"series":[22.954,22.675,21.631,21.999,2.96,1.991,21.386,18.78,18.796,17.167,2.747,1.792,2.11,18.089]},{"rank":2,"name":"엔비디아","slug":"nvidia-com","value":0.958,"change":-31.5,"series":[2.365,3.324,2.705,3.304,1.498,0.571,1.398,1.987,1.924,1.58,0.814,0.399,0.359,0.958]},{"rank":3,"name":"마이크론","slug":"micron-com","value":0.278,"change":-42.8,"series":[1.021,0.889,1.286,3.275,0.752,0.124,0.486,0.745,0.634,0.528,0.255,0.062,0.044,0.278]},{"rank":4,"name":"ASML","slug":"asml-com","value":0.089,"change":21.9,"series":[0.099,0.086,0.095,0.105,0.084,0.064,0.073,0.082,0.097,0.087,0.064,0.067,0.074,0.089]},{"rank":5,"name":"AMD","slug":"amd-com","value":0.066,"change":-24.1,"series":[0.122,0.133,0.146,0.149,0.088,0.046,0.087,0.107,0.102,0.09,0.061,0.041,0.043,0.066]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

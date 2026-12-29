@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>호갱노노 검색 순위 · 사이트 검색 랭킹</title>
-<meta name="description" content="호갱노노의 검색 순위: 전체 108위, 생활 7위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
+<meta name="description" content="호갱노노의 검색 순위: 전체 180위, 생활 16위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,14 @@ td svg{display:block;margin-left:auto}
 dl{margin:0;padding:4px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
 .more{display:block;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14px}
+.tw{overflow-x:auto}
 .sitefoot{padding:28px clamp(16px,3vw,40px) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;background:var(--surface)}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
 .sitefoot a{color:var(--ink);text-decoration:none;font-size:14px}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
+@media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -118,7 +120,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
-const P = {"name":"호갱노노","domain":"hogangnono.com","category":"생활","sub":"부동산","value":1.011,"change":-2.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.121,1.075,1.05,0.981,0.635,0.591,1.038,1.018,0.973,0.85,0.516,0.572,0.599,1.011],"weekly":[["2025-12-29",1.152],["2026-01-05",1.324],["2026-01-12",1.381],["2026-01-19",1.424],["2026-01-26",1.477],["2026-02-02",1.438],["2026-02-09",1.3],["2026-02-16",1.114],["2026-02-23",1.344],["2026-03-02",1.191],["2026-03-09",1.327],["2026-03-16",1.367],["2026-03-23",1.233],["2026-03-30",1.204],["2026-04-06",1.227],["2026-04-13",1.226],["2026-04-20",1.218],["2026-04-27",1.101],["2026-05-04",1.112],["2026-05-11",1.208],["2026-05-18",1.167],["2026-05-25",1.145],["2026-06-01",1.137],["2026-06-08",1.252],["2026-06-15",1.31],["2026-06-22",1.287],["2026-06-29",1.362],["2026-07-06",1.323],["2026-07-13",1.206],["2026-07-20",1.286],["2026-07-27",1.184],["2026-08-03",1.212],["2026-08-10",1.254],["2026-08-17",1.232],["2026-08-24",1.294],["2026-08-31",1.29],["2026-09-07",1.275],["2026-09-14",1.255],["2026-09-21",0.959],["2026-09-28",1.158],["2026-10-05",1.05],["2026-10-12",1.19],["2026-10-19",1.166],["2026-10-26",1.159],["2026-11-02",1.097],["2026-11-09",1.111],["2026-11-16",1.053],["2026-11-23",1.02],["2026-11-30",1.088],["2026-12-07",1.013],["2026-12-14",0.943],["2026-12-21",0.795],["2026-12-28",0.144]],"tranco":117135,"app":null,"rank":108,"total":212,"catRank":7,"catTotal":14,"subRank":1,"subTotal":3,"scope":"부동산","scopeTotal":3,"peers":[{"rank":1,"name":"호갱노노","slug":"hogangnono-com","value":1.011,"change":-2.6,"series":[1.121,1.075,1.05,0.981,0.635,0.591,1.038,1.018,0.973,0.85,0.516,0.572,0.599,1.011]},{"rank":2,"name":"직방","slug":"zigbang-com","value":0.72,"change":2.4,"series":[0.696,0.685,0.667,0.629,0.429,0.405,0.703,0.685,0.657,0.552,0.346,0.406,0.401,0.72]},{"rank":3,"name":"다방","slug":"dabangapp-com","value":0.431,"change":2.4,"series":[0.433,0.42,0.418,0.373,0.247,0.241,0.421,0.427,0.386,0.329,0.212,0.238,0.247,0.431]}]};
+const P = {"name":"호갱노노","domain":"hogangnono.com","category":"생활","sub":"부동산","value":1.011,"change":-2.6,"dates":["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"],"series":[1.121,1.075,1.05,0.981,0.635,0.591,1.038,1.018,0.973,0.85,0.516,0.572,0.599,1.011],"weekly":[["2025-12-29",1.152],["2026-01-05",1.324],["2026-01-12",1.381],["2026-01-19",1.424],["2026-01-26",1.477],["2026-02-02",1.438],["2026-02-09",1.3],["2026-02-16",1.114],["2026-02-23",1.344],["2026-03-02",1.191],["2026-03-09",1.327],["2026-03-16",1.367],["2026-03-23",1.233],["2026-03-30",1.204],["2026-04-06",1.227],["2026-04-13",1.226],["2026-04-20",1.218],["2026-04-27",1.101],["2026-05-04",1.112],["2026-05-11",1.208],["2026-05-18",1.167],["2026-05-25",1.145],["2026-06-01",1.137],["2026-06-08",1.252],["2026-06-15",1.31],["2026-06-22",1.287],["2026-06-29",1.362],["2026-07-06",1.323],["2026-07-13",1.206],["2026-07-20",1.286],["2026-07-27",1.184],["2026-08-03",1.212],["2026-08-10",1.254],["2026-08-17",1.232],["2026-08-24",1.294],["2026-08-31",1.29],["2026-09-07",1.275],["2026-09-14",1.255],["2026-09-21",0.959],["2026-09-28",1.158],["2026-10-05",1.05],["2026-10-12",1.19],["2026-10-19",1.166],["2026-10-26",1.159],["2026-11-02",1.097],["2026-11-09",1.111],["2026-11-16",1.053],["2026-11-23",1.02],["2026-11-30",1.088],["2026-12-07",1.013],["2026-12-14",0.943],["2026-12-21",0.795],["2026-12-28",0.144]],"tranco":117135,"app":null,"rank":180,"total":1000,"catRank":16,"catTotal":82,"subRank":1,"subTotal":8,"scope":"부동산","scopeTotal":8,"peers":[{"rank":1,"name":"호갱노노","slug":"hogangnono-com","value":1.011,"change":-2.6,"series":[1.121,1.075,1.05,0.981,0.635,0.591,1.038,1.018,0.973,0.85,0.516,0.572,0.599,1.011]},{"rank":2,"name":"직방","slug":"zigbang-com","value":0.72,"change":2.4,"series":[0.696,0.685,0.667,0.629,0.429,0.405,0.703,0.685,0.657,0.552,0.346,0.406,0.401,0.72]},{"rank":3,"name":"다방","slug":"dabangapp-com","value":0.431,"change":2.4,"series":[0.433,0.42,0.418,0.373,0.247,0.241,0.421,0.427,0.386,0.329,0.212,0.238,0.247,0.431]},{"rank":4,"name":"아실","slug":"asil-kr","value":0.368,"change":5.7,"series":[0.402,0.375,0.375,0.339,0.221,0.203,0.348,0.366,0.355,0.309,0.198,0.204,0.208,0.368]},{"rank":5,"name":"디스코","slug":"disco-re","value":0.082,"change":-3.5,"series":[0.093,0.095,0.089,0.082,0.045,0.043,0.085,0.085,0.084,0.073,0.043,0.048,0.037,0.082]}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);

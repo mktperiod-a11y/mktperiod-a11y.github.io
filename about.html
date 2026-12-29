@@ -107,6 +107,26 @@ section{padding:clamp(56px,8vw,112px) clamp(16px,3vw,40px)}
 
 footer{padding:28px clamp(16px,3vw,40px);border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
 
+.find{display:flex;gap:8px;width:min(560px,100%)}
+.find input{flex:1;min-width:0;height:50px;padding:0 20px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);font:inherit}
+.find button{height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--accent);color:var(--surface);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.band .find input{border-color:transparent}
+.band .find button{background:var(--surface);color:var(--accent)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding:12px 0}
+.ticker .run{display:flex;gap:36px;width:max-content;animation:slide 40s linear infinite}
+.ticker:hover .run{animation-play-state:paused}
+.ticker span{white-space:nowrap;font-size:14px;color:var(--muted)}
+.ticker b{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .run{animation:none}}
+.tree{position:relative;width:100%;aspect-ratio:16/7;min-height:260px}
+.tile{position:absolute;padding:3px}
+.tile div{height:100%;border-radius:10px;background:var(--accent);color:#fff;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:13px;line-height:1.3}
+.tile b{font-size:15px;white-space:nowrap}
+.tile small{opacity:.9;white-space:nowrap}
+.js .tile{opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .5s ease;transition-delay:var(--d,0ms)}
+.js .in .tile{opacity:1;transform:none}
+.treecap{font-size:13px;color:var(--muted)}
 /* 스크롤 동작: 스크립트가 켜지고 움직임을 허용한 경우에만 숨겼다가 띄운다. 그렇지 않으면 처음부터 다 보인다. */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
@@ -135,13 +155,25 @@ footer{padding:28px clamp(16px,3vw,40px);border-top:1px solid var(--line);color:
       <span class="eyebrow reveal">서비스 소개</span>
       <h1 class="reveal" style="--d:80ms">어떤 사이트가 지금 많이 검색되는지,<br>분야별 순위로 보여 드립니다.</h1>
       <p class="lead reveal" style="--d:160ms">사이트와 브랜드의 이름이 얼마나 검색되는지를 매일의 추이로 모아, 분야 안에서의 위치와 변화를 한 화면에 정리합니다.</p>
-      <div class="actions reveal" style="--d:240ms"><a class="btn" href="./">랭킹 보기</a><a class="btn ghost" href="#measure">무엇을 재나요</a></div>
+      <form class="find reveal" style="--d:240ms" action="./" method="get" role="search">
+        <input name="q" type="search" placeholder="사이트 이름을 넣어 순위를 찾아보세요" aria-label="사이트 이름 검색" autocomplete="off"><button>순위 찾기</button></form>
+      <div class="actions reveal" style="--d:300ms"><a class="btn ghost" href="./">전체 랭킹 보기</a><a class="btn ghost" href="#measure">무엇을 재나요</a></div>
       <div class="stats">
         <div class="stat reveal" style="--d:120ms"><div class="v num" data-count="sites">0</div><div class="k">순위를 매기는 사이트·브랜드</div></div>
         <div class="stat reveal" style="--d:200ms"><div class="v num" data-count="cats">0</div><div class="k">분야</div></div>
         <div class="stat reveal" style="--d:280ms"><div class="v num" data-count="days">0</div><div class="k">일 단위로 보는 추이 (일)</div></div>
         <div class="stat reveal" style="--d:360ms"><div class="v num" id="basis">-</div><div class="k">현재 화면의 기준일</div></div>
       </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="현재 상위 사이트"><div class="run" id="ticker"></div></div>
+
+  <section>
+    <div class="inner">
+      <div><span class="eyebrow reveal">분야별 규모</span><h2 class="reveal" style="--d:80ms">어느 분야가 가장 많이 검색될까요</h2></div>
+      <div class="reveal"><div class="tree" id="tree"></div></div>
+      <p class="treecap reveal">칸의 넓이는 분야에 속한 사이트들의 검색 지수 합계입니다. 칸 안의 비율은 분야 지수의 전일 대비 변화입니다.<span id="treeSmall"></span></p>
     </div>
   </section>
 
@@ -226,17 +258,19 @@ footer{padding:28px clamp(16px,3vw,40px);border-top:1px solid var(--line);color:
     </div>
   </section>
 
-  <section>
+  <section class="band">
     <div class="inner center">
-      <h2 class="reveal">지금 순위를 확인해 보세요.</h2>
-      <div class="reveal" style="--d:100ms"><a class="btn" href="./">랭킹 보기</a></div>
+      <h2 class="reveal">궁금한 사이트의 순위를 찾아보세요.</h2>
+      <form class="find reveal" style="--d:100ms" action="./" method="get" role="search">
+        <input name="q" type="search" placeholder="사이트 이름" aria-label="사이트 이름 검색" autocomplete="off"><button>순위 찾기</button></form>
+      <p class="lead reveal" style="--d:160ms">가입 없이 바로 볼 수 있습니다.</p>
     </div>
   </section>
 </main>
 <footer>검색 지수는 실제 검색 건수가 아닌 상대값입니다. 자세한 내용은 랭킹 화면의 집계 방법을 참고해 주세요.</footer>
 
 <script>
-const INFO = {"sites":186,"cats":12,"days":14,"date":"2026-12-27","catName":"엔터테인먼트/예술","series":[6.684,6.767,7.233,6.867,6.843,6.397,6.127,6.563,6.548,6.676,6.764,6.385,6.116,5.941],"top":[{"name":"유튜브","value":80.481},{"name":"구글","value":38.713},{"name":"에펨코리아","value":35.6},{"name":"챗GPT","value":33.816},{"name":"쿠팡","value":22.431}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};
+const INFO = {"sites":186,"cats":12,"days":14,"date":"2026-12-27","catName":"엔터테인먼트/예술","series":[6.684,6.767,7.233,6.867,6.843,6.397,6.127,6.563,6.548,6.676,6.764,6.385,6.116,5.941],"top":[{"name":"유튜브","category":"엔터테인먼트/예술","value":80.481,"change":-1.6,"series":[95.816,95.788,97.191,95.482,94.257,82.891,81.056,93.442,94.296,95.922,92.648,81.307,81.772,80.481]},{"name":"구글","category":"IT/테크","value":38.713,"change":4.1,"series":[43.112,41.858,42.461,41.2,40.31,38.144,38.675,41.374,40.405,40.022,38.245,35.523,37.182,38.713]},{"name":"에펨코리아","category":"커뮤니티/SNS","value":35.6,"change":3.0,"series":[40.379,39.072,38.516,37.12,36.87,33.171,34.651,38.777,39.711,42.349,38.443,33.357,34.572,35.6]},{"name":"챗GPT","category":"IT/테크","value":33.816,"change":5.4,"series":[58.219,57.481,56.681,55.276,51.693,33.41,35.587,56.293,56.164,54.425,49.582,31.045,32.093,33.816]},{"name":"쿠팡","category":"쇼핑","value":22.431,"change":1.1,"series":[34.896,34.693,34.817,33.991,31.044,22.492,23.683,37.025,36.238,34.734,29.888,21.512,22.177,22.431]}],"ticker":["유튜브","구글","에펨코리아","챗GPT","쿠팡","나무위키","제미나이","다음","디시인사이드","인스타그램","더쿠","네이버웹툰","유니클로","다이소"],"categories":[{"name":"엔터테인먼트/예술","total":118.82,"change":-2.9},{"name":"IT/테크","total":129.276,"change":3.9},{"name":"커뮤니티/SNS","total":69.479,"change":1.8},{"name":"쇼핑","total":77.662,"change":6.6},{"name":"여행","total":22.064,"change":-0.9},{"name":"교육/학문","total":7.116,"change":9.6},{"name":"경제","total":23.391,"change":8.3},{"name":"사회/공공","total":13.342,"change":14.5},{"name":"생활","total":11.956,"change":-1.6},{"name":"게임","total":7.634,"change":-6.1},{"name":"스포츠/레저","total":2.838,"change":2.4},{"name":"건강","total":1.59,"change":2.7}],"movers":[{"name":"이마트","change":65.7},{"name":"기상청","change":45.8},{"name":"롯데시네마","change":-25.1},{"name":"CGV","change":-25.2}],"trends":[{"title":"투수","traffic":500},{"title":"schd","traffic":100},{"title":"가스 터빈","traffic":500},{"title":"김은지","traffic":200},{"title":"육군","traffic":500}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3);
@@ -247,6 +281,25 @@ const max = INFO.top[0].value;
 $('barMock').innerHTML = INFO.top.map((s, i) => `<div class="bar-row"><span class="name">${i + 1}. ${esc(s.name)}</span>
   <span class="track"><i style="--w:${(s.value / max * 100).toFixed(1)}%;--d:${i * 120}ms"></i></span><span class="val num">${fmt(s.value)}</span></div>`).join('');
 $('trendMock').innerHTML = INFO.trends.map(t => `<div><span>${esc(t.title)}</span><span class="num">+ ${t.traffic.toLocaleString('ko-KR')}</span></div>`).join('');
+$('ticker').innerHTML = [0, 1].map(() => INFO.ticker.map((n, i) => `<span><b>${i + 1}</b>${esc(n)}</span>`).join('')).join('');
+(function tree() {
+  // 큰 분야부터 남은 직사각형의 긴 변을 따라 잘라 나가는 단순한 배치
+  const items = INFO.categories.slice().sort((a, b) => b.total - a.total), out = [];
+  (function split(list, x, y, w, h) {
+    if (list.length === 1) { out.push({ c: list[0], x, y, w, h }); return; }
+    const sum = list.reduce((t, c) => t + c.total, 0); let acc = 0, k = 0;
+    while (k < list.length - 1 && acc + list[k].total <= sum / 2) acc += list[k++].total;
+    if (k === 0) { acc = list[0].total; k = 1; }
+    const f = acc / sum;
+    if (w * 16 >= h * 7) { split(list.slice(0, k), x, y, w * f, h); split(list.slice(k), x + w * f, y, w * (1 - f), h); }
+    else { split(list.slice(0, k), x, y, w, h * f); split(list.slice(k), x, y + h * f, w, h * (1 - f)); }
+  })(items, 0, 0, 100, 100);
+  const pct = v => v == null ? '' : `${v > 0 ? '↑' : v < 0 ? '↓' : ''} ${Math.abs(v).toFixed(1)}%`;
+  $('tree').innerHTML = out.map((t, i) => `<div class="tile" style="left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%;--d:${i * 60}ms" title="${esc(t.c.name)} · 합계 ${fmt(t.c.total)}">
+    <div style="opacity:${(1 - i * 0.045).toFixed(2)}">${t.w > 9 && t.h > 18 ? `<b>${esc(t.c.name)}</b><small class="num">${fmt(t.c.total)} · ${pct(t.c.change)}</small>` : ''}</div></div>`).join('');
+  const small = out.filter(t => !(t.w > 9 && t.h > 18)).map(t => `${t.c.name} ${fmt(t.c.total)}`);
+  if (small.length) $('treeSmall').textContent = ' 작은 칸: ' + small.join(', ') + '.';
+})();
 (function line() {
   const W = 560, H = 230, L = 8, R = 46, T = 10, B = 26, s = INFO.series, cur = s.slice(-7), prev = s.slice(-14, -7), n = cur.length;
   const all = cur.concat(prev), hi = Math.max(...all) * 1.04, lo = Math.min(...all) * 0.96;

@@ -32,7 +32,17 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;white-space:nowrap}
 .brand svg{flex:none}
 .scope{color:var(--muted);font-size:13px;padding-left:16px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.topbar .about{margin-left:auto;color:var(--accent);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
+.search{margin-left:auto;flex:0 1 320px;min-width:120px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit}
+.rank tbody tr.site-row{cursor:pointer}
+.detail td{background:var(--bg);padding:16px 18px}
+.detail .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:center}
+.detail dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}
+.detail text{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.empty{padding:28px 18px;color:var(--muted);text-align:center}
+@media (max-width:760px){.detail .grid{grid-template-columns:minmax(0,1fr)}}
+.topbar .about{color:var(--accent);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
 .topbar .basis{color:var(--muted);font-size:13px;white-space:nowrap}
 
 .shell{display:grid;grid-template-columns:56px minmax(0,1fr)}
@@ -101,6 +111,7 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
 .rank svg{display:block;margin-left:auto}
 .more{display:block;width:100%;padding:12px;background:none;border:0;color:var(--accent);font-weight:500;cursor:pointer}
 .more:hover{background:var(--bg)}
+.more[hidden]{display:none}
 
 .method{padding:18px}
 .method dl{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;max-width:96ch}
@@ -108,6 +119,7 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
 
 @media (max-width:1000px){.row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
+  .topbar .about{display:none}
   .shell{grid-template-columns:minmax(0,1fr)}.rail{display:none}.scope{display:none}
   .method dl{grid-template-columns:minmax(0,1fr);gap:2px}.method dd{margin-bottom:8px}
 }
@@ -120,6 +132,7 @@ table.rank{width:100%;border-collapse:collapse;min-width:760px}
     사이트 검색 랭킹
   </div>
   <div class="scope" id="scope"></div>
+  <input class="search" id="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off">
   <a class="about" href="about.html">서비스 소개</a>
   <div class="basis" id="basis"></div>
 </header>
@@ -186,7 +199,7 @@ const chg = c => c == null ? '<span class="flat">-</span>'
   : `<span class="${c > 0 ? 'up' : c < 0 ? 'down' : 'flat'}">${c > 0 ? '↑' : c < 0 ? '↓' : ''} ${Math.abs(c).toFixed(1)}%</span>`;
 const md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
 const rk = n => n ? n.toLocaleString('ko-KR') + '위' : '<span class="flat">-</span>';
-let cat = DATA.categories[0].name, tab = '전체', shown = 30;
+let cat = DATA.categories[0].name, tab = '전체', shown = 30, query = new URLSearchParams(location.search).get('q') || '', open = null;
 
 function spark(series, w, h) {
   const max = Math.max(...series), min = Math.min(...series), span = max - min || 1;
@@ -218,6 +231,18 @@ function chart(series, dates) {
   </svg>`;
 }
 
+function bigChart(series, dates) {
+  const W = 640, H = 170, L = 8, R = 46, T = 10, B = 24, n = series.length;
+  const max = Math.max(...series), min = Math.min(...series), pad = (max - min) * 0.15 || max * 0.1 || 1, lo = Math.max(0, min - pad), hi = max + pad;
+  const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const pts = series.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="14일 검색 지수">
+    ${[lo, (lo + hi) / 2, hi].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${fmt(t)}</text>`).join('')}
+    <polygon fill="var(--accent-soft)" points="${x(0)},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}"/>
+    <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
+    ${dates.map((d, i) => i % 3 === (n - 1) % 3 ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${md(d)}</text>` : '').join('')}</svg>`;
+}
+
 function render() {
   const last = DATA.dates[DATA.dates.length - 1];
   $('basis').textContent = `${last} 기준`;
@@ -240,12 +265,21 @@ function render() {
 
   const names = ['전체', ...DATA.categories.map(c => c.name)];
   $('tabs').innerHTML = names.map(n => `<button class="tab" aria-pressed="${n === tab}" data-tab="${esc(n)}">${esc(n)}</button>`).join('');
-  const list = DATA.sites.filter(s => tab === '전체' || s.category === tab);
+  const q = query.trim().toLowerCase();
+  const list = DATA.sites.filter(s => (tab === '전체' || s.category === tab) && (!q || s.name.toLowerCase().includes(q)));
   $('rankCount').textContent = `${list.length}곳`;
-  $('rows').innerHTML = list.slice(0, shown).map((s, i) => `<tr><td class="pos num">${i + 1}</td>
+  const overall = n => DATA.sites.findIndex(x => x.name === n) + 1;
+  const inCat = s => DATA.sites.filter(x => x.category === s.category).findIndex(x => x.name === s.name) + 1;
+  $('rows').innerHTML = list.length ? list.slice(0, shown).map(s => `<tr class="site-row" data-site="${esc(s.name)}" tabindex="0" aria-expanded="${open === s.name}">
+    <td class="pos num">${overall(s.name)}</td>
     <td><span class="site">${esc(s.name)}</span> <span class="cat">${esc(s.category)} · ${esc(s.sub)}</span></td>
     <td class="r num">${fmt(s.value)}</td><td class="r num">${chg(s.change)}</td><td class="r">${spark(s.series, 110, 26)}</td>
-    <td class="r num ref">${rk(s.tranco)}</td><td class="r num ref">${rk(s.app)}</td></tr>`).join('');
+    <td class="r num ref">${rk(s.tranco)}</td><td class="r num ref">${rk(s.app)}</td></tr>` + (open === s.name ? `<tr class="detail"><td colspan="7"><div class="grid">
+      <div>${bigChart(s.series, DATA.dates)}</div>
+      <dl><dt>전체 순위</dt><dd class="num">${overall(s.name)}위</dd><dt>${esc(s.category)} 안에서</dt><dd class="num">${inCat(s)}위</dd>
+      <dt>검색 지수</dt><dd class="num">${fmt(s.value)}</dd><dt>14일 최고 · 최저</dt><dd class="num">${fmt(Math.max(...s.series))} · ${fmt(Math.min(...s.series))}</dd>
+      <dt>접속 순위(세계)</dt><dd class="num">${rk(s.tranco)}</dd><dt>앱 차트(한국)</dt><dd class="num">${rk(s.app)}</dd></dl></div></td></tr>` : '')).join('')
+    : `<tr><td colspan="7" class="empty">"${esc(query)}"에 해당하는 사이트가 없습니다. 이름의 일부만 넣어 보세요.</td></tr>`;
   $('more').hidden = list.length <= shown;
   $('more').textContent = `${Math.min(30, list.length - shown)}곳 더 보기`;
 }
@@ -254,10 +288,15 @@ document.addEventListener('click', e => {
   if (c) { cat = c.dataset.cat; render(); }
   if (t) { tab = t.dataset.tab; shown = 30; render(); }
   if (e.target.id === 'more') { shown += 30; render(); }
+  const row = e.target.closest('.site-row');
+  if (row) { open = open === row.dataset.site ? null : row.dataset.site; render(); }
   if (e.target.id === 'chartLink') { tab = cat; shown = 30; render(); }
   const nav = e.target.closest('.rail a');
   if (nav) document.querySelectorAll('.rail a').forEach(a => a.setAttribute('aria-current', a === nav));
 });
+$('q').value = query;
+$('q').addEventListener('input', e => { query = e.target.value; shown = 30; open = null; render(); e.target.focus(); });
+document.addEventListener('keydown', e => { const row = e.target.closest && e.target.closest('.site-row'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open = open === row.dataset.site ? null : row.dataset.site; render(); } });
 addEventListener('resize', () => { $('chart').innerHTML = chart(DATA.categories.find(c => c.name === cat).series, DATA.dates); });
 render();
 </script>

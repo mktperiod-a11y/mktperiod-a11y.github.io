@@ -81,6 +81,23 @@ h2{font-size:18px;font-weight:700;margin:0}
 .tip[hidden]{display:none}
 .tip .t{font-weight:700}
 .tip .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 2px 10px}
+.sec-head h2{font-size:20px}
+.sec-head a{font-size:14px;font-weight:500;text-decoration:none}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-width:0}
+.cat-card header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 16px 8px;font-size:13px}
+.cat-card header a{color:inherit;text-decoration:none}
+.cat-card h3{margin:0;font-size:16px;font-weight:700}
+.cat-card ol{list-style:none;margin:0;padding:0 6px;flex:1}
+.cat-card li a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px}
+.cat-card li a:hover{background:var(--bg)}
+.cat-card li:first-child .nm{font-weight:600}
+.cat-card .no{color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.cat-card li:first-child .no{color:var(--accent);font-weight:700}
+.cat-card .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-card li .num{font-size:12px}
+.cat-card .all{padding:10px 16px 12px;font-size:13px;font-weight:500;text-decoration:none;border-top:1px solid var(--line);margin-top:6px}
 /* 배치 */
 .board{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
 .explore .board{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
@@ -138,9 +155,10 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 .sitefoot a:hover{text-decoration:underline}
 .sitefoot p{margin:0}
 
-@media (max-width:1100px){.board,.explore .board{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.board,.explore .board{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}.top5 a:first-child{grid-column:1/-1}.detail .grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
+  .cats{grid-template-columns:minmax(0,1fr)}
   .topbar{flex-wrap:wrap;padding-top:8px;row-gap:0}.menu{order:9;flex:1 0 100%;height:40px}.menu a{padding:0 10px}.basis{display:none}
   .tree,.explore .tree{aspect-ratio:1/1}.method dl{grid-template-columns:minmax(0,1fr);gap:2px}.method dd{margin-bottom:8px}
 }
@@ -166,24 +184,14 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
     <div class="tabs sub" id="subtabs" role="group" aria-label="세부 분류"></div>
     <div class="table-wrap"><table class="rank"><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="rows"></tbody></table></div>
     <button class="more" id="more"></button>
-    <p class="hint">사이트를 누르면 14일 추이와 참고 지표가 펼쳐집니다.</p>
-  </section>
-  <section class="card method" id="method" aria-labelledby="methodTitle">
-    <h2 id="methodTitle">집계 방법</h2>
-    <dl>
-      <dt>순위 기준</dt><dd>검색 지수 하나로만 순위를 매깁니다. 사이트 이름과 그 다른 표기(영문명, 줄임말)의 네이버 검색 추이를 합친 값입니다.</dd>
-      <dt>검색 지수</dt><dd>기준 검색어(유튜브)의 최근 30일 최댓값을 100으로 둔 상대값입니다. 실제 검색 건수가 아닙니다. 출처는 네이버 데이터랩 검색어 트렌드입니다.</dd>
-      <dt>변화율</dt><dd>지난주 같은 요일과 비교한 값입니다.</dd>
-      <dt>참고 지표</dt><dd>접속 순위(Tranco, 전 세계 도메인 기준)와 앱 차트(앱스토어 한국 무료 인기 100위)는 순위 계산에 넣지 않고 참고로만 보여 줍니다. 측정되지 않은 곳은 빈칸으로 둡니다.</dd>
-      <dt>재지 못하는 것</dt><dd>실제 방문자 수와 앱 이용량은 재지 않습니다. 주소로 바로 들어가거나 앱으로만 쓰는 서비스는 실제보다 낮게 나올 수 있습니다.</dd>
-    </dl>
+    <p class="hint">사이트를 누르면 14일 추이와 참고 지표가 펼쳐집니다. 순위를 매기는 기준은 <a href="method.html">집계 방법</a>에서 볼 수 있습니다.</p>
   </section>
 
 
 </main>
 <div class="tip" id="tip" hidden></div>
 <footer class="sitefoot">
-  <nav aria-label="안내"><a href="notice.html">공지사항</a><a href="terms.html">이용약관</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="support.html">자주 묻는 질문</a><a href="contact.html">문의하기</a><a href="request.html">사이트 등록·수정 요청</a></nav>
+  <nav aria-label="안내"><a href="notice.html">공지사항</a><a href="method.html">집계 방법</a><a href="terms.html">이용약관</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="support.html">자주 묻는 질문</a><a href="contact.html">문의하기</a><a href="request.html">사이트 등록·수정 요청</a></nav>
   <p>검색 지수는 실제 검색 건수가 아닌 상대값입니다.</p>
 </footer>
 <script>
@@ -286,13 +294,14 @@ const goRow = e => { const r = e.target.closest('tr.go[data-href]'); if (r && !e
 
 const SCREENS = {
   home() {
-    $('lead').innerHTML = `국내 주요 사이트 <b>${DATA.sites.length}곳</b>의 이름이 네이버에서 얼마나 검색되는지를 <b>${CATS.length}개 분야</b>로 나눠 순위로 보여 줍니다. ${md(last)} 기준입니다.`;
+    $('lead').innerHTML = `국내 주요 사이트 <b>${DATA.sites.length.toLocaleString("ko-KR")}곳</b>의 이름이 네이버에서 얼마나 검색되는지를 <b>${CATS.length}개 분야</b>로 나눠 순위로 보여 줍니다. ${md(last)} 기준입니다.`;
     $('top5').innerHTML = DATA.sites.slice(0, 5).map((s, i) => `<a href="s/${s.slug}.html"><span class="no">${i + 1}위</span><span class="nm">${esc(s.name)}</span><span class="ct">${esc(s.category)}</span><span class="ch num">지난주보다 ${chg(s.change)}</span></a>`).join('');
-    const tree = () => drawTree(CATS, null, n => ({ href: 'explore.html?c=' + encodeURIComponent(n.name) }));
-    tree(); addEventListener('resize', tree);
-    $('rankCount').textContent = `전체 ${DATA.sites.length}곳 중`;
+    $('cats').innerHTML = CATS.map(c => `<article class="cat-card"><header><a href="ranking.html?c=${encodeURIComponent(c.name)}"><h3>${esc(c.name)}</h3></a><span class="num">${chg(c.change)}</span></header>
+      <ol>${c.sites.slice(0, 5).map((x, i) => `<li><a href="s/${x.slug}.html"><span class="no">${i + 1}</span><span class="nm">${esc(x.name)}</span><span class="num">${chg(x.change)}</span></a></li>`).join('')}</ol>
+      <a class="all" href="ranking.html?c=${encodeURIComponent(c.name)}">${c.sites.length}곳 모두 보기 →</a></article>`).join('');
+    $('rankCount').textContent = `전체 ${DATA.sites.length.toLocaleString("ko-KR")}곳 중`;
     $('rows').innerHTML = DATA.sites.slice(0, 10).map((s, i) => siteRow(s, i + 1).replace('data-site=', `data-href="s/${s.slug}.html" data-site=`)).join('');
-    $('allLink').textContent = `전체 ${DATA.sites.length}곳 랭킹 보기 →`;
+    $('allLink').textContent = `전체 ${DATA.sites.length.toLocaleString("ko-KR")}곳 랭킹 보기 →`;
     const movers = DATA.sites.filter(s => s.change != null && s.value >= 0.5).sort((a, b) => b.change - a.change).slice(0, 8);
     $('moverList').innerHTML = movers.map((s, i) => `<li><a href="s/${s.slug}.html"><span class="no">${i + 1}</span><span class="nm">${esc(s.name)}<span class="sub2">${esc(s.category)}</span></span><span class="v">${fmt(s.value)}</span><span class="num">${chg(s.change)}</span></a></li>`).join('');
     $('liveSub').textContent = DATA.trendDate ? `구글 · ${md(DATA.trendDate)} 수집` : '수집된 검색어가 없습니다';
@@ -304,7 +313,7 @@ const SCREENS = {
     let cat = params.get('c') || '', sub = params.get('s') || '', query = params.get('q') || '', shown = 30, open = null;
     if (!CATS.some(c => c.name === cat)) cat = '';
     $('q').value = query;
-    $('lead').innerHTML = `사이트 <b>${DATA.sites.length}곳</b>의 검색 지수 순위입니다. 분야와 세부 분류로 좁혀 볼 수 있습니다.`;
+    $('lead').innerHTML = `사이트 <b>${DATA.sites.length.toLocaleString("ko-KR")}곳</b>의 검색 지수 순위입니다. 분야와 세부 분류로 좁혀 볼 수 있습니다.`;
     const render = () => {
       const subs = cat ? groupBy(DATA.sites.filter(s => s.category === cat), 'sub') : [];
       if (!subs.some(x => x.name === sub)) sub = '';

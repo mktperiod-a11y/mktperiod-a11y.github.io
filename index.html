@@ -476,11 +476,12 @@ const params = new URLSearchParams(location.search);
 const overall = n => DATA.sites.findIndex(x => x.name === n) + 1;
 const last = DATA.dates[DATA.dates.length - 1];
 
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ['up', 'down', 'muted'].map(c => `<linearGradient id="sp-${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--${c})" stop-opacity=".26"/><stop offset="1" stop-color="var(--${c})" stop-opacity="0"/></linearGradient>`).join('') + '</defs></svg>');
 function spark(series, w, h, plain) {
   const max = Math.max(...series), min = Math.min(...series), span = max - min || 1;
   const pts = series.map((v, i) => `${(i / (series.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (v - min) / span * (h - 6)).toFixed(1)}`).join(' ');
   const color = plain ? '--muted' : series[series.length - 1] >= series[series.length - 8] ? '--up' : '--down';
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="var(${color})" stroke-width="1.5" points="${pts}"/></svg>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polygon fill="url(#sp-${color.slice(2)})" points="2,${h} ${pts} ${w - 2},${h}"/><polyline fill="none" stroke="var(${color})" stroke-width="1.5" points="${pts}"/></svg>`;
 }
 // 여러 사이트를 한 묶음으로: 날짜별 합계, 최신값, 지난주 같은 요일 대비
 function agg(name, sites) {

@@ -260,10 +260,11 @@ const rk = n => n ? n.toLocaleString('ko-KR') + '위' : '<span class="flat">-</s
 let hue = 0; for (const ch of P.name) hue = (hue * 31 + ch.codePointAt(0)) % 360;
 let range = '14';
 
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ['up', 'down', 'muted'].map(c => `<linearGradient id="sp-${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--${c})" stop-opacity=".26"/><stop offset="1" stop-color="var(--${c})" stop-opacity="0"/></linearGradient>`).join('') + '</defs></svg>');
 function spark(series, w, h) {
   const max = Math.max(...series), min = Math.min(...series), span = max - min || 1;
   const pts = series.map((v, i) => `${(i / (series.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (v - min) / span * (h - 6)).toFixed(1)}`).join(' ');
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="var(--muted)" stroke-width="1.5" points="${pts}"/></svg>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polygon fill="url(#sp-muted)" points="2,${h} ${pts} ${w - 2},${h}"/><polyline fill="none" stroke="var(--muted)" stroke-width="1.5" points="${pts}"/></svg>`;
 }
 function chart() {
   const rankMode = range === 'cat' || range === 'all', year = range === 'year';

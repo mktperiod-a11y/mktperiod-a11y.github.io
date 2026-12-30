@@ -411,6 +411,38 @@ main > .basis{margin-bottom:-6px}
 .cmp-row{display:flex;align-items:center;gap:12px;margin-top:12px}.cmp-row .cmp-chips{margin-top:0;flex:1}
 .cmp-msg{margin:8px 4px 0;font-size:13px;color:var(--up)}.cmp-msg:empty{display:none}
 .cmp-empty{padding:64px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--muted)}.cmp-empty[hidden]{display:none}.cmp-empty b{font-size:18px;color:var(--ink)}
+.cmp-pick form{align-items:flex-start}
+.cmp-pick textarea{flex:1;min-width:0;min-height:60px;max-height:220px;padding:12px 18px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.cmp-row{align-items:flex-start}.cmp-row .cmp-chips{max-height:132px;overflow:auto}
+.cmp-chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--bg);color:var(--muted)}
+.cmp-chip.on{color:var(--ink)}
+.cmp-chips .cmp-chip button{background:none;padding:7px 4px 7px 12px;font-weight:600;color:inherit}
+.cmp-chips .cmp-chip button + button{padding:7px 12px 7px 4px;color:var(--muted);font-weight:400}
+#cmpLegend:empty{display:none}
+#cmpTableCard .table-wrap{max-height:none}
+
+/* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
+header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}
+header.topbar .menu{margin-left:0;display:flex;gap:4px;align-self:stretch;min-height:56px;overflow-x:auto;scrollbar-width:none}
+header.topbar .menu a{display:flex;align-items:center;padding:0 12px;border-radius:0;box-shadow:none;background:none;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;border-bottom:2px solid transparent}
+header.topbar .menu a:hover{color:var(--ink)}
+header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+header.topbar .find{margin-left:auto;flex:0 1 420px;min-width:150px;display:flex;gap:8px;align-items:center}
+header.topbar .find input{flex:1;min-width:0;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:inherit}
+header.topbar .find input::placeholder{color:var(--muted)}
+header.topbar .find input:focus{outline:0;box-shadow:0 0 0 3px var(--accent-soft)}
+header.topbar .find button{flex:none;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+header.topbar .find button:hover{filter:brightness(1.15)}
+.subnav{position:sticky;top:56px;z-index:19;display:flex;gap:4px;justify-content:center;padding:6px clamp(16px,2vw,28px);background:var(--surface);overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 1px 0 var(--bg)}
+.subnav a{padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+.subnav a.on{background:var(--bg);color:var(--ink)}
+footer.sitefoot{padding:0;text-align:left;border-top:0;background:var(--surface)}
+@media (max-width:900px){
+  header.topbar{flex-wrap:wrap;padding-top:8px;row-gap:0}
+  header.topbar .menu{order:9;flex:1 0 100%;min-height:40px;height:40px}header.topbar .menu a{padding:0 10px}
+  .subnav{position:static;justify-content:flex-start}
+}
+@media (max-width:700px){header.topbar .find button span{display:none}header.topbar .find button{padding:0 12px}}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/ranking.html">
 <meta property="og:type" content="website">
@@ -627,43 +659,52 @@ function wide(series) {
 document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === MODE) a.setAttribute('aria-current', 'page'); });
 const goRow = e => { const r = e.target.closest('tr.go[data-href]'); if (r && !e.target.closest('a')) location.href = r.dataset.href; };
 
-const CMP_COLORS = ['var(--accent)', '#e8590c', '#7048e8', '#2f9e44', '#d6336c', '#1c7ed6', '#f08c00', '#868e96'], CMP_MAX = CMP_COLORS.length;
+const CMP_COLORS = ['var(--accent)', '#e8590c', '#7048e8', '#2f9e44', '#d6336c', '#1c7ed6', '#f08c00', '#868e96'], CMP_MAX = 100, CMP_LINES = CMP_COLORS.length;  // 표는 100곳까지, 그래프 선은 색을 구분할 수 있는 8개까지
 const SCREENS = {
   compare() {
     const bySlug = new Map(DATA.sites.map(x => [x.slug, x]));
     const rankAll = new Map(DATA.sites.map((x, i) => [x.slug, i + 1])), rankCat = new Map(), seen = {};
     DATA.sites.forEach(x => { seen[x.category] = (seen[x.category] || 0) + 1; rankCat.set(x.slug, seen[x.category]); });
     let picked = (new URLSearchParams(location.search).get('s') || '').split(',').map(k => bySlug.get(k)).filter(Boolean).slice(0, CMP_MAX), scale = 'raw';
+    let shown = picked.slice(0, CMP_LINES);  // 그래프에 그릴 사이트
+    const color = x => { const k = shown.indexOf(x); return k < 0 ? 'var(--line)' : CMP_COLORS[k]; };
     if (picked.length === 1) { const peer = DATA.sites.find(x => x !== picked[0] && x.category === picked[0].category && x.sub === picked[0].sub) || DATA.sites.find(x => x !== picked[0] && x.category === picked[0].category); if (peer) picked.push(peer); }
-    if (!picked.length && !location.search) picked = DATA.sites.slice(0, 3);  // 처음 들어오면 상위 3곳을 예시로, 직접 다 지웠으면 빈 화면
-    $('cmpList').innerHTML = DATA.sites.map(x => `<option value="${esc(x.name)}">`).join('');
+    if (!picked.length && !location.search) picked = DATA.sites.slice(0, 3);
+    shown = picked.slice(0, CMP_LINES);  // 처음 들어오면 상위 3곳을 예시로, 직접 다 지웠으면 빈 화면
     const chart = () => {
-      const series = picked.map(x => scale === 'rel' ? x.series.map(v => x.series[0] > 0 ? v / x.series[0] * 100 : 0) : x.series);
+      const series = shown.map(x => scale === 'rel' ? x.series.map(v => x.series[0] > 0 ? v / x.series[0] * 100 : 0) : x.series);
       const all = series.flat(), n = DATA.dates.length, W = Math.max(320, $('cmpChart').clientWidth - 36), H = 320, L = 8, R = 56, T = 14, B = 28;
       const max = Math.max(...all), min = Math.min(...all), pad = (max - min) * 0.1 || 1, lo = Math.max(0, min - pad), hi = max + pad;
       const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
-      const hv = { x: DATA.dates.map((_, i) => +x(i).toFixed(1)), top: T, bottom: H - B, rows: picked.map((p, k) => [p.name, series[k].map(v => scale === 'rel' ? v.toFixed(1) : fmt(v)), series[k].map(v => +y(v).toFixed(1))]) };
+      const hv = { x: DATA.dates.map((_, i) => +x(i).toFixed(1)), top: T, bottom: H - B, rows: shown.map((p, k) => [p.name, series[k].map(v => scale === 'rel' ? v.toFixed(1) : fmt(v)), series[k].map(v => +y(v).toFixed(1))]) };
       return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="선택한 사이트의 검색 지수 추이" data-hv='${JSON.stringify(hv).replace(/'/g, '&#39;')}'>
         ${[0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3).map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${scale === 'rel' ? t.toFixed(0) : fmt(t)}</text>`).join('')}
         ${series.map((s, k) => `<polyline fill="none" stroke="${CMP_COLORS[k]}" stroke-width="2.5" stroke-linejoin="round" points="${s.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/><circle cx="${x(n - 1).toFixed(1)}" cy="${y(s[n - 1]).toFixed(1)}" r="4" fill="${CMP_COLORS[k]}"/>`).join('')}
         ${DATA.dates.map((d, i) => (n - 1 - i) % 2 === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${md(d)}</text>` : '').join('')}</svg>`;
     };
     const draw = () => {
-      $('cmpChips').innerHTML = picked.map((x, k) => `<button type="button" data-drop="${x.slug}" aria-label="${esc(x.name)} 빼기"><i style="background:${CMP_COLORS[k]}"></i>${esc(x.name)}<span>×</span></button>`).join('');
+      shown = shown.filter(x => picked.includes(x));
+      $('cmpChips').innerHTML = picked.map(x => `<span class="cmp-chip${shown.includes(x) ? ' on' : ''}"><button type="button" data-show="${x.slug}" aria-pressed="${shown.includes(x)}" title="그래프에 표시"><i style="background:${color(x)}"></i>${esc(x.name)}</button><button type="button" data-drop="${x.slug}" aria-label="${esc(x.name)} 빼기">×</button></span>`).join('');
       const none = !picked.length; $('cmpEmpty').hidden = !none; $('cmpChartCard').hidden = $('cmpTableCard').hidden = none; $('cmpClear').hidden = none;
       $('cmpCount').textContent = `${picked.length} / ${CMP_MAX}`;
-      if (!none) $('cmpChart').innerHTML = chart();
-      $('cmpRows').innerHTML = picked.map((x, k) => `<tr class="go" data-href="s/${x.slug}.html" tabindex="0"><td><span class="site"><i class="cdot" style="background:${CMP_COLORS[k]}"></i>${avatar(x.name)}<span><b>${esc(x.name)}</b><span class="cat">${esc(x.category)} · ${esc(x.sub)}</span></span></span></td>
+      $('cmpChartCard').hidden = none || !shown.length; if (shown.length) $('cmpChart').innerHTML = chart();
+      $('cmpLegend').textContent = picked.length > shown.length ? `그래프에는 ${shown.length}곳만 그렸습니다. 위 이름을 눌러 바꿀 수 있습니다(최대 ${CMP_LINES}곳).` : '';
+      $('cmpRows').innerHTML = picked.map((x, k) => `<tr class="go" data-href="s/${x.slug}.html" tabindex="0"><td><span class="site"><i class="cdot" style="background:${color(x)}"></i>${avatar(x.name)}<span><b>${esc(x.name)}</b><span class="cat">${esc(x.category)} · ${esc(x.sub)}</span></span></span></td>
         <td class="r num">${rankAll.get(x.slug)}위</td><td class="r num">${rankCat.get(x.slug)}위</td><td class="r num">${fmtv(x.value)}</td><td class="r num">${chg(x.change)}</td><td class="r num">${fmt(Math.max(...x.series))}</td><td class="r num">${fmt(Math.min(...x.series))}</td></tr>`).join('');
       document.querySelectorAll('[data-scale]').forEach(b => b.setAttribute('aria-pressed', b.dataset.scale === scale));
       try { history.replaceState(null, '', 'compare.html?s=' + picked.map(x => x.slug).join(',')); } catch (e) {}
     };
-    $('cmpForm').addEventListener('submit', e => { e.preventDefault(); const q = $('cmpInput').value.trim().toLowerCase(); if (!q) return;
-      const hit = DATA.sites.find(x => x.name.toLowerCase() === q) || DATA.sites.find(x => x.name.toLowerCase().includes(q));
-      if (hit && !picked.includes(hit) && picked.length < CMP_MAX) picked.push(hit);
-      $('cmpMsg').textContent = !hit ? `'${$('cmpInput').value.trim()}'에 맞는 사이트가 없습니다.` : picked.length >= CMP_MAX && !picked.includes(hit) ? `한 번에 ${CMP_MAX}곳까지 비교할 수 있습니다. 하나를 빼고 추가해 주세요.` : ''; $('cmpInput').value = ''; draw(); });
-    document.addEventListener('click', e => { const d = e.target.closest('[data-drop]'), sc = e.target.closest('[data-scale]'), row = e.target.closest('#cmpRows tr');
-      if (e.target.closest('#cmpClear')) { picked = []; $('cmpMsg').textContent = ''; draw(); } else if (d) { picked = picked.filter(x => x.slug !== d.dataset.drop); $('cmpMsg').textContent = ''; draw(); } else if (sc) { scale = sc.dataset.scale; draw(); } else if (row) location.href = row.dataset.href; });
+    const add = () => { const names = $('cmpInput').value.split(/[\n,]+/).map(t => t.trim()).filter(Boolean); if (!names.length) return;
+      const miss = []; let full = false;
+      names.forEach(n => { const q = n.toLowerCase(), hit = DATA.sites.find(x => x.name.toLowerCase() === q) || DATA.sites.find(x => x.name.toLowerCase().includes(q));
+        if (!hit) miss.push(n); else if (!picked.includes(hit)) { if (picked.length >= CMP_MAX) full = true; else { picked.push(hit); if (shown.length < CMP_LINES) shown.push(hit); } } });
+      $('cmpMsg').textContent = [miss.length ? `찾지 못한 이름: ${miss.slice(0, 10).join(', ')}${miss.length > 10 ? ' 외 ' + (miss.length - 10) + '개' : ''}` : '', full ? `한 번에 ${CMP_MAX}곳까지 비교할 수 있습니다.` : ''].filter(Boolean).join(' · ');
+      $('cmpInput').value = ''; draw(); };
+    $('cmpForm').addEventListener('submit', e => { e.preventDefault(); add(); });
+    $('cmpInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); add(); } });
+    document.addEventListener('click', e => { const d = e.target.closest('[data-drop]'), sh = e.target.closest('[data-show]'), sc = e.target.closest('[data-scale]'), row = e.target.closest('#cmpRows tr');
+      if (e.target.closest('#cmpClear')) { picked = []; $('cmpMsg').textContent = ''; draw(); } else if (d) { picked = picked.filter(x => x.slug !== d.dataset.drop); $('cmpMsg').textContent = ''; draw(); }
+      else if (sh) { const x = bySlug.get(sh.dataset.show); if (shown.includes(x)) shown = shown.filter(y => y !== x); else if (shown.length < CMP_LINES) shown.push(x); else $('cmpMsg').textContent = `그래프에는 ${CMP_LINES}곳까지 그릴 수 있습니다. 다른 이름을 눌러 끄고 켜 주세요.`; draw(); } else if (sc) { scale = sc.dataset.scale; draw(); } else if (row) location.href = row.dataset.href; });
     addEventListener('resize', draw);
     draw(); histPanel();
   },

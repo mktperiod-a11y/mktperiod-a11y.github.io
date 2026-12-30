@@ -204,6 +204,29 @@ th{border:0}
 .q{position:relative;width:15px;height:15px;margin-left:4px;padding:0;border:0;border-radius:50%;background:var(--line);color:var(--muted);font:700 10px/15px var(--font);cursor:help;vertical-align:1px}
 .q:hover::after,.q:focus::after{content:attr(data-tip);position:absolute;z-index:40;top:22px;right:-8px;width:max-content;max-width:230px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font:500 12px/1.5 var(--font);text-align:left;white-space:normal;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
 .stat .q:hover::after,.stat .q:focus::after{right:auto;left:-8px}
+
+/* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
+header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}
+header.topbar .menu{margin-left:0;display:flex;gap:4px;align-self:stretch;min-height:56px;overflow-x:auto;scrollbar-width:none}
+header.topbar .menu a{display:flex;align-items:center;padding:0 12px;border-radius:0;box-shadow:none;background:none;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;border-bottom:2px solid transparent}
+header.topbar .menu a:hover{color:var(--ink)}
+header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+header.topbar .find{margin-left:auto;flex:0 1 420px;min-width:150px;display:flex;gap:8px;align-items:center}
+header.topbar .find input{flex:1;min-width:0;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:inherit}
+header.topbar .find input::placeholder{color:var(--muted)}
+header.topbar .find input:focus{outline:0;box-shadow:0 0 0 3px var(--accent-soft)}
+header.topbar .find button{flex:none;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+header.topbar .find button:hover{filter:brightness(1.15)}
+.subnav{position:sticky;top:56px;z-index:19;display:flex;gap:4px;justify-content:center;padding:6px clamp(16px,2vw,28px);background:var(--surface);overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 1px 0 var(--bg)}
+.subnav a{padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+.subnav a.on{background:var(--bg);color:var(--ink)}
+footer.sitefoot{padding:0;text-align:left;border-top:0;background:var(--surface)}
+@media (max-width:900px){
+  header.topbar{flex-wrap:wrap;padding-top:8px;row-gap:0}
+  header.topbar .menu{order:9;flex:1 0 100%;min-height:40px;height:40px}header.topbar .menu a{padding:0 10px}
+  .subnav{position:static;justify-content:flex-start}
+}
+@media (max-width:700px){header.topbar .find button span{display:none}header.topbar .find button{padding:0 12px}}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/ets-org.html">
 <meta property="og:type" content="website">
@@ -221,10 +244,11 @@ th{border:0}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../">
+  <a class="brand" href=".././">
     <svg width="28" height="28" viewBox="1 0.5 46 46" aria-hidden="true"><path fill="var(--accent)" fill-rule="evenodd" d="M12 3H36a8 8 0 0 1 8 8V37.500a6.500 6.500 0 0 1-7.200 6.460L10.200 41.100A6 6 0 0 1 4.800 35.100L4 11a8 8 0 0 1 8-8zM12 7.200a3 3 0 0 0-.400 5.980L35.300 15.900a4.360 4.360 0 0 0 .500-8.700zM37.800 19.500a2 2 0 0 0-2 2V38.300a2 2 0 0 0 4 0V21.500a2 2 0 0 0-2-2z"/></svg><span class="logo">지표랩</span>
   </a>
-  <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../compare.html">비교</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
+  <nav class="menu" aria-label="주 메뉴"><a href=".././" data-nav="home">홈</a><a href="../ranking.html" data-nav="ranking">랭킹</a><a href="../industry.html" data-nav="industry">산업 동향</a><a href="../compare.html" data-nav="compare">비교</a><a href="../about.html">서비스 소개</a></nav>
+  <form class="find" action="../ranking.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>검색</span></button></form>
 </header>
 <main>
   <aside class="card sidehist" id="recentCard" aria-labelledby="recentTitle"></aside>

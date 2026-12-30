@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코메디닷컴 검색 순위 · 지표랩</title>
 <meta name="description" content="코메디닷컴의 검색 순위: 전체 892위, 건강 49위. 검색 지수 추이와 같은 분류 순위를 보여 줍니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 /* 레이아웃: 상단 바 + 머리(이름·분류) + 순위 4칸 + 2단(왼쪽 추이 차트, 오른쪽 같은 분류 순위·참고 지표) + 하단 안내 */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#14181d; --muted:#474b50; --line:#dfe1e5;
   --accent:#0a5560; --accent-soft:#e0eef0; --up:#e03131; --down:#5b6777; --deep:#0a363e; --on-deep:#ffffff;
-  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
@@ -119,9 +119,11 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 .topbar{box-shadow:inset 0 3px 0 var(--accent)}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@font-face{font-family:Brand;src:url(brand.woff2) format("woff2");font-display:block}
-.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:23px;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.logo{display:inline-block;font-family:var(--font);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
+body{letter-spacing:-.01em}
+.menu a,.topbar nav a{font-size:15px;font-weight:600;letter-spacing:-.02em}
+h1,h2,h3{letter-spacing:-.025em}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -130,9 +132,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .topbar{box-shadow:inset 0 3px 0 var(--accent)}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@font-face{font-family:Brand;src:url(../brand.woff2) format("woff2");font-display:block}
-.logo{display:inline-block;font-family:Brand,var(--font);font-weight:400;font-size:23px;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.logo{display:inline-block;font-family:var(--font);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
+body{letter-spacing:-.01em}
+.menu a,.topbar nav a{font-size:15px;font-weight:600;letter-spacing:-.02em}
+h1,h2,h3{letter-spacing:-.025em}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/kormedi-com.html">
 <meta property="og:type" content="website">

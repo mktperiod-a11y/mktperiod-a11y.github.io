@@ -399,6 +399,15 @@ h2{font-size:21px;font-weight:800}
 .intro{position:relative}.intro .basis{position:absolute;right:0;bottom:4px}
 main > .basis{margin-bottom:-6px}
 @media (max-width:700px){.intro .basis{position:static;justify-content:flex-start}}
+/* 상위 탭은 검정, 하위 탭은 바탕 없이 작게 두고 고른 것만 회색 */
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tabs.sub .tab{background:none;font-size:12.5px;padding:6px 12px}
+.tabs.sub .tab[aria-pressed="true"]{background:var(--line);color:var(--ink);font-weight:700}
+/* 펼친 줄의 자세히 보기는 오른쪽 위 버튼으로 */
+.detail .grid > div:last-child{display:flex;flex-direction:column}
+.detail dl{margin:0}
+.detail a{order:-1;align-self:flex-end;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:13px}
+.detail a:hover{background:var(--ink);color:var(--surface)}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/ranking.html">
 <meta property="og:type" content="website">

@@ -387,7 +387,7 @@ h2{font-size:21px;font-weight:800}
 .cmp-pick input{flex:1;min-width:0;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font:inherit}
 .cmp-pick form button{flex:none;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .cmp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.cmp-chips:empty{display:none}
+
 .cmp-chips button{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .cmp-chips button i,.cdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .cmp-chips button span{color:var(--muted);font-weight:400}
@@ -408,6 +408,9 @@ main > .basis{margin-bottom:-6px}
 .detail dl{margin:0}
 .detail a{order:-1;align-self:flex-end;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:13px}
 .detail a:hover{background:var(--ink);color:var(--surface)}
+.cmp-row{display:flex;align-items:center;gap:12px;margin-top:12px}.cmp-row .cmp-chips{margin-top:0;flex:1}
+.cmp-msg{margin:8px 4px 0;font-size:13px;color:var(--up)}.cmp-msg:empty{display:none}
+.cmp-empty{padding:64px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--muted)}.cmp-empty[hidden]{display:none}.cmp-empty b{font-size:18px;color:var(--ink)}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/industry.html">
 <meta property="og:type" content="website">
@@ -628,15 +631,15 @@ function wide(series) {
 document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === MODE) a.setAttribute('aria-current', 'page'); });
 const goRow = e => { const r = e.target.closest('tr.go[data-href]'); if (r && !e.target.closest('a')) location.href = r.dataset.href; };
 
-const CMP_COLORS = ['var(--accent)', '#e8590c', '#7048e8', '#2f9e44'];
+const CMP_COLORS = ['var(--accent)', '#e8590c', '#7048e8', '#2f9e44', '#d6336c', '#1c7ed6', '#f08c00', '#868e96'], CMP_MAX = CMP_COLORS.length;
 const SCREENS = {
   compare() {
     const bySlug = new Map(DATA.sites.map(x => [x.slug, x]));
     const rankAll = new Map(DATA.sites.map((x, i) => [x.slug, i + 1])), rankCat = new Map(), seen = {};
     DATA.sites.forEach(x => { seen[x.category] = (seen[x.category] || 0) + 1; rankCat.set(x.slug, seen[x.category]); });
-    let picked = (new URLSearchParams(location.search).get('s') || '').split(',').map(k => bySlug.get(k)).filter(Boolean).slice(0, 4), scale = 'raw';
+    let picked = (new URLSearchParams(location.search).get('s') || '').split(',').map(k => bySlug.get(k)).filter(Boolean).slice(0, CMP_MAX), scale = 'raw';
     if (picked.length === 1) { const peer = DATA.sites.find(x => x !== picked[0] && x.category === picked[0].category && x.sub === picked[0].sub) || DATA.sites.find(x => x !== picked[0] && x.category === picked[0].category); if (peer) picked.push(peer); }
-    if (!picked.length) picked = DATA.sites.slice(0, 3);
+    if (!picked.length && !location.search) picked = DATA.sites.slice(0, 3);  // 처음 들어오면 상위 3곳을 예시로, 직접 다 지웠으면 빈 화면
     $('cmpList').innerHTML = DATA.sites.map(x => `<option value="${esc(x.name)}">`).join('');
     const chart = () => {
       const series = picked.map(x => scale === 'rel' ? x.series.map(v => x.series[0] > 0 ? v / x.series[0] * 100 : 0) : x.series);
@@ -651,17 +654,20 @@ const SCREENS = {
     };
     const draw = () => {
       $('cmpChips').innerHTML = picked.map((x, k) => `<button type="button" data-drop="${x.slug}" aria-label="${esc(x.name)} 빼기"><i style="background:${CMP_COLORS[k]}"></i>${esc(x.name)}<span>×</span></button>`).join('');
-      $('cmpChart').innerHTML = chart();
+      const none = !picked.length; $('cmpEmpty').hidden = !none; $('cmpChartCard').hidden = $('cmpTableCard').hidden = none; $('cmpClear').hidden = none;
+      $('cmpCount').textContent = `${picked.length} / ${CMP_MAX}`;
+      if (!none) $('cmpChart').innerHTML = chart();
       $('cmpRows').innerHTML = picked.map((x, k) => `<tr class="go" data-href="s/${x.slug}.html" tabindex="0"><td><span class="site"><i class="cdot" style="background:${CMP_COLORS[k]}"></i>${avatar(x.name)}<span><b>${esc(x.name)}</b><span class="cat">${esc(x.category)} · ${esc(x.sub)}</span></span></span></td>
         <td class="r num">${rankAll.get(x.slug)}위</td><td class="r num">${rankCat.get(x.slug)}위</td><td class="r num">${fmtv(x.value)}</td><td class="r num">${chg(x.change)}</td><td class="r num">${fmt(Math.max(...x.series))}</td><td class="r num">${fmt(Math.min(...x.series))}</td></tr>`).join('');
       document.querySelectorAll('[data-scale]').forEach(b => b.setAttribute('aria-pressed', b.dataset.scale === scale));
-      history.replaceState(null, '', 'compare.html?s=' + picked.map(x => x.slug).join(','));
+      try { history.replaceState(null, '', 'compare.html?s=' + picked.map(x => x.slug).join(',')); } catch (e) {}
     };
     $('cmpForm').addEventListener('submit', e => { e.preventDefault(); const q = $('cmpInput').value.trim().toLowerCase(); if (!q) return;
       const hit = DATA.sites.find(x => x.name.toLowerCase() === q) || DATA.sites.find(x => x.name.toLowerCase().includes(q));
-      if (hit && !picked.includes(hit)) { if (picked.length >= 4) picked.shift(); picked.push(hit); } $('cmpInput').value = ''; draw(); });
+      if (hit && !picked.includes(hit) && picked.length < CMP_MAX) picked.push(hit);
+      $('cmpMsg').textContent = !hit ? `'${$('cmpInput').value.trim()}'에 맞는 사이트가 없습니다.` : picked.length >= CMP_MAX && !picked.includes(hit) ? `한 번에 ${CMP_MAX}곳까지 비교할 수 있습니다. 하나를 빼고 추가해 주세요.` : ''; $('cmpInput').value = ''; draw(); });
     document.addEventListener('click', e => { const d = e.target.closest('[data-drop]'), sc = e.target.closest('[data-scale]'), row = e.target.closest('#cmpRows tr');
-      if (d) { if (picked.length > 1) picked = picked.filter(x => x.slug !== d.dataset.drop); draw(); } else if (sc) { scale = sc.dataset.scale; draw(); } else if (row) location.href = row.dataset.href; });
+      if (e.target.closest('#cmpClear')) { picked = []; $('cmpMsg').textContent = ''; draw(); } else if (d) { picked = picked.filter(x => x.slug !== d.dataset.drop); $('cmpMsg').textContent = ''; draw(); } else if (sc) { scale = sc.dataset.scale; draw(); } else if (row) location.href = row.dataset.href; });
     addEventListener('resize', draw);
     draw(); histPanel();
   },

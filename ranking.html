@@ -145,6 +145,7 @@ h2{letter-spacing:-.01em}
 .hist small{font-weight:400;color:var(--muted);font-size:12px}
 .home .rank{min-width:0}
 .home .rank th,.home .rank td{padding:7px 8px}
+.home .rank tbody td{padding-top:var(--rp,7px);padding-bottom:var(--rp,7px)}
 .home .rank td.pos{width:32px}
 .home .rank .site{white-space:nowrap}
 .home .rank .cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16ch;display:block}
@@ -306,7 +307,6 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 }
 
 /* 키 컬러: 상단 선, 선택 표시, 초점, 갱신 표시 */
-.topbar{box-shadow:inset 0 3px 0 var(--accent)}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .flow-top{flex-wrap:wrap;row-gap:2px}.flow-top>*{white-space:nowrap}
@@ -624,9 +624,13 @@ const SCREENS = {
     histPanel(() => layout());
     document.addEventListener('click', e => {
       const f = e.target.closest('[data-focus]'), c = e.target.closest('[data-cat]');
-      if (f) { focus = f.dataset.focus; rise(); } else if (c) { cat = c.dataset.cat; rows(); } else goRow(e);
+      if (f) { focus = f.dataset.focus; rise(); } else if (c) { cat = c.dataset.cat; rows(); layout(); } else goRow(e);
     });
-    const layout = () => { fit(3); if (innerWidth <= 1100) return; const room = $('also').clientHeight - 120; fit(Math.max(3, Math.min(6, Math.floor(room / 58)))); };
+    // 왼쪽 열이 더 길면 랭킹 표의 줄 간격을 넓혀 두 열의 아래 끝을 맞춘다
+    const even = () => { const tb = $('rows'), n = tb.rows.length; tb.style.removeProperty('--rp'); if (innerWidth <= 1100 || n < 12) return;
+      const cols = document.querySelectorAll('.homegrid > .col'), gap = cols[0].lastElementChild.getBoundingClientRect().bottom - cols[1].lastElementChild.getBoundingClientRect().bottom;
+      if (gap > 1) tb.style.setProperty('--rp', Math.min(16, 7 + gap / (2 * n)) + 'px'); };
+    const layout = () => { fit(3); if (innerWidth <= 1100) { even(); return; } const room = $('also').clientHeight - 120; fit(Math.max(3, Math.min(6, Math.floor(room / 58)))); even(); };
     addEventListener('resize', () => { rise(); layout(); });
     rise(); rows(); layout(); addEventListener('load', layout); addEventListener('pageshow', layout);
   },

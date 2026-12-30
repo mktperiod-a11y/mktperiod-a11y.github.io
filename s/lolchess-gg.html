@@ -201,6 +201,9 @@ th{border:0}
 .buzz a span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .buzz a span:last-child{flex:none;font-size:12px;color:var(--muted)}
 @media (max-width:900px){.buzz{grid-template-columns:minmax(0,1fr)}}
+.q{position:relative;width:15px;height:15px;margin-left:4px;padding:0;border:0;border-radius:50%;background:var(--line);color:var(--muted);font:700 10px/15px var(--font);cursor:help;vertical-align:1px}
+.q:hover::after,.q:focus::after{content:attr(data-tip);position:absolute;z-index:40;top:22px;right:-8px;width:max-content;max-width:230px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font:500 12px/1.5 var(--font);text-align:left;white-space:normal;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
+.stat .q:hover::after,.stat .q:focus::after{right:auto;left:-8px}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/lolchess-gg.html">
 <meta property="og:type" content="website">
@@ -239,7 +242,7 @@ th{border:0}
     <div class="side">
       <section class="card" aria-labelledby="peerTitle">
         <div class="card-head"><h2 id="peerTitle"></h2><span class="flat" id="peerCount" style="font-size:12px"></span></div>
-        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수</th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
+        <div class="tw"><table><thead><tr><th>순위</th><th>사이트</th><th class="r">검색 지수<button type="button" class="q" aria-label="검색 지수 설명" data-tip="유튜브 검색량을 100으로 둔 상대값입니다. 실제 검색 건수가 아닙니다.">?</button></th><th class="r">지난주 대비</th><th class="r">14일 추이</th></tr></thead><tbody id="peers"></tbody></table></div>
         <a class="more" href="../ranking.html" id="peerMore">전체 랭킹 보기 →</a>
       </section>
       <section class="card" aria-labelledby="refTitle">
@@ -267,7 +270,7 @@ th{border:0}
     <nav aria-label="안내"><h2>안내</h2><a href="../notice.html">공지사항</a><a href="../method.html">집계 방법</a><a href="../support.html">자주 묻는 질문</a></nav>
     <nav aria-label="문의"><h2>문의</h2><a href="../contact.html">문의하기</a><a href="../request.html">사이트 등록·수정 요청</a></nav>
   </div>
-  <div class="foot-base"><p>검색 지수는 실제 검색 건수가 아닌 상대값입니다. · © 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
+  <div class="foot-base"><p>© 2026 지표랩</p><p class="legal"><a href="../terms.html">이용약관</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p></div>
 </footer>
 <script>
 const P = {"name":"롤체지지","domain":"lolchess.gg","category":"게임","sub":"게임정보","value":4.102,"change":-5.7,"dates":["2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29"],"series":[4.978,4.737,4.639,4.918,5.125,4.458,4.349,4.214,4.128,4.439,4.821,4.923,4.195,4.102],"weekly":[["2025-12-29",5.461],["2026-01-05",5.308],["2026-01-12",4.76],["2026-01-19",4.591],["2026-01-26",4.278],["2026-02-02",3.872],["2026-02-09",3.553],["2026-02-16",3.812],["2026-02-23",3.211],["2026-03-02",3.181],["2026-03-09",2.83],["2026-03-16",2.608],["2026-03-23",2.399],["2026-03-30",2.236],["2026-04-06",2.001],["2026-04-13",4.166],["2026-04-20",5.302],["2026-04-27",5.33],["2026-05-04",4.801],["2026-05-11",4.269],["2026-05-18",3.776],["2026-05-25",3.575],["2026-06-01",3.403],["2026-06-08",2.994],["2026-06-15",2.714],["2026-06-22",2.499],["2026-06-29",2.288],["2026-07-06",2.153],["2026-07-13",2.165],["2026-07-20",2.027],["2026-07-27",1.876],["2026-08-03",1.724],["2026-08-10",1.646],["2026-08-17",1.56],["2026-08-24",3.215],["2026-08-31",3.452],["2026-09-07",2.949],["2026-09-14",2.513],["2026-09-21",2.505],["2026-09-28",2.081],["2026-10-05",2.023],["2026-10-12",1.797],["2026-10-19",1.72],["2026-10-26",1.624],["2026-11-02",1.461],["2026-11-09",1.35],["2026-11-16",1.313],["2026-11-23",1.182],["2026-11-30",3.716],["2026-12-07",5.44],["2026-12-14",4.958],["2026-12-21",4.477],["2026-12-28",0.599]],"monthly":[["2019-06",0.04],["2019-07",1.764],["2019-08",2.322],["2019-09",1.753],["2019-10",1.328],["2019-11",1.123],["2019-12",1.119],["2020-01",0.834],["2020-02",0.662],["2020-03",2.634],["2020-04",3.747],["2020-05",3.068],["2020-06",2.473],["2020-07",1.571],["2020-08",1.35],["2020-09",2.756],["2020-10",2.635],["2020-11",1.804],["2020-12",1.512],["2021-01",2.154],["2021-02",1.752],["2021-03",1.327],["2021-04",1.431],["2021-05",2.8],["2021-06",1.764],["2021-07",1.717],["2021-08",1.614],["2021-09",1.191],["2021-10",1.015],["2021-11",3.81],["2021-12",5.703],["2022-01",4.034],["2022-02",3.473],["2022-03",3.006],["2022-04",1.936],["2022-05",1.806],["2022-06",3.667],["2022-07",2.753],["2022-08",2.052],["2022-09",2.708],["2022-10",2.04],["2022-11",1.535],["2022-12",3.543],["2023-01",3.007],["2023-02",1.686],["2023-03",1.973],["2023-04",2.323],["2023-05",2.181],["2023-06",3.885],["2023-07",5.134],["2023-08",4.153],["2023-09",4.062],["2023-10",3.553],["2023-11",3.436],["2023-12",3.537],["2024-01",2.245],["2024-02",1.591],["2024-03",2.852],["2024-04",4.039],["2024-05",3.268],["2024-06",2.558],["2024-07",2.102],["2024-08",5.951],["2024-09",4.165],["2024-10",3.075],["2024-11",3.623],["2024-12",5.845],["2025-01",5.482],["2025-02",3.555],["2025-03",2.735],["2025-04",4.98],["2025-05",3.8],["2025-06",2.645],["2025-07",2.24],["2025-08",7.494],["2025-09",5.473],["2025-10",4.479],["2025-11",2.846],["2025-12",5.771],["2026-01",4.766],["2026-02",3.231],["2026-03",2.697],["2026-04",3.538],["2026-05",4.168],["2026-06",2.714],["2026-07",2.062],["2026-08",2.049],["2026-09",2.606],["2026-10",1.793],["2026-11",1.264]],"yoy":["2026-11",1.264,2.846,-55.6],"buzz":{"news":[],"blog":[["롤체 시즌 19 덱 공략 [클래식 재즈 진 덱/롤체지지]","https://blog.naver.com/mobugigame/224530134181","2026-12-27","모부기의 게임 리뷰"],["롤체 시즌 19 덱 공략 [무법자 키아나 리롤 덱/롤체지지]","https://blog.naver.com/mobugigame/224530121564","2026-12-26","모부기의 게임 리뷰"]]},"notes":["지난주 같은 요일보다 5.7% 내렸습니다. 최근 14일 가운데 가장 낮습니다.","11월 검색은 1년 전 같은 달보다 56% 적었습니다."],"wk":[4.1029,4.0255,4.3446,4.7125,4.7741,5.1819,5.4275],"aud":null,"rankAll":[34,40,40,21,18,43,44,43,43,26,20,20,45,42],"rankCat":[1,1,1,1,1,1,1,1,1,1,1,1,1,1],"tranco":50566,"app":null,"icon":true,"slug":"lolchess-gg","rank":42,"total":1000,"catRank":1,"catTotal":79,"subRank":1,"subTotal":20,"scope":"게임정보","scopeTotal":20,"peers":[{"rank":1,"name":"롤체지지","slug":"lolchess-gg","value":4.102,"change":-5.7,"series":[4.978,4.737,4.639,4.918,5.125,4.458,4.349,4.214,4.128,4.439,4.821,4.923,4.195,4.102]},{"rank":2,"name":"OP.GG","slug":"op-gg","value":2.275,"change":-0.6,"series":[2.274,2.286,2.397,2.648,2.663,2.293,2.289,2.123,2.157,2.433,2.68,2.72,2.367,2.275]},{"rank":3,"name":"아이템매니아","slug":"itemmania-com","value":2.207,"change":0.0,"series":[2.315,2.365,2.321,2.27,2.316,2.299,2.207,2.283,2.211,2.172,2.222,2.235,2.233,2.207]},{"rank":4,"name":"로아와","slug":"loawa-com","value":0.52,"change":158.7,"series":[0.445,0.121,0.102,0.179,0.194,0.216,0.201,0.621,0.707,0.543,0.514,0.545,0.544,0.52]},{"rank":5,"name":"아이템베이","slug":"itembay-com","value":0.386,"change":-2.8,"series":[0.417,0.416,0.416,0.391,0.397,0.408,0.397,0.395,0.398,0.399,0.391,0.387,0.396,0.386]}]};
@@ -356,18 +359,19 @@ $('head').innerHTML = `${P.icon ? `<img class="av ico" src="../icons/${P.slug}.p
   <div><h1>${esc(P.name)}</h1><div class="sub">${P.domain ? esc(P.domain) + ' · ' : ''}${esc(P.category)} › ${esc(P.sub)}</div></div>
   ${P.domain ? `<a class="go" href="https://${esc(P.domain)}" target="_blank" rel="noopener nofollow">사이트 바로가기 ↗</a>` : '<span style="margin-left:auto"></span>'}
   <a class="go cmp" href="../compare.html?s=${P.slug}">다른 사이트와 비교</a>`;
+const Q = '<button type="button" class="q" aria-label="검색 지수 설명" data-tip="유튜브 검색량을 100으로 둔 상대값입니다. 실제 검색 건수가 아닙니다.">?</button>';
 $('stats').innerHTML = [
   ['전체 순위', `${P.rank}<small>위</small>`, `${P.total}곳 중`],
   [`${P.category} 안에서`, `${P.catRank}<small>위</small>`, `${P.catTotal}곳 중`],
   [`${P.sub} 안에서`, `${P.subRank}<small>위</small>`, `${P.subTotal}곳 중`],
   ['검색 지수', fmtv(P.value), `지난주 같은 요일 대비 ${chg(P.change)}`],
-].map(([k, v, n]) => `<div class="stat"><span class="k">${esc(k)}</span><span class="v num">${v}</span><span class="n num">${n}</span></div>`).join('');
+].map(([k, v, n]) => `<div class="stat"><span class="k">${esc(k)}${k === '검색 지수' ? Q : ''}</span><span class="v num">${v}</span><span class="n num">${n}</span></div>`).join('');
 $('peerTitle').textContent = `${P.scope} 순위`;
 $('peerCount').textContent = `${P.scopeTotal}곳`;
 $('peers').innerHTML = P.peers.map(p => `<tr class="${p.name === P.name ? 'me' : ''}"><td class="num">${p.rank}</td><td>${p.name === P.name ? esc(p.name) : `<a href="${p.slug}.html">${esc(p.name)}</a>`}</td>
   <td class="r num">${fmtv(p.value)}</td><td class="r num">${chg(p.change)}</td><td class="r">${spark(p.series, 72, 24)}</td></tr>`).join('');
 $('refs').innerHTML = `<dt>접속 순위 (전 세계 도메인 기준)</dt><dd class="num">${rk(P.tranco)}</dd><dt>앱 인기 차트 (앱스토어 한국 무료)</dt><dd class="num">${rk(P.app)}</dd>`;
-$('basis').textContent = `${P.dates[P.dates.length - 1]} 기준 · 검색 지수는 실제 검색 건수가 아닌 상대값입니다 · 이 서비스는 ${P.name}와(과) 제휴 관계가 없습니다.`;
+$('basis').textContent = `${P.dates[P.dates.length - 1]} 기준 · 이 서비스는 ${P.name}와(과) 제휴 관계가 없습니다.`;
 if (P.weekly.length < 8) document.querySelector('[data-range="year"]').hidden = true;
 if (!P.monthly || P.monthly.filter(m => m[1] > 0).length < 13) document.querySelector('[data-range="long"]').hidden = true;
 if (P.notes && P.notes.length) { $('notes').hidden = false; $('notes').innerHTML = P.notes.map(t => `<li>${esc(t)}</li>`).join(''); }

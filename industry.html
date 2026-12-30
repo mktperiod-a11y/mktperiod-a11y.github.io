@@ -339,6 +339,49 @@ h1,h2,h3{letter-spacing:-.025em}
 .sidehist.is-off .hint{color:var(--muted)}
 .flowgrid{grid-template-columns:minmax(0,1fr) 240px}
 @media (max-width:1100px){.flowgrid{grid-template-columns:minmax(0,1fr)}.sidehist{position:static;max-height:none}.sidehist .hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.sidehist.is-empty .hist{display:none}}
+
+/* 선 대신 여백과 바탕으로 구분, 키 컬러는 버튼·선택 칩·그래프에만 */
+:root{--bg:#f2f4f6}
+.topbar{border-bottom:0}
+.menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.card,.cat-card,.box,.stat,.point,.who article,.contact{border:0;border-radius:20px}
+h2{font-size:21px;font-weight:800}
+.card-head{padding:22px 24px 12px}
+.card-head h2{padding-left:0}.card-head h2::before{display:none}
+.sidehist h2{font-size:17px}
+.histfoot{border-top:0}
+.hist a:hover{background:var(--bg)}
+.find input{border:0;background:var(--bg)}
+.sitefoot{border-top:0}
+
+.strip,.quick{border:0;border-radius:20px}
+.strip a,.quick a{border-right:0}
+.strip a:hover,.quick a:hover{background:var(--bg)}
+.strip a:first-child{border-radius:20px 0 0 20px}.strip a:last-child{border-radius:0 20px 20px 0}
+.quick a{padding:22px 52px 22px 26px}.quick i{border:0;background:var(--bg)}
+.quick a:hover i{background:var(--ink);color:var(--surface)}
+.duo .pane + .pane{border-left:0}
+.golink,.cat-card .all{border-top:0}
+.top5 a{border:0;border-radius:20px}.top5 .no{color:var(--ink)}
+.rank th{border-block:0;padding-top:4px}
+.rank td{border-bottom:0}
+.rank tr.go:hover td{background:var(--bg)}
+.rank tr.go td:first-child{border-radius:12px 0 0 12px}.rank tr.go td:last-child{border-radius:0 12px 12px 0}
+.table-wrap{padding:0 10px 10px}
+.rank tbody tr:nth-child(-n+3):not(.detail) td.pos,.bars li:nth-child(-n+3) .no,.pick.plain li:nth-child(-n+3) .no,.cat-card li:first-child .no{color:var(--ink);font-weight:800}
+.bars{padding:0 18px 16px}.bars li{border-bottom:0;padding:9px 6px}
+.pick{padding:0 14px 16px}.pick li button,.pick.plain li{padding:10px 12px;border-radius:12px}
+.pick li button[aria-pressed="true"]{background:var(--bg);font-weight:700}
+.tab{border:0;background:var(--bg);color:var(--muted);padding:7px 14px;font-weight:500}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+.tabs.sub .tab[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tabnav{border:0;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.chips a{border:0;background:var(--bg)}
+.mini,.more,.hint a{color:var(--muted)}.mini:hover,.more:hover{color:var(--ink);background:none}
+.also header{padding:18px 20px 8px}.also ol{padding:0 10px}.also .all{padding:8px 20px 16px}
+.hint{padding:10px 24px 18px}
+@media (max-width:1100px){.duo .pane + .pane{border-top:0}.quick a{border-bottom:0}.strip a:first-child,.strip a:last-child{border-radius:0}}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/industry.html">
 <meta property="og:type" content="website">
@@ -504,7 +547,7 @@ function histPanel(after) {
     card.classList.toggle('is-empty', !items.length); card.classList.toggle('is-off', off);
     card.innerHTML = `<div class="card-head"><h2 id="recentTitle">조회 내역</h2><button type="button" class="clear" data-h="clear"${items.length ? '' : ' hidden'}>지우기</button></div>
       <ol class="hist">${items.join('')}</ol>
-      <p class="hint">${off ? '조회 내역을 저장하지 않습니다.' : items.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다.'}</p>
+      <p class="hint">${off ? '조회 내역을 저장하지 않습니다.' : items.length ? '' : '사이트를 눌러 보면 여기에 기록됩니다.'}</p>
       <div class="histfoot"><button type="button" class="clear" data-h="toggle">${off ? '조회 내역 사용' : '사용 안 함'}</button></div>`;
   };
   card.addEventListener('click', e => {
@@ -600,7 +643,7 @@ const SCREENS = {
   home() {
     let cat = '', pick = [...CATS].sort((a, b) => (b.change ?? -1e9) - (a.change ?? -1e9));
     let focus = pick[0].name;
-    $('strip').innerHTML = CATS.map(c => `<a href="industry.html?c=${encodeURIComponent(c.name)}"><span class="k">${esc(c.name)} 검색 지수</span><span class="row"><span class="v num">${fmt(c.value)}</span>${spark(c.series, 84, 30)}</span><span class="num c">${chg(c.change)}</span></a>`).join('');
+    $('strip').innerHTML = CATS.map(c => `<a href="industry.html?c=${encodeURIComponent(c.name)}"><span class="k">${esc(c.name)}</span><span class="row"><span class="v num">${fmt(c.value)}</span>${spark(c.series, 84, 30)}</span><span class="num c">${chg(c.change)}</span></a>`).join('');
     const rise = () => {
       const c = CATS.find(x => x.name === focus);
       $('riseName').textContent = c.name + ' 지수'; $('riseVal').textContent = fmt(c.value); $('riseChg').innerHTML = `지난주 대비 ${chg(c.change)}`;

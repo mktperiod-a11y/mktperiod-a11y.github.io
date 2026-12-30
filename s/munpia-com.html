@@ -120,7 +120,7 @@ svg[data-hv]{cursor:crosshair;touch-action:pan-y}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .logo{display:inline-block;font-family:var(--font);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
+.brand{gap:6px}.brand svg{transition:transform .25s}.brand:hover svg{transform:translateY(-2px)}
 body{letter-spacing:-.01em}
 .menu a,.topbar nav a{font-size:15px;font-weight:600;letter-spacing:-.02em}
 h1,h2,h3{letter-spacing:-.025em}
@@ -133,10 +133,27 @@ h1,h2,h3{letter-spacing:-.025em}
 ::selection{background:var(--accent);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .logo{display:inline-block;font-family:var(--font);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
+.brand{gap:6px}.brand svg{transition:transform .25s}.brand:hover svg{transform:translateY(-2px)}
 body{letter-spacing:-.01em}
 .menu a,.topbar nav a{font-size:15px;font-weight:600;letter-spacing:-.02em}
 h1,h2,h3{letter-spacing:-.025em}
+.sidehist{order:99}
+.sidehist .card-head{padding:14px 14px 8px;display:flex;justify-content:space-between;min-height:44px;align-items:center}
+.sidehist h2{font-size:16px}
+.sidehist .hint{padding:6px 14px 12px;font-size:12px;color:var(--muted);margin:0}
+.clear{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:2px 4px}
+.clear[hidden]{display:none}
+.hist{list-style:none;margin:0;padding:0 6px;display:flex;flex-wrap:wrap;gap:4px}
+.hist a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;color:inherit;text-decoration:none;font-size:13px}
+.hist a:hover{background:var(--accent-soft)}
+.hav{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:12px;font-weight:700}
+img.hav{background:#fff;border:1px solid var(--line);padding:2px;object-fit:contain}
+.hist .nm{display:flex;flex-direction:column;line-height:1.3;font-weight:600;white-space:nowrap}
+.hist small{font-weight:400;color:var(--muted);font-size:12px}
+.sidehist.is-empty .hist{display:none}
+.histfoot{border-top:1px solid var(--line);padding:6px 10px;display:flex;justify-content:flex-end}
+.histfoot .clear{font-size:12px}
+@media (min-width:1760px){.sidehist{position:fixed;top:72px;right:max(16px,calc((100vw - 1280px)/2 - 232px));width:216px;max-height:calc(100vh - 88px);overflow:auto;z-index:3}.hist{display:block}}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/s/munpia-com.html">
 <meta property="og:type" content="website">
@@ -155,11 +172,12 @@ h1,h2,h3{letter-spacing:-.025em}
 <body>
 <header class="topbar">
   <a class="brand" href="../">
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aa0b0"/><stop offset="1" stop-color="#0a5560"/></linearGradient><linearGradient id="lgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5df"/><stop offset="1" stop-color="#22c7a6"/></linearGradient></defs><path d="M16 3l11.300 6.500v13L16 29 4.700 22.500v-13z" fill="url(#lgT)"/><path d="M16 16V3l11.300 6.500z" fill="#fff" opacity=".22"/><path d="M16 16l11.300-6.500v13z" fill="url(#lgM)"/><path d="M16 16l11.300 6.500L16 29z" fill="url(#lgM)" opacity=".65"/><path d="M16 16L4.700 9.500 16 3z" fill="#fff" opacity=".1"/></svg><span class="logo">지표랩</span>
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g transform="skewX(-9) translate(4 0)"><path d="M9 6h14v14.500a7.500 7.500 0 0 1-15 0" fill="none" stroke="#0a5560" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9.500v11a7.500 7.500 0 0 1-12.500 5.600" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/><path d="M11 9.500v9l2.250-1.700 2.250 1.700v-9z" fill="#35d6b6"/></g></svg><span class="logo">지표랩</span>
   </a>
   <nav aria-label="주 메뉴"><a class="keep" href="../ranking.html">랭킹</a><a href="../industry.html">산업 동향</a><a href="../about.html">서비스 소개</a><a href="../support.html">자주 묻는 질문</a></nav>
 </header>
 <main>
+  <aside class="card sidehist" id="recentCard" aria-labelledby="recentTitle"></aside>
   <div class="crumb" id="crumb"></div>
   <div class="head" id="head"></div>
   <section class="card stats" id="stats" aria-label="순위 요약"></section>
@@ -298,7 +316,41 @@ if (P.weekly.length < 8) document.querySelector('[data-range="year"]').hidden = 
 document.addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) { range = b.dataset.range; draw(); } });
 addEventListener('resize', draw);
 draw();
-try { const slug = location.pathname.split('/').pop().replace('.html', ''); const list = JSON.parse(localStorage.getItem('recent') || '[]').filter(x => x !== slug); list.unshift(slug); localStorage.setItem('recent', JSON.stringify(list.slice(0, 10))); } catch (e) {}
+// 조회 내역: 이 브라우저에만 저장한다. 끄면 기록하지 않는다.
+(() => {
+  const slug = location.pathname.split('/').pop().replace('.html', '');
+  let meta = {};
+  try {
+    meta = JSON.parse(localStorage.getItem('recentMeta') || '{}');
+    if (localStorage.getItem('recentOff') !== '1') {
+      const list = JSON.parse(localStorage.getItem('recent') || '[]').filter(x => x !== slug); list.unshift(slug);
+      const keep = list.slice(0, 10); meta[slug] = [P.name, P.icon ? 1 : 0, P.rank];
+      Object.keys(meta).forEach(k => { if (!keep.includes(k)) delete meta[k]; });
+      localStorage.setItem('recent', JSON.stringify(keep)); localStorage.setItem('recentMeta', JSON.stringify(meta));
+    }
+  } catch (e) {}
+  const card = $('recentCard');
+  const draw = () => {
+    try { meta = JSON.parse(localStorage.getItem('recentMeta') || '{}'); } catch (e) {}
+    let list = [], off = false; try { off = localStorage.getItem('recentOff') === '1'; list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
+    const items = off ? [] : list.map(r => { const m = meta[r]; return m && `<li><a href="${r}.html">${m[1] ? `<img class="hav" src="../icons/${r}.png" alt="" width="26" height="26">` : `<span class="hav">${esc(m[0][0])}</span>`}<span class="nm">${esc(m[0])}<small>${m[2]}위</small></span></a></li>`; }).filter(Boolean);
+    card.classList.toggle('is-empty', !items.length); card.classList.toggle('is-off', off);
+    card.innerHTML = `<div class="card-head"><h2 id="recentTitle">조회 내역</h2><button type="button" class="clear" data-h="clear"${items.length ? '' : ' hidden'}>지우기</button></div>
+      <ol class="hist">${items.join('')}</ol>
+      <p class="hint">${off ? '조회 내역을 저장하지 않습니다.' : items.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다.'}</p>
+      <div class="histfoot"><button type="button" class="clear" data-h="toggle">${off ? '조회 내역 사용' : '사용 안 함'}</button></div>`;
+  };
+  card.addEventListener('click', e => {
+    const b = e.target.closest('[data-h]'); if (!b) return;
+    try {
+      if (b.dataset.h === 'clear') { localStorage.removeItem('recent'); localStorage.removeItem('recentMeta'); }
+      else if (localStorage.getItem('recentOff') === '1') localStorage.removeItem('recentOff');
+      else { localStorage.setItem('recentOff', '1'); localStorage.removeItem('recent'); localStorage.removeItem('recentMeta'); }
+    } catch (err) {}
+    draw(); 
+  });
+  addEventListener('pageshow', draw); draw();
+})();
 </script>
 </body>
 </html>

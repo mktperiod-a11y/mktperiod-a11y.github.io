@@ -294,7 +294,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 .foot-base .legal b{color:var(--ink)}
 @media (max-width:720px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 
-@media (max-width:1320px){.homegrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.sidehist{position:static;grid-column:1/-1;grid-row:1;max-height:none}.sidehist.empty{display:none}.hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.sidehist .hint{display:none}}
+@media (max-width:1320px){.homegrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.sidehist{position:static;grid-column:1/-1;grid-row:1;max-height:none}.hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.sidehist .hint{display:none}}
 @media (max-width:1100px){.also{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid{grid-template-columns:minmax(0,1fr)}.flowgrid{grid-template-columns:minmax(0,1fr)}.recent{position:static}.board{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}.top5 a:first-child{grid-column:1/-1}.detail .grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
@@ -311,7 +311,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .flow-top{flex-wrap:wrap;row-gap:2px}.flow-top>*{white-space:nowrap}
 .rankgrid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:start}
-@media (max-width:1100px){.rankgrid{grid-template-columns:minmax(0,1fr)}.rankgrid .sidehist{position:static;grid-row:1;max-height:none}.rankgrid .sidehist.empty{display:none}.rankgrid .hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.rankgrid .sidehist .hint{display:none}}
+@media (max-width:1100px){.rankgrid{grid-template-columns:minmax(0,1fr)}.rankgrid .sidehist{position:static;grid-row:1;max-height:none}.rankgrid .rankgrid .hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.rankgrid .sidehist .hint{display:none}}
 .basis{display:flex;align-items:center;gap:8px}
 @media (max-width:700px){.basis{display:none}}
 .basis::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:live 2.2s ease-out infinite}
@@ -328,10 +328,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .find input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .hist a:hover{background:var(--accent-soft)}
 .logo{display:inline-block;font-family:var(--font);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.brand{gap:8px}.brand svg{transition:transform .25s}.brand:hover svg{transform:rotate(-12deg) scale(1.06)}
+.brand{gap:6px}.brand svg{transition:transform .25s}.brand:hover svg{transform:translateY(-2px)}
 body{letter-spacing:-.01em}
 .menu a,.topbar nav a{font-size:15px;font-weight:600;letter-spacing:-.02em}
 h1,h2,h3{letter-spacing:-.025em}
+.sidehist .card-head{min-height:44px;align-items:center}
+.sidehist.is-empty .hist{display:none}
+.histfoot{border-top:1px solid var(--line);padding:6px 10px;display:flex;justify-content:flex-end}
+.histfoot .clear{font-size:12px}
+.sidehist.is-off .hint{color:var(--muted)}
+.flowgrid{grid-template-columns:minmax(0,1fr) 240px}
+@media (max-width:1100px){.flowgrid{grid-template-columns:minmax(0,1fr)}.sidehist{position:static;max-height:none}.sidehist .hist{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}.sidehist.is-empty .hist{display:none}}
 </style>
 <link rel="canonical" href="https://mktperiod-a11y.github.io/ranking.html">
 <meta property="og:type" content="website">
@@ -349,7 +356,7 @@ h1,h2,h3{letter-spacing:-.025em}
 <body class="ranking">
 <header class="topbar">
   <a class="brand" href="./">
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aa0b0"/><stop offset="1" stop-color="#0a5560"/></linearGradient><linearGradient id="lgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5df"/><stop offset="1" stop-color="#22c7a6"/></linearGradient></defs><path d="M16 3l11.300 6.500v13L16 29 4.700 22.500v-13z" fill="url(#lgT)"/><path d="M16 16V3l11.300 6.500z" fill="#fff" opacity=".22"/><path d="M16 16l11.300-6.500v13z" fill="url(#lgM)"/><path d="M16 16l11.300 6.500L16 29z" fill="url(#lgM)" opacity=".65"/><path d="M16 16L4.700 9.500 16 3z" fill="#fff" opacity=".1"/></svg><span class="logo">지표랩</span>
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g transform="skewX(-9) translate(4 0)"><path d="M9 6h14v14.500a7.500 7.500 0 0 1-15 0" fill="none" stroke="#0a5560" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9.500v11a7.500 7.500 0 0 1-12.500 5.600" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/><path d="M11 9.500v9l2.250-1.700 2.250 1.700v-9z" fill="#35d6b6"/></g></svg><span class="logo">지표랩</span>
   </a>
   <nav class="menu" aria-label="주 메뉴"><a href="./" data-nav="home">홈</a><a href="ranking.html" data-nav="ranking">랭킹</a><a href="industry.html" data-nav="industry">산업 동향</a><a href="about.html">서비스 소개</a></nav>
   <form class="find" action="ranking.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="사이트 이름 검색" aria-label="사이트 이름 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>검색</span></button></form>
@@ -367,11 +374,7 @@ h1,h2,h3{letter-spacing:-.025em}
     <button class="more" id="more"></button>
     <p class="hint">사이트를 누르면 14일 추이와 참고 지표가 펼쳐집니다. 순위를 매기는 기준은 <a href="method.html">집계 방법</a>에서 볼 수 있습니다.</p>
   </section>
-  <aside class="card sidehist" id="recentCard" aria-labelledby="recentTitle">
-    <div class="card-head"><h2 id="recentTitle">조회 내역</h2><button type="button" class="clear" id="recentClear" hidden>지우기</button></div>
-    <ol class="hist" id="recent"></ol>
-    <p class="hint" id="recentHint"></p>
-  </aside>
+  <aside class="card sidehist" id="recentCard" aria-labelledby="recentTitle"></aside>
   </div>
 
 
@@ -488,17 +491,27 @@ function scroller(el) {
   el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   return { sync, show: () => { const on = el.querySelector('[aria-pressed="true"]'); if (on) el.scrollTo({ left: Math.max(0, on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2) }); setTimeout(sync, 350); sync(); } };
 }
-// 조회 내역 패널 (홈·랭킹 공용)
+// 조회 내역 패널 (홈·랭킹·산업 동향 공용). 끄면 기록을 지우고 더 저장하지 않는다.
 function histPanel(after) {
+  const card = $('recentCard');
   const draw = () => {
-    let list = []; try { list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
-    list = list.map(r => DATA.sites.find(x => x.slug === r)).filter(Boolean);
-    $('recent').innerHTML = list.map(x => `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span class="nm">${esc(x.name)}<small>${overall(x.name)}위 · ${chg(x.change)}</small></span></a></li>`).join('');
-    $('recentHint').textContent = list.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다.';
-    $('recentClear').hidden = !list.length;
-    $('recentCard').classList.toggle('empty', !list.length);
+    let list = [], off = false; try { off = localStorage.getItem('recentOff') === '1'; list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
+    const items = off ? [] : list.map(r => { const x = DATA.sites.find(y => y.slug === r); return x && `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span class="nm">${esc(x.name)}<small>${overall(x.name)}위 · ${chg(x.change)}</small></span></a></li>`; }).filter(Boolean);
+    card.classList.toggle('is-empty', !items.length); card.classList.toggle('is-off', off);
+    card.innerHTML = `<div class="card-head"><h2 id="recentTitle">조회 내역</h2><button type="button" class="clear" data-h="clear"${items.length ? '' : ' hidden'}>지우기</button></div>
+      <ol class="hist">${items.join('')}</ol>
+      <p class="hint">${off ? '조회 내역을 저장하지 않습니다.' : items.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다.'}</p>
+      <div class="histfoot"><button type="button" class="clear" data-h="toggle">${off ? '조회 내역 사용' : '사용 안 함'}</button></div>`;
   };
-  $('recentClear').addEventListener('click', () => { try { localStorage.removeItem('recent'); } catch (e) {} draw(); after && after(); });
+  card.addEventListener('click', e => {
+    const b = e.target.closest('[data-h]'); if (!b) return;
+    try {
+      if (b.dataset.h === 'clear') { localStorage.removeItem('recent'); localStorage.removeItem('recentMeta'); }
+      else if (localStorage.getItem('recentOff') === '1') localStorage.removeItem('recentOff');
+      else { localStorage.setItem('recentOff', '1'); localStorage.removeItem('recent'); localStorage.removeItem('recentMeta'); }
+    } catch (err) {}
+    draw(); after && after();
+  });
   addEventListener('pageshow', draw); draw();
 }
 function siteRow(s, pos, open) {
@@ -608,16 +621,7 @@ const SCREENS = {
     const fit = n => { $('also').innerHTML = also(n); };
     const also = n => card('많이 오른 사이트', '지난주 대비', 'ranking.html', moversAll.slice(0, n)) + subs.map(g => card(g.name, `${esc(g.sites[0].category)} · ${chg(g.change)}`, `ranking.html?c=${encodeURIComponent(g.sites[0].category)}&s=${encodeURIComponent(g.name)}`, g.sites.slice(0, n))).join('');
     const moversAll = DATA.sites.filter(x => x.change != null && x.value >= 0.5).sort((a, b) => b.change - a.change);
-    const recent = () => {
-      let list = []; try { list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
-      list = list.map(r => DATA.sites.find(x => x.slug === r)).filter(Boolean);
-      $('recent').innerHTML = list.map(x => `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span class="nm">${esc(x.name)}<small>${overall(x.name)}위 · ${chg(x.change)}</small></span></a></li>`).join('');
-      $('recentHint').textContent = list.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다.';
-      $('recentClear').hidden = !list.length;
-      $('recentCard').classList.toggle('empty', !list.length);
-    };
-    $('recentClear').addEventListener('click', () => { try { localStorage.removeItem('recent'); } catch (e) {} recent(); });
-    addEventListener('pageshow', recent); recent();
+    histPanel(() => layout());
     document.addEventListener('click', e => {
       const f = e.target.closest('[data-focus]'), c = e.target.closest('[data-cat]');
       if (f) { focus = f.dataset.focus; rise(); } else if (c) { cat = c.dataset.cat; rows(); } else goRow(e);
@@ -662,16 +666,7 @@ const SCREENS = {
     document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('tr[data-go]'); if (g && e.key === 'Enter') go(g); });
     addEventListener('resize', () => render(null));
     render(null);
-    // 조회 내역: 사이트 상세 화면을 본 기록. 이 브라우저에만 저장한다.
-    const recent = () => {
-      let list = []; try { list = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) {}
-      list = list.map(r => DATA.sites.find(x => x.slug === r)).filter(Boolean);
-      $('recent').innerHTML = list.map(x => `<li><a href="s/${x.slug}.html">${avatar(x.name)}<span class="nm">${esc(x.name)}<span class="sub2">${esc(x.sub)}</span></span><span class="v">${overall(x.name)}위</span><span class="num">${chg(x.change)}</span></a></li>`).join('');
-      $('recentHint').textContent = list.length ? '이 브라우저에만 저장됩니다.' : '사이트를 눌러 보면 여기에 기록됩니다. 기록은 이 브라우저에만 저장됩니다.';
-      $('recentClear').hidden = !list.length;
-    };
-    $('recentClear').addEventListener('click', () => { try { localStorage.removeItem('recent'); } catch (e) {} recent(); });
-    addEventListener('pageshow', recent); recent();
+    histPanel();
   },
 };
 SCREENS[MODE]();

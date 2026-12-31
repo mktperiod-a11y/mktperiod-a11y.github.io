@@ -205,16 +205,13 @@ h2{font-size:21px;font-weight:800}
 .progress{background:var(--point,#ff4e02)}
 mark{background-image:linear-gradient(var(--point,#ff4e02),var(--point,#ff4e02))}
 .band .find button{background:var(--warm,#f8f2d8);color:var(--deep)}
-::selection{background:var(--point,#ff4e02);color:#fff}
-.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--point,#ff4e02);vertical-align:.12em}
-.subnav a.on{box-shadow:inset 0 -2px 0 var(--point,#ff4e02);border-radius:0;background:none}
 
 /* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
 header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}
 header.topbar .menu{margin-left:0;display:flex;gap:4px;align-self:stretch;min-height:56px;overflow-x:auto;scrollbar-width:none}
 header.topbar .menu a{display:flex;align-items:center;padding:0 12px;border-radius:0;box-shadow:none;background:none;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;border-bottom:2px solid transparent}
 header.topbar .menu a:hover{color:var(--ink)}
-header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--point,#ff4e02);font-weight:700}
+header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
 header.topbar .find{margin-left:auto;flex:0 1 420px;min-width:150px;display:flex;gap:8px;align-items:center}
 header.topbar .find input{flex:1;min-width:0;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:inherit}
 header.topbar .find input::placeholder{color:var(--muted)}
@@ -454,7 +451,7 @@ $('ticker').innerHTML = [0, 1].map(() => INFO.ticker.map((n, i) => `<span><b>${i
     ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${fmt(t)}</text>`).join('')}
     <polyline class="draw" style="--len:${len(prev)}" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".45" points="${pts(prev)}"/>
     <polyline class="draw" style="--len:${len(cur)}" fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts(cur)}"/>
-    <circle class="fade-late" cx="${x(n - 1).toFixed(1)}" cy="${y(cur[n - 1]).toFixed(1)}" r="5.5" fill="var(--point,#ff4e02)" stroke="var(--surface)" stroke-width="2"/>
+    <circle class="fade-late" cx="${x(n - 1).toFixed(1)}" cy="${y(cur[n - 1]).toFixed(1)}" r="5" fill="var(--accent)"/>
     <text x="${L}" y="${H - 6}">진한 선 지난 7일 · 옅은 선 이전 7일</text></svg>`;
 })();
 

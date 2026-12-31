@@ -423,18 +423,13 @@ main > .basis{margin-bottom:-6px}
 /* 색 조합: 키(블루) · 포인트(오렌지)는 '지금 살아 있음' 표시 한 점에만 */
 .basis::before{background:#ff4e02;box-shadow:0 0 0 0 #ff4e02}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(255,78,2,.5)}100%{box-shadow:0 0 0 9px transparent}}
-/* 오렌지는 '지금'을 뜻한다: 현재 메뉴, 그래프의 마지막 점, 살아 있음 표시, 선택한 글자 */
-::selection{background:var(--point,#ff4e02);color:#fff}
-.strip a:hover{box-shadow:inset 0 -3px 0 var(--point,#ff4e02)}
-.pick li button[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--point,#ff4e02)}
-.cmp-empty b::before{content:"";display:block;width:10px;height:10px;margin:0 auto 14px;border-radius:50%;background:var(--point,#ff4e02)}
 
 /* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
 header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}
 header.topbar .menu{margin-left:0;display:flex;gap:4px;align-self:stretch;min-height:56px;overflow-x:auto;scrollbar-width:none}
 header.topbar .menu a{display:flex;align-items:center;padding:0 12px;border-radius:0;box-shadow:none;background:none;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;border-bottom:2px solid transparent}
 header.topbar .menu a:hover{color:var(--ink)}
-header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--point,#ff4e02);font-weight:700}
+header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
 header.topbar .find{margin-left:auto;flex:0 1 420px;min-width:150px;display:flex;gap:8px;align-items:center}
 header.topbar .find input{flex:1;min-width:0;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:inherit}
 header.topbar .find input::placeholder{color:var(--muted)}
@@ -652,7 +647,7 @@ function chart(series, el) {
     <polygon fill="url(#gA)" points="${x(0)},${H - B} ${line(cur)} ${x(n - 1)},${H - B}"/>
     <polyline fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7" points="${line(prev)}"/>
     <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${line(cur)}"/>
-    <circle cx="${x(n - 1).toFixed(1)}" cy="${y(cur[n - 1]).toFixed(1)}" r="4.5" fill="var(--point,#ff4e02)" stroke="var(--surface)" stroke-width="2"/>
+    <circle cx="${x(n - 1).toFixed(1)}" cy="${y(cur[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>
     ${DATA.dates.slice(-7).map((d, i) => W < 420 && i % 2 ? '' : `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${md(d)}</text>`).join('')}</svg>`;
 }
 function wide(series) {

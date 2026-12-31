@@ -141,9 +141,6 @@ h2{font-size:21px;font-weight:800}
 .progress{background:var(--point,#ff4e02)}
 mark{background-image:linear-gradient(var(--point,#ff4e02),var(--point,#ff4e02))}
 .band .find button{background:var(--warm,#f8f2d8);color:var(--deep)}
-::selection{background:var(--point,#ff4e02);color:#fff}
-.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--point,#ff4e02);vertical-align:.12em}
-.subnav a.on{box-shadow:inset 0 -2px 0 var(--point,#ff4e02);border-radius:0;background:none}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -211,15 +208,13 @@ th{border:0}
 .q{position:relative;width:15px;height:15px;margin-left:4px;padding:0;border:0;border-radius:50%;background:var(--line);color:var(--muted);font:700 10px/15px var(--font);cursor:help;vertical-align:1px}
 .q:hover::after,.q:focus::after{content:attr(data-tip);position:absolute;z-index:40;top:22px;right:-8px;width:max-content;max-width:230px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font:500 12px/1.5 var(--font);text-align:left;white-space:normal;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
 .stat .q:hover::after,.stat .q:focus::after{right:auto;left:-8px}
-::selection{background:var(--point,#ff4e02);color:#fff}
-tr.me td:first-child{box-shadow:inset 3px 0 0 var(--point,#ff4e02)}
 
 /* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
 header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}
 header.topbar .menu{margin-left:0;display:flex;gap:4px;align-self:stretch;min-height:56px;overflow-x:auto;scrollbar-width:none}
 header.topbar .menu a{display:flex;align-items:center;padding:0 12px;border-radius:0;box-shadow:none;background:none;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;border-bottom:2px solid transparent}
 header.topbar .menu a:hover{color:var(--ink)}
-header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--point,#ff4e02);font-weight:700}
+header.topbar .menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
 header.topbar .find{margin-left:auto;flex:0 1 420px;min-width:150px;display:flex;gap:8px;align-items:center}
 header.topbar .find input{flex:1;min-width:0;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:inherit}
 header.topbar .find input::placeholder{color:var(--muted)}
@@ -342,7 +337,7 @@ function chart() {
     ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${W - R + 8}" y="${(y(t) + 4).toFixed(1)}">${rankMode ? t + '위' : fmt(t)}</text>`).join('')}
     ${rankMode ? '' : `<polygon fill="url(#gC)" points="${x(0)},${base} ${pts} ${x(n - 1)},${base}"/>`}
     <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
-    ${rankMode ? vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`).join('') : `<circle cx="${x(n - 1).toFixed(1)}" cy="${y(vals[n - 1]).toFixed(1)}" r="4.5" fill="var(--point,#ff4e02)" stroke="var(--surface)" stroke-width="2"/>`}
+    ${rankMode ? vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`).join('') : `<circle cx="${x(n - 1).toFixed(1)}" cy="${y(vals[n - 1]).toFixed(1)}" r="4" fill="var(--accent)"/>`}
     ${labels.map((d, i) => (n - 1 - i) % step === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}">${year ? d.slice(2, 7).replace('-', '.') : md(d)}</text>` : '').join('')}</svg>`;
 }
 // 그래프 위에 올리면 그 날짜의 정확한 값을 보여 준다. svg의 data-hv = {x:[..], labels:[..], rows:[[이름, [값..], [y..]]..], top, bottom}

@@ -141,6 +141,8 @@ h2{font-size:21px;font-weight:800}
 .progress{background:var(--point,#ff4e02)}
 mark{background-image:linear-gradient(var(--point,#ff4e02),var(--point,#ff4e02))}
 .band .find button{background:var(--warm,#f8f2d8);color:var(--deep)}
+.btn.ghost{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent);border:0}
+.btn.ghost:hover{background:var(--accent-soft)}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -208,6 +210,10 @@ th{border:0}
 .q{position:relative;width:15px;height:15px;margin-left:4px;padding:0;border:0;border-radius:50%;background:var(--line);color:var(--muted);font:700 10px/15px var(--font);cursor:help;vertical-align:1px}
 .q:hover::after,.q:focus::after{content:attr(data-tip);position:absolute;z-index:40;top:22px;right:-8px;width:max-content;max-width:230px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font:500 12px/1.5 var(--font);text-align:left;white-space:normal;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
 .stat .q:hover::after,.stat .q:focus::after{right:auto;left:-8px}
+/* 버튼 세 가지: 채움(키 컬러) · 테두리(키 컬러 선) · 검정(선택 상태) */
+.head .go:not(.cmp){background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent);font-weight:600}
+.head .go:not(.cmp):hover{background:var(--accent-soft)}
+.more{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;width:auto;margin:10px auto 0;padding:9px 22px;font-weight:600}
 
 /* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
 header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}

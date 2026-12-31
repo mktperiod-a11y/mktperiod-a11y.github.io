@@ -143,6 +143,12 @@ mark{background-image:linear-gradient(var(--point,#ff4e02),var(--point,#ff4e02))
 .band .find button{background:var(--warm,#f8f2d8);color:var(--deep)}
 .btn.ghost{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent);border:0}
 .btn.ghost:hover{background:var(--accent-soft)}
+/* 핵심 낱말에 굵은 주황 형광펜이 그어진다 */
+mark{font-weight:800;background:linear-gradient(rgba(255,78,2,.3),rgba(255,78,2,.3)) no-repeat 0 82%/0 .46em;padding:0 .08em;animation:hl .9s .5s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes hl{to{background-size:100% .46em}}
+@media (prefers-reduced-motion:reduce){mark{animation:none;background-size:100% .46em}}
+main .find input{background:var(--surface);border:0;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px -12px rgba(0,0,0,.25)}
+main .find input:focus{box-shadow:0 0 0 3px var(--accent-soft)}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}

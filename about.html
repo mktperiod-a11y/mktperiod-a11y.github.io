@@ -121,9 +121,6 @@ footer{padding:28px clamp(16px,3vw,40px);border-top:1px solid var(--line);color:
 .js .in .tile{opacity:1;transform:none}
 .treecap{font-size:13px;color:var(--muted)}
 mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 92%/100% .14em;padding:0 .04em .06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.band mark{background-image:linear-gradient(var(--on-deep),var(--on-deep))}
-.js .reveal mark{background-size:0 .14em;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .5s}
-.js .reveal.in mark{background-size:100% .14em}
 .how{background:var(--surface);border-block:1px solid var(--line);padding-block:clamp(48px,6vw,80px)}
 .flow3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .flow3 li{display:grid;grid-template-columns:clamp(72px,12vw,160px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(28px,4.5vw,56px) 0;border-top:1px solid var(--line)}
@@ -203,16 +200,22 @@ h2{font-size:21px;font-weight:800}
 .sitefoot{border-top:0}
 /* 색 조합: 키(블루) 30 · 포인트(오렌지) 10 이하 · 나머지는 무채색. 오렌지는 강조 한 점에만 쓴다 */
 .progress{background:var(--point,#ff4e02)}
-mark{background-image:linear-gradient(var(--point,#ff4e02),var(--point,#ff4e02))}
 .band .find button{background:var(--warm,#f8f2d8);color:var(--deep)}
 .btn.ghost{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent);border:0}
 .btn.ghost:hover{background:var(--accent-soft)}
-/* 핵심 낱말에 굵은 주황 형광펜이 그어진다 */
-mark{font-weight:800;background:linear-gradient(rgba(255,78,2,.3),rgba(255,78,2,.3)) no-repeat 0 82%/0 .46em;padding:0 .08em;animation:hl .9s .5s cubic-bezier(.3,.7,.2,1) forwards}
-@keyframes hl{to{background-size:100% .46em}}
-@media (prefers-reduced-motion:reduce){mark{animation:none;background-size:100% .46em}}
+/* 핵심 낱말이 화면에 들어오면 굵은 주황 형광펜이 그어지고, 끝에서 작은 반짝임이 터진다 */
+mark{position:relative;background:linear-gradient(rgba(255,78,2,.3),rgba(255,78,2,.3)) no-repeat 0 86%/0 .42em;padding:0 .08em;transition:background-size 1s .3s cubic-bezier(.45,.05,.3,1)}
+.band mark{background-image:linear-gradient(rgba(255,78,2,.85),rgba(255,78,2,.85));background-position:0 96%;}
+.band mark,.band mark.on{background-size:0 .16em}.band mark.on{background-size:100% .16em}
+mark.on{background-size:100% .46em}
+mark .spk{position:absolute;right:-.06em;top:.02em;width:0;height:0;pointer-events:none}
+mark .spk i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);background:var(--c,#ff4e02);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;transform:translate(0,0) scale(0) rotate(0)}
+mark.on .spk i{animation:spk .9s 1.2s cubic-bezier(.2,.8,.3,1) both}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) scale(0) rotate(0)}35%{opacity:1;transform:translate(calc(var(--x) * .8),calc(var(--y) * .8)) scale(1.15) rotate(40deg)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){mark{transition:none;background-size:100% .46em}mark .spk{display:none}}
 main .find input{background:var(--surface);border:0;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px -12px rgba(0,0,0,.25)}
 main .find input:focus{box-shadow:0 0 0 3px var(--accent-soft)}
+.band mark .spk i{--c:#fff}
 
 /* 모든 화면이 같은 상단 메뉴와 푸터를 쓴다 */
 header.topbar{position:sticky;top:0;z-index:20;height:auto;min-height:56px;background:var(--surface);border-bottom:0;box-shadow:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,2vw,28px)}
@@ -486,6 +489,10 @@ if (calm) {
   const bar = $('progress');
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // 형광펜과 반짝임: 낱말이 화면에 들어올 때마다 다시 그어진다
+  const SPK = [[.42, -.55, .42, ''], [.9, -.12, .26, 'var(--accent)'], [.7, .5, .3, ''], [.1, -.95, .2, 'var(--accent)'], [1.15, -.7, .18, '']];
+  const ioM = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('mark').forEach(m => { m.insertAdjacentHTML('beforeend', `<span class="spk" aria-hidden="true">${SPK.map(([x, y, sz, c]) => `<i style="--x:${x}em;--y:${y}em;--s:${sz}em;${c ? '--c:' + c : ''}"></i>`).join('')}</span>`); ioM.observe(m); });
   // 현재 구획 표시
   const links = [...document.querySelectorAll('#spy a')], targets = links.map(a => document.querySelector(a.getAttribute('href')));
   const onScroll2 = () => {

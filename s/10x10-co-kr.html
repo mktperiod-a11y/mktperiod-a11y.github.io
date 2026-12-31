@@ -11,15 +11,15 @@
 /* 레이아웃: 상단 바 + 머리(이름·분류) + 순위 4칸 + 2단(왼쪽 추이 차트, 오른쪽 같은 분류 순위·참고 지표) + 하단 안내 */
 :root{
   --bg:#f6f8f8; --surface:#ffffff; --ink:#14181d; --muted:#474b50; --line:#dfe1e5;
-  --accent:#00697a; --accent-soft:#d8f1f4; --up:#e03131; --down:#5b6777; --deep:#0a363e; --on-deep:#ffffff;
+  --accent:#1400c3; --accent-soft:#e9e7fb; --up:#e03131; --down:#5b6777; --deep:#1400c3; --on-deep:#f8f2d8; --point:#ff4e02; --warm:#f8f2d8;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#5fd3e2; --accent-soft:#12393f; --up:#ff8a80; --down:#a7b1bf; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}}
+  --accent:#9b94ff; --accent-soft:#1e1a5c; --up:#ff8a80; --down:#a7b1bf; --deep:#120a78; --on-deep:#e8eaed; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#17181b; --surface:#202226; --ink:#e8eaed; --muted:#b6bbc1; --line:#3a3d42;
-  --accent:#5fd3e2; --accent-soft:#12393f; --up:#ff8a80; --down:#a7b1bf; --deep:#11343b; --on-deep:#e8eaed; color-scheme:dark;}
+  --accent:#9b94ff; --accent-soft:#1e1a5c; --up:#ff8a80; --down:#a7b1bf; --deep:#120a78; --on-deep:#e8eaed; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -137,6 +137,10 @@ h2{font-size:21px;font-weight:800}
 .hist a:hover{background:var(--bg)}
 .find input{border:0;background:var(--bg)}
 .sitefoot{border-top:0}
+/* 색 조합: 키(블루) 30 · 포인트(오렌지) 10 이하 · 나머지는 무채색. 오렌지는 강조 한 점에만 쓴다 */
+.progress{background:var(--point,#ff4e02)}
+mark{background-image:linear-gradient(var(--point,#ff4e02),var(--point,#ff4e02))}
+.band .find button{background:var(--warm,#f8f2d8);color:var(--deep)}
 
 @media (max-width:640px){#peers td:last-child,.tw th:last-child{display:none}th,td{padding-inline:10px}}
 @media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.topbar nav a:not(.keep){display:none}.head .go{margin-left:0}}
@@ -238,7 +242,7 @@ footer.sitefoot{padding:0;text-align:left;border-top:0;background:var(--surface)
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="theme-color" content="#00697a">
+<meta name="theme-color" content="#1400c3">
 <meta property="og:image" content="https://mktperiod-a11y.github.io/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"랭킹","item":"https://mktperiod-a11y.github.io/ranking.html"},{"@type":"ListItem","position":2,"name":"쇼핑","item":"https://mktperiod-a11y.github.io/ranking.html?c=%EC%87%BC%ED%95%91"},{"@type":"ListItem","position":3,"name":"텐바이텐","item":"https://mktperiod-a11y.github.io/s/10x10-co-kr.html"}]}</script>
 </head>
